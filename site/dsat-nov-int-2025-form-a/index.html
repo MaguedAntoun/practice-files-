@@ -1431,6 +1431,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
           <div><span class="ti abct">ABC</span>Answer eliminator</div>
         </div>
         <label class="name-field">Your name<input id="nm" type="text" autocomplete="name" maxlength="40" value="${esc(S.name)}" placeholder="First and last name"></label>
+        <label class="name-field">WhatsApp number (yours or a parent's)<input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(S.phone || '')}" placeholder="e.g. 01012345678"></label>
         <div class="howto"><b>How the test works</b><ul>
           <li>The timer starts when you start the test, and it keeps running even if you close the page.</li>
           <li>Each module is <b>${TEST.minutes} minutes</b>.</li>
@@ -1447,10 +1448,12 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
     </div>`;
     const nm = document.getElementById('nm');
     nm.addEventListener('input', () => { S.name = nm.value; save(); });
+    const ph = document.getElementById('ph');
+    ph.addEventListener('input', () => { S.phone = ph.value; save(); });
     const go = document.getElementById('go');
-    if (go) go.onclick = () => { if (!nm.value.trim()) { nm.focus(); nm.classList.add('need'); return; } S.name = nm.value.trim(); stayWarning(() => window.START_CODE && window.TEST_ALERT ? codeScreen(() => startModule(0)) : startModule(0)); };
+    if (go) go.onclick = () => { if (!nm.value.trim()) { nm.focus(); nm.classList.add('need'); return; } if (!okPhone(ph.value)) { ph.focus(); ph.classList.add('need'); return; } S.name = nm.value.trim(); S.phone = ph.value.trim(); save(); stayWarning(() => window.START_CODE && window.TEST_ALERT ? codeScreen(() => startModule(0)) : startModule(0)); };
     const resumeBtn = document.getElementById('resume');
-    if (resumeBtn) resumeBtn.onclick = () => { S.name = nm.value.trim() || S.name; S.stage = S.mod === 1 && !S.deadline[1] ? 'between' : 'test'; save(); goFull(); render(); leaveEnd(); };
+    if (resumeBtn) resumeBtn.onclick = () => { S.name = nm.value.trim() || S.name; if (okPhone(ph.value)) { S.phone = ph.value.trim(); sendPhone(); } S.stage = S.mod === 1 && !S.deadline[1] ? 'between' : 'test'; save(); goFull(); render(); leaveEnd(); };
   }
 
   function startModule(m) {
@@ -1878,6 +1881,26 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
      with the key (never in this page) and shows the score on the teacher's page. With no internet they wait on this device and
      go as soon as it is back (tried again every 10 s and on 'online'); the page says so until they are sent. */
   let sendTimer = null, sending = false;
+  /* the WhatsApp number (his rule, 27 Nov 2026): the student's or a parent's, so the teacher's WhatsApp button opens the right chat.
+     It goes to the server beside the result (api/my), never into the answers. */
+  function okPhone(v) { return String(v || '').replace(/\D/g, '').length >= 8; }
+  const MY = () => String(window.TEST_ALERT || '').replace(/\/api\/beat$/, '/api/my');
+  function sendPhone() {
+    if (!window.TEST_ALERT || !okPhone(S.phone)) return;
+    const b = JSON.stringify({ do: 'phone', t: TESTNO, sid: LID(), name: S.name || '', phone: String(S.phone).trim().slice(0, 20) });
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(MY(), b))) fetch(MY(), { method: 'POST', body: b, keepalive: true }).catch(() => {}); } catch (e) {}
+  }
+  /* My Report (his rule, 27 Nov 2026): when the teacher sends the results (Send results on his page, now or at a time, or his
+     WhatsApp button), the Test complete page shows My Report: this student's own report, opened by this device's private link. */
+  let myTimer = null;
+  async function checkMine() {
+    clearTimeout(myTimer);
+    if (!window.TEST_ALERT || !S.sent || IN_SEB || S.stage !== 'results') return;
+    try { const r = await fetch(MY() + '?q=1&t=' + TESTNO + '&s=' + LID() + '&v=' + Date.now()); const d = await r.json();
+      if (d && d.ok && d.ready && !S.mine) { S.mine = Date.now(); save(); renderSubmitted(); return; } } catch (e) {}
+    if (!S.mine) myTimer = setTimeout(checkMine, 30000);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && S.sent && !S.mine) checkMine(); });
   async function sendResult() {
     if (!S.finished || S.sent || !window.TEST_ALERT || S.kicked || sending) return;
     clearTimeout(sendTimer); sending = true;
@@ -1891,14 +1914,16 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
       try { const r = await fetch(String(window.TEST_ALERT).replace(/\/api\/beat$/, '/api/result'), { method: 'POST', body }); const d = await r.json(); ok = !!(d && d.ok); } catch (e) { ok = false; }
     }
     sending = false;
-    if (ok) { S.sent = Date.now(); save(); } else sendTimer = setTimeout(sendResult, 10000);
+    if (ok) { S.sent = Date.now(); save(); sendPhone(); } else sendTimer = setTimeout(sendResult, 10000);
     if (S.stage === 'results' && HIDE) renderSubmitted();
   }
   function renderSubmitted() {
     if (!S.sub) { S.sub = { id: Array.from({ length: 12 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('') }; save(); }
     const sent = !!S.sent, offline = navigator.onLine === false;
     const state = !window.TEST_ALERT ? '<p class="rules">Your answers are saved on this device.</p>'
-      : sent ? '<p class="send ok">Your answers have been sent to your teacher.</p><p class="rules">Your teacher will share your results with you.</p>'
+      : sent ? '<p class="send ok">Your answers have been sent to your teacher.</p>'
+        + (S.mine && !IN_SEB ? '<p class="rules">Your teacher has sent your results.</p><div class="start-actions" style="justify-content:center"><a class="btn primary" target="_blank" rel="noopener" href="' + MY() + '?t=' + TESTNO + '&s=' + LID() + '">My Report</a></div>'
+          : '<p class="rules">Your teacher will share your results with you. When your teacher sends them, a <b>My Report</b> button appears here' + (IN_SEB ? '' : ' on this device') + ', and your report can also come to you on WhatsApp.</p>')
         + (IN_SEB ? '<div class="start-actions" style="justify-content:center"><a class="btn primary" href="/seb-done">Exit Safe Exam Browser</a></div>' : '')
       : offline ? '<p class="send">No internet connection. Your answers are saved on this device and will be sent to your teacher as soon as the internet is back. Keep this page open.</p>'
       : '<p class="send">Sending your answers to your teacher…</p><p class="rules">Keep this page open until they are sent.</p>';
@@ -1909,6 +1934,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
       ${state}
     </div></div>`;
     if (!sent && window.TEST_ALERT && !sendTimer) sendResult();
+    if (sent && !S.mine && !myTimer) checkMine();
   }
 
   // as in Bluebook: no break and no button between the two Math modules; Module 2 follows by itself after a short loading screen
@@ -2122,6 +2148,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
         <li><b>${TEST.minutes}</b><span>minutes each</span></li>
       </ul>
       <p class="rules">Your teacher will give you the 6-digit start code. When you enter it and select <b>Start Test</b>, your timer starts.</p>
+      ${IN_SEB && !okPhone(S.phone) ? `<label class="name-field">WhatsApp number (yours or a parent's)<input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(S.phone || '')}" placeholder="e.g. 01012345678"></label>` : ''}
       <div class="code-boxes" role="group" aria-label="Start code">${Array.from({ length: 6 }, (_, i) => `<input class="code-box" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit ${i + 1}">`).join('')}</div>
       <p class="code-err" id="codeErr" role="alert"></p>
       ${IN_SEB ? `<p class="rules watch-note">${SEB_WARN}</p>` : `<p class="rules watch-note"><b>Do not leave the test until you see Test complete.</b> ${ALERT_ON() ? 'When the test starts, the moment you leave it, your teacher is told at once, with your name, the question and the time.' : 'When the test starts, the moment you leave it, it is recorded with the time, and your teacher sees it.'}</p>`}
@@ -2142,11 +2169,14 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
         if (e.key === 'Enter' && !go.disabled) go.click();
       });
     });
+    const ph = document.getElementById('ph');
+    if (ph) ph.addEventListener('input', () => { S.phone = ph.value; save(); });
     go.onclick = async () => {
+      if (ph && !okPhone(ph.value)) { ph.focus(); ph.classList.add('need'); err.textContent = 'Write your WhatsApp number (yours or a parent\'s).'; return; }
       goFull();
       go.disabled = true; go.textContent = 'Checking…';
       const ok = await checkCode(val());
-      if (ok === true) { onOk(); return; }
+      if (ok === true) { sendPhone(); onOk(); return; }
       go.textContent = 'Start Test'; go.disabled = false;
       err.textContent = ok === 'offline' ? 'No internet connection. Connect and select Start Test again.'
         : ok === 'none' ? 'This test has no start code yet. Ask your teacher.'
