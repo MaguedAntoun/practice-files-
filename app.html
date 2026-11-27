@@ -777,9 +777,9 @@ class Component extends DCLogic {
       const a = s.answers[mod][i], k = B_ && E_ ? this.keyOf(B_, E_, mod, i) : null, ok = B_ && E_ ? this.isCorrect(B_, E_, mod, i, a) : false, skipped = a == null || a === '';
       all.push({ mod, i, ok, mk: !!s.marked[mod][i], label: 'M' + (mod + 1) + ' · Q' + (i + 1), yours: this.ansEl(this.isMcqKey(k), a), key: keyText(k), verdict: ok ? 'Correct' : skipped ? 'Omitted' : 'Incorrect', color: ok ? 'oklch(0.5 0.13 150)' : 'oklch(0.55 0.18 27)' });
     } });
-    const items = all.filter(r => !(s.filter === 'wrong' && (r.ok || r.verdict === 'Omitted')) && !(s.filter === 'omit' && r.verdict !== 'Omitted') && !(s.filter === 'marked' && !r.mk)).map(r => ({ ...r, open: () => this.setState({ viewQ: r.mod * 22 + r.i }) }));
+    const items = all.filter(r => !(s.filter === 'right' && !r.ok) && !(s.filter === 'wrong' && (r.ok || r.verdict === 'Omitted')) && !(s.filter === 'omit' && r.verdict !== 'Omitted') && !(s.filter === 'marked' && !r.mk)).map(r => ({ ...r, open: () => this.setState({ viewQ: r.mod * 22 + r.i }) }));
     const vq = s.viewQ != null ? all[s.viewQ] : null;
-    const filters = [['all', 'All 44'], ['wrong', 'Incorrect'], ['omit', 'Omitted'], ['marked', 'Marked']].map(([id, label]) => ({ label, bg: s.filter === id ? '#fff' : 'transparent', shadow: s.filter === id ? '0 1px 2px rgba(0,0,0,.12)' : 'none', pick: () => this.setState({ filter: id }) }));
+    const filters = [['all', 'All 44'], ['right', 'Correct'], ['wrong', 'Incorrect'], ['omit', 'Omitted']].map(([id, label]) => ({ label, bg: s.filter === id ? '#fff' : 'transparent', shadow: s.filter === id ? '0 1px 2px rgba(0,0,0,.12)' : 'none', pick: () => this.setState({ filter: id }) }));
 
     const t = s.timeLeft;
     return {
