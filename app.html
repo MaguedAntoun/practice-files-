@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Digital SAT Real Tests Online</title>
+<meta name="description" content="Digital SAT Real Tests Online: every Math exam of the Real Tests books, timed like test day, with the Desmos calculator.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DSAT Online">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script async src="https://www.desmos.com/api/v1.12/calculator.js?apiKey=14f09df3c9a242d8a2fcdaadfe4cbc3a"></script>
+<style>*{box-sizing:border-box}html,body{margin:0;background:#fff;overscroll-behavior:none}body{font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1c20;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}a{color:#2b4bce}button{font-family:inherit;cursor:pointer;color:inherit}input{font-family:inherit}
+#boot{position:fixed;inset:0;display:grid;place-items:center;font-size:15px;color:#5d606b}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stats>div{min-width:0}.stats>div:nth-child(2){border-right:0!important}.stats>div:nth-child(-n+2){border-bottom:1px solid #e3e4e8}.hdr{padding:0 10px!important;gap:6px!important}.tool{width:50px!important;height:56px!important}.tlab{font-size:10px!important}.mtitle{font-size:13px!important}.rgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.ftr{padding:0 10px!important}.hdr{grid-template-columns:minmax(0,1fr) auto auto!important}.tmr{font-size:18px!important}.tool:last-child{width:38px!important}}
+/* Bluebook look */
+.hdr{border-bottom:0!important;background-image:repeating-linear-gradient(90deg,#16173f 0 22px,transparent 22px 25px);background-size:100% 2px;background-repeat:no-repeat;background-position:left bottom}
+.qbar{background-image:repeating-linear-gradient(90deg,#6b6e78 0 16px,transparent 16px 19px);background-size:100% 1.5px;background-repeat:no-repeat;background-position:left bottom}
+.ftr{background-image:repeating-linear-gradient(90deg,#6b6e78 0 16px,transparent 16px 19px)!important;background-size:100% 1.5px!important;background-repeat:no-repeat!important;background-position:left top!important}
+.tool{background:transparent!important}.tool .tlab{border-bottom:3px solid transparent;padding-bottom:2px}.tool[aria-pressed="true"] .tlab{border-bottom-color:#2a2f3a}
+.mtitle .ts{display:none}
+.qw{container:qw/inline-size}
+.chs{display:flex;flex-direction:column;gap:14px;max-width:640px;width:100%;container-type:inline-size}
+.chr{display:flex;align-items:center;gap:10px}
+.ch{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:14px;background:#fff;border-radius:10px;text-align:left;font:inherit;color:#1b1c20}
+.chl{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #1b1c20;display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1}
+.chc{flex:1;min-width:0;display:flex;align-items:center}.chc img{display:block;max-width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.chx{position:absolute;left:-8px;right:-8px;top:50%;height:2px;margin-top:-1px;background:#1b1c20;pointer-events:none}
+.elb{flex:none;width:46px;height:40px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.elc{position:relative;width:27px;height:27px;border:1.6px solid #1b1c20;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1}
+.elc span{position:absolute;left:-5px;right:-5px;top:50%;height:1.6px;margin-top:-.8px;background:#1b1c20}
+.undo{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.vtag{flex:none;font-size:12px;font-weight:700;white-space:nowrap}
+.sprw{display:none}
+.sprn{border:1px solid #d9dae0;border-radius:10px;padding:10px 14px;background:#fafafb}.sprn summary{cursor:pointer;font-size:14px;font-weight:700}
+.sprt{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}.sprt th,.sprt td{border:1px solid #9a9ca6;padding:6px 8px;text-align:center;vertical-align:top}.sprt th{background:#f0f1f4;font-size:12.5px}
+@container qw (min-width:880px){.qb.spr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start;align-content:start}.qb.spr>*{grid-column:2}.qb.spr>.sprw{display:block;grid-column:1;grid-row:1/span 6;border-right:1px solid #d9dae0;padding-right:30px}.qb.spr .sprn{display:none}}
+.fname{min-width:0;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmid{display:flex;justify-content:center;min-width:0}
+.qnb{border:0;background:#1b1c20;color:#fff;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap}.qnb .car{font-size:10px}
+.fbtns{display:flex;justify-content:flex-end;gap:10px}
+.fbtn{border:0;background:#2b4bce;color:#fff;border-radius:999px;padding:12px 28px;font-size:15px;font-weight:700}
+.moremenu{position:absolute;top:70px;right:12px;z-index:41;background:#fff;border:1px solid #d9dae0;border-radius:10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.3);padding:6px 0;min-width:250px;max-width:calc(100% - 24px);display:flex;flex-direction:column}
+.mi{display:flex;align-items:center;gap:12px;border:0;background:transparent;text-align:left;padding:11px 16px;font-size:14.5px;font-weight:500;min-height:44px}.mic{width:22px;display:grid;place-items:center}.mon{width:16px;font-weight:700;color:#2b4bce}
+.info{font-size:14px;line-height:1.6;color:#2c2e35}.info h4{margin:12px 0 4px;font-size:14.5px;color:#1b1c20}.info h4:first-child{margin-top:0}.info p{margin:0 0 8px}.info ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+.kt{border-collapse:collapse;width:100%;font-size:13.5px}.kt th,.kt td{border-bottom:1px solid #e3e4e8;padding:7px 6px;text-align:left;vertical-align:top}.kt td:last-child{font-weight:600;white-space:nowrap}
+.lrh{position:absolute;left:50%;width:72px;height:22px;background:#fff;pointer-events:auto;touch-action:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}.lrh span{width:28px;height:2px;border-radius:1px;background:#5d606b}
+.ch img{mix-blend-mode:multiply}@media (hover:none){.ch.ch:hover{background:#fff!important}}
+/* iPhone Safari 26: the page never scrolls under the status bar, and an opaque fixed white strip at the top keeps the header sharp (no frosted edge blur) */html,body{position:fixed;inset:0;overflow:hidden;height:100%}[data-screen-label="App"]{position:fixed!important;inset:0!important;height:auto!important;min-height:0!important}#topstrip{position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top,0px),1px);background:#fff;z-index:2147483647;pointer-events:none}
+@media (max-width:640px){.mtitle .tl{display:none}.mtitle .ts{display:inline}.mk{font-size:13px!important;gap:6px!important}.ngrid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:24px 10px!important}.kt td:last-child{white-space:normal}}
+@media (max-width:520px){.ftr{grid-template-columns:minmax(0,max-content) minmax(0,1fr) auto!important;gap:6px!important}.fbtns{gap:6px}.fbtn{padding:9px 16px;font-size:14px}.qnb{padding:8px 10px;font-size:13px;gap:4px}
+.ch{gap:10px}.chl{width:27px;height:27px;font-size:14px}.chr{gap:4px}.elb{width:38px}}
+
+</style>
+</head>
+<body><div id="topstrip"></div>
+<div id="app"><div id="boot">Loading Digital SAT Real Tests Online…</div></div>
+<template id="tpl">
+<div data-screen-label="App" style="position:relative;width:100%;height:100vh;height:100dvh;min-height:480px;background:#fff;overflow:hidden">
+  <div style="position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px)">
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="01 Library" style="position:absolute;inset:0;overflow:auto;padding:48px max(24px,calc((100% - 1040px)/2)) 40px;display:flex;flex-direction:column;gap:32px">
+        <div style="display:flex;flex-direction:column;gap:8px;padding-top:8px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5d606b">Digital SAT · Real Tests · Online</div>
+          <div style="font-family:'Source Serif 4',serif;font-size:42px;line-height:1.1;font-weight:600;text-wrap:pretty">Practise like test day</div>
+          <div style="font-size:16px;line-height:1.55;color:#4a4d57;text-wrap:pretty;max-width:640px">Every exam from your three Real Tests books, timed like the real test: 2 modules, 22 questions each, 35 minutes per module.</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px">
+          <sc-for list="{{ books }}" as="b" hint-placeholder-count="3">
+            <button onClick="{{ b.open }}" style="all:unset;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) 14px;gap:16px;align-items:center;padding:20px;border:1px solid #d9dae0;border-radius:14px;background:#fff" style-hover="border-color:#9a9ca6">
+              <div style="height:72px;border-radius:8px;background:#1b1c20;color:#fff;display:grid;place-items:center;font-family:'Source Serif 4',serif;font-size:40px;font-weight:600">{{ b.part }}</div>
+              <div style="display:flex;flex-direction:column;gap:5px;min-width:0">
+                <div style="font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5d606b">Digital SAT Real Tests</div>
+                <div style="font-size:19px;font-weight:700">Part {{ b.part }}</div>
+                <div style="font-size:13px;color:#4a4d57">{{ b.meta }}</div>
+                <sc-if value="{{ b.loaded }}">
+                  <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
+                    <div style="flex:1;height:4px;border-radius:2px;background:#ebecf0;overflow:hidden"><div style="height:100%;width:{{ b.progressW }};background:#2b4bce"></div></div>
+                    <div style="font-size:11.5px;color:#5d606b;font-variant-numeric:tabular-nums">{{ b.doneLabel }}</div>
+                  </div>
+                </sc-if>
+              </div>
+              <div style="font-size:20px;color:#9a9ca6">›</div>
+            </button>
+          </sc-for>
+        </div>
+        <div style="font-size:13px;line-height:1.5;color:#7a7d87;text-wrap:pretty">65 exams and 2,860 questions taken page by page from your three books, with every graph, figure and table as printed.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isBook }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="02 Book" style="position:absolute;inset:0;display:flex;flex-direction:column">
+        <div style="padding:20px max(24px,calc((100% - 1040px)/2)) 22px;border-bottom:1px solid #e3e4e8;display:flex;flex-direction:column;gap:10px">
+          <button onClick="{{ goHome }}" style="all:unset;cursor:pointer;font-size:14px;font-weight:600;color:#2b4bce;display:flex;gap:6px;align-items:center;min-height:32px">‹ Library</button>
+          <div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5d606b">Digital SAT Real Tests</div>
+          <div style="font-family:'Source Serif 4',serif;font-size:36px;font-weight:600;line-height:1.1">Part {{ bookPart }}</div>
+          <div style="font-size:13px;color:#4a4d57">{{ bookMeta }}</div>
+        </div>
+        <sc-if value="{{ bookEmpty }}">
+          <div style="padding:32px 24px;display:flex;flex-direction:column;gap:10px;text-align:center;align-items:center">
+            <div style="font-size:16px;font-weight:700">This book isn't loaded yet</div>
+            <div style="font-size:14px;line-height:1.5;color:#4a4d57;text-wrap:pretty">Upload Digital SAT Real Tests Part {{ bookPart }} and its exams will show up here, each one with 2 timed modules.</div>
+          </div>
+        </sc-if>
+        <div style="flex:1;overflow:auto;padding:20px max(24px,calc((100% - 1040px)/2)) 36px">
+         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:12px">
+          <sc-for list="{{ exams }}" as="e" hint-placeholder-count="8">
+            <button onClick="{{ e.open }}" style="all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:12px;align-items:center;padding:16px 20px;border:1px solid #e3e4e8;border-radius:12px;min-height:72px;background:#fff" style-hover="background:#f6f7f9;border-color:#9a9ca6">
+              <div style="display:flex;flex-direction:column;gap:3px">
+                <div style="font-size:15.5px;font-weight:700">{{ e.label }}</div>
+                <div style="font-size:13px;color:#2c2e35;line-height:1.35">{{ e.title }}</div>
+                <div style="font-size:12.5px;color:{{ e.statusColor }}">{{ e.status }}</div>
+              </div>
+              <div style="font-size:12px;font-weight:600;color:#5d606b">{{ e.cta }}</div>
+              <div style="font-size:18px;color:#9a9ca6">›</div>
+            </button>
+          </sc-for>
+         </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isIntro }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="03 Exam intro" style="position:absolute;inset:0;overflow:auto;padding:24px max(24px,calc((100% - 760px)/2)) 40px;display:flex;flex-direction:column;gap:22px">
+        <button onClick="{{ goBook }}" style="all:unset;cursor:pointer;font-size:14px;font-weight:600;color:#2b4bce;min-height:32px;display:flex;align-items:center">‹ Part {{ bookPart }}</button>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5d606b">Real Tests · Part {{ bookPart }}</div>
+          <div style="font-family:'Source Serif 4',serif;font-size:40px;font-weight:600;line-height:1.1">{{ examLabel }}</div>
+          <div style="font-size:15px;line-height:1.4;color:#2c2e35">{{ examTitle }}</div>
+        </div>
+        <div style="border:1px solid #d9dae0;border-radius:14px;overflow:hidden;flex:none">
+          <div class="stats" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+            <div style="padding:16px 18px;border-right:1px solid #e3e4e8;display:flex;flex-direction:column;gap:3px"><div style="font-size:12.5px;color:#5d606b">Modules</div><div style="font-size:22px;font-weight:700">2</div></div>
+            <div style="padding:16px 18px;border-right:1px solid #e3e4e8;display:flex;flex-direction:column;gap:3px"><div style="font-size:12.5px;color:#5d606b">Questions</div><div style="font-size:22px;font-weight:700">22 <span style="font-size:13px;font-weight:500;color:#5d606b">each</span></div></div>
+            <div style="padding:16px 18px;border-right:1px solid #e3e4e8;display:flex;flex-direction:column;gap:3px"><div style="font-size:12.5px;color:#5d606b">Time per module</div><div style="font-size:22px;font-weight:700">{{ minsLabel }}</div></div>
+            <div style="padding:16px 18px;display:flex;flex-direction:column;gap:3px"><div style="font-size:12.5px;color:#5d606b">Total</div><div style="font-size:22px;font-weight:700">44 <span style="font-size:13px;font-weight:500;color:#5d606b">questions</span></div></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:14px;font-weight:700">Built-in tools</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span style="font-size:13px;padding:6px 11px;border-radius:999px;background:#eef0f4">Desmos calculator</span>
+            <span style="font-size:13px;padding:6px 11px;border-radius:999px;background:#eef0f4">Reference sheet</span>
+            <span style="font-size:13px;padding:6px 11px;border-radius:999px;background:#eef0f4">Mark for review</span>
+            <span style="font-size:13px;padding:6px 11px;border-radius:999px;background:#eef0f4">Answer eliminator</span>
+            <span style="font-size:13px;padding:6px 11px;border-radius:999px;background:#eef0f4">Question navigator</span>
+          </div>
+        </div>
+        <div style="font-size:13.5px;line-height:1.55;color:#4a4d57;text-wrap:pretty">The timer runs for the whole module and never pauses. When it reaches 0:00 the module is submitted and Module 2 starts. You can't go back to Module 1.</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:6px">
+          <button onClick="{{ start }}" style="border:0;background:#2b4bce;color:#fff;border-radius:999px;padding:15px 44px;font-size:16px;font-weight:700" style-hover="background:#1d3399">{{ startLabel }}</button>
+          <sc-if value="{{ hasSaved }}">
+            <button onClick="{{ startOver }}" style="border:1px solid #c9cbd2;background:#fff;border-radius:999px;padding:13px 32px;font-size:15px;font-weight:600">Start over</button>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isExamChrome }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="04 Exam" style="position:absolute;inset:0;display:flex;flex-direction:column">
+        <div class="hdr" style="height:72px;flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:0 24px;border-bottom:1px dashed #8d909a">
+          <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+            <div class="mtitle" style="font-size:17px;font-weight:700;line-height:1.2"><span class="tl">{{ moduleTitle }}</span><span class="ts">{{ moduleShort }}</span></div>
+            <button onClick="{{ openDirections }}" style="all:unset;cursor:pointer;font-size:14px;color:#4a4d57;display:flex;gap:4px;align-items:center">Directions <span style="font-size:10px">▾</span></button>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:80px">
+            <sc-if value="{{ timerShown }}"><div class="tmr" style="font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:{{ timerColor }}">{{ timerText }}</div></sc-if>
+            <sc-if value="{{ timerHidden }}"><div style="width:18px;height:18px;border:2px solid #1b1c20;border-radius:50%;position:relative"><div style="position:absolute;left:6px;top:2px;width:2px;height:6px;background:#1b1c20"></div></div></sc-if>
+            <button onClick="{{ toggleTimer }}" style="border:1px solid #1b1c20;background:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 14px;line-height:1.5">{{ timerBtn }}</button>
+          </div>
+          <div style="display:flex;gap:6px;justify-self:end">
+            <button class="tool" aria-pressed="{{ desmosOn }}" onClick="{{ toggleDesmos }}" style="border:0;background:{{ desmosBtnBg }};border-radius:8px;width:78px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+              <div style="width:15px;height:19px;border:1.8px solid #1b1c20;border-radius:3px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:6px 2px 2px"><div style="background:#1b1c20"></div><div style="background:#1b1c20"></div><div style="background:#1b1c20"></div><div style="background:#1b1c20"></div></div>
+              <div class="tlab" style="font-size:12.5px;font-weight:600">Calculator</div>
+            </button>
+            <button class="tool" aria-pressed="{{ refOn }}" onClick="{{ toggleRef }}" style="border:0;background:{{ refBtnBg }};border-radius:8px;width:78px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+              <div style="font-family:'Source Serif 4',serif;font-size:15px;font-style:italic;font-weight:600;line-height:19px;height:19px">x<sup style="font-size:9px">2</sup></div>
+              <div class="tlab" style="font-size:12.5px;font-weight:600">Reference</div>
+            </button>
+            <button class="tool" aria-pressed="{{ moreOn }}" onClick="{{ toggleMore }}" style="border:0;background:{{ moreBtnBg }};border-radius:8px;width:60px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+              <div style="display:flex;flex-direction:column;gap:2.5px;height:19px;justify-content:center"><div style="width:4px;height:4px;border-radius:50%;background:#1b1c20"></div><div style="width:4px;height:4px;border-radius:50%;background:#1b1c20"></div><div style="width:4px;height:4px;border-radius:50%;background:#1b1c20"></div></div>
+              <div class="tlab" style="font-size:12.5px;font-weight:600">More</div>
+            </button>
+          </div>
+        </div>
+
+        <sc-if value="{{ isExam }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1;min-height:0;overflow:auto;padding-left:{{ contentPadL }};padding-right:{{ contentPadR }};transition:padding .25s ease">
+           <div class="qw" style="max-width:{{ qMax }};margin:0 auto;padding:28px 24px 0">
+            <div class="qbar" style="display:flex;align-items:center;gap:12px;background:#f0f1f4;height:44px;padding-right:8px">
+              <div style="width:38px;height:44px;flex:none;background:#1b1c20;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px">{{ qNum }}</div>
+              <button class="mk" onClick="{{ toggleMark }}" aria-pressed="{{ isMarked }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-height:44px;white-space:nowrap">
+                <svg width="14" height="18" viewBox="0 0 12 16"><polygon points="1,1 11,1 11,15 6,11 1,15" fill="{{ markFill }}" stroke="{{ markStroke }}" stroke-width="1.6" stroke-linejoin="round"></polygon></svg>
+                Mark for Review
+              </button>
+              <div style="flex:1"></div>
+              <sc-if value="{{ isMcq }}">
+                <button onClick="{{ toggleElimMode }}" aria-pressed="{{ elimMode }}" aria-label="Answer eliminator" title="Cross out answer choices" style="flex:none;border:1px solid {{ elimBtnBorder }};background:{{ elimBtnBg }};border-radius:6px;height:30px;padding:0 8px;position:relative;font-size:12px;font-weight:700;color:{{ elimBtnColor }}">ABC<div style="position:absolute;left:5px;right:5px;top:50%;height:1.5px;background:currentColor"></div></button>
+              </sc-if>
+            </div>
+            <div class="qb {{ qbCls }}" style="padding:22px 0 36px;display:flex;flex-direction:column;gap:22px"><sc-if value="{{ isSpr }}"><div class="sprw"><div style="font-size:16px;font-weight:700;margin-bottom:10px">Student-produced response directions</div><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.5;color:#2c2e35"><li>If you find <b>more than one correct answer</b>, enter only one answer.</li><li>You can enter up to 5 characters for a <b>positive</b> answer and up to 6 characters (including the negative sign) for a <b>negative</b> answer.</li><li>If your answer is a <b>fraction</b> that doesn't fit in the provided space, enter the decimal equivalent.</li><li>If your answer is a <b>decimal</b> that doesn't fit in the provided space, enter it by truncating or rounding at the fourth digit.</li><li>If your answer is a <b>mixed number</b> (such as 3½), enter it as an improper fraction (7/2) or its decimal equivalent (3.5).</li><li>Don't enter <b>symbols</b> such as a percent sign, comma, or dollar sign.</li></ul><div style="font-size:14px;font-weight:700;margin:16px 0 8px;text-align:center">Examples</div><table class="sprt"><tr><th>Answer</th><th>Acceptable ways to enter answer</th><th>Unacceptable: will NOT receive credit</th></tr><tr><td>3.5</td><td>3.5<br>3.50<br>7/2</td><td>31/2<br>3 1/2</td></tr><tr><td>2/3</td><td>2/3<br>.6666<br>.6667<br>0.666<br>0.667</td><td>0.66<br>.66<br>0.67<br>.67</td></tr><tr><td>-1/3</td><td>-1/3<br>-.3333<br>-0.333</td><td>-.33<br>-0.33</td></tr></table></div></sc-if>
+              <sc-if value="{{ qReady }}"><img src="{{ qImg }}" alt="Question {{ qNum }}" style="display:block;width:100%;max-width:640px;height:auto;min-height:60px"></sc-if><sc-if value="{{ qLoading }}"><div style="min-height:120px;display:grid;place-items:center;font-size:15px;color:#5d606b">{{ qLoadText }}</div></sc-if>
+              <sc-if value="{{ showChoices }}">
+                <div class="chs" role="radiogroup" aria-label="Answer choices">
+                  <sc-for list="{{ choices }}" as="c">
+                    <div class="chr">
+                      <button class="ch" onClick="{{ c.select }}" role="radio" aria-checked="{{ c.sel }}" aria-label="Choice {{ c.letter }}{{ c.elimText }}" style="border:{{ c.border }};padding:{{ c.pad }};min-height:{{ c.minH }}" style-hover="background:#f7f8fa">
+                        <span class="chl" style="border-color:{{ c.circBorder }};background:{{ c.circBg }};color:{{ c.circFg }};opacity:{{ c.opacity }}">{{ c.letter }}</span>
+                        <span class="chc" style="opacity:{{ c.opacity }}"><sc-if value="{{ c.img }}"><img src="{{ c.img }}" alt="" draggable="false" style="width:{{ c.w }}"></sc-if></span>
+                        <sc-if value="{{ c.eliminated }}"><span class="chx"></span></sc-if>
+                      </button>
+                      <sc-if value="{{ elimMode }}"><button class="elb" onClick="{{ c.toggleElim }}" aria-label="{{ c.elimAria }}">
+                        <sc-if value="{{ c.eliminated }}"><span class="undo">Undo</span></sc-if>
+                        <sc-if value="{{ c.notElim }}"><span class="elc">{{ c.letter }}<span></span></span></sc-if>
+                      </button></sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ isSpr }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <details class="sprn"><summary>Student-produced response directions</summary><div style="padding:12px 2px 4px"><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.5;color:#2c2e35"><li>If you find <b>more than one correct answer</b>, enter only one answer.</li><li>You can enter up to 5 characters for a <b>positive</b> answer and up to 6 characters (including the negative sign) for a <b>negative</b> answer.</li><li>If your answer is a <b>fraction</b> that doesn't fit in the provided space, enter the decimal equivalent.</li><li>If your answer is a <b>decimal</b> that doesn't fit in the provided space, enter it by truncating or rounding at the fourth digit.</li><li>If your answer is a <b>mixed number</b> (such as 3½), enter it as an improper fraction (7/2) or its decimal equivalent (3.5).</li><li>Don't enter <b>symbols</b> such as a percent sign, comma, or dollar sign.</li></ul><div style="font-size:14px;font-weight:700;margin:16px 0 8px;text-align:center">Examples</div><table class="sprt"><tr><th>Answer</th><th>Acceptable ways to enter answer</th><th>Unacceptable: will NOT receive credit</th></tr><tr><td>3.5</td><td>3.5<br>3.50<br>7/2</td><td>31/2<br>3 1/2</td></tr><tr><td>2/3</td><td>2/3<br>.6666<br>.6667<br>0.666<br>0.667</td><td>0.66<br>.66<br>0.67<br>.67</td></tr><tr><td>-1/3</td><td>-1/3<br>-.3333<br>-0.333</td><td>-.33<br>-0.33</td></tr></table></div></details>
+                  <input value="{{ sprValue }}" onChange="{{ onSpr }}" inputmode="decimal" placeholder="Your answer" style="width:100%;max-width:220px;height:52px;border:1.5px solid #1b1c20;border-radius:8px;padding:0 14px;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;outline:none" style-focus="border-color:#2b4bce;box-shadow:0 0 0 3px rgba(43,75,206,.18)">
+                  <div style="display:flex;align-items:center;gap:10px;min-height:44px">
+                    <div style="font-size:13px;font-weight:600;color:#4a4d57">Answer Preview:</div>
+                    <div style="font-family:'Source Serif 4',serif;font-size:19px;font-weight:600">{{ sprPreview }}</div>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+           </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+          <div data-screen-label="05 Check your work" style="flex:1;min-height:0;overflow:auto;padding:36px max(24px,calc((100% - 820px)/2));display:flex;flex-direction:column;gap:18px">
+            <div style="font-family:'Source Serif 4',serif;font-size:32px;font-weight:600;text-align:center">Check Your Work</div>
+            <div style="font-size:15px;line-height:1.55;color:#4a4d57;text-align:center;text-wrap:pretty">On test day, you won't be able to move on to the next module until time expires. For these practice questions, you can click Next when you're ready to move on.</div>
+            <div style="border:1px solid #d9dae0;border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:18px">
+              <div style="font-size:15px;font-weight:700">{{ moduleTitle }} Questions</div>
+              <div style="display:flex;gap:14px;font-size:11.5px;color:#4a4d57;border-bottom:1px solid #e3e4e8;padding-bottom:12px;flex-wrap:wrap">
+                <span style="display:flex;gap:5px;align-items:center"><span style="width:12px;height:12px;border:1.4px dashed #6b6e78;border-radius:2px"></span>Unanswered</span>
+                                <span style="display:flex;gap:5px;align-items:center"><svg width="9" height="12"><polygon points="0,0 9,0 9,12 4.5,8.5 0,12" fill="#c8312a"></polygon></svg>For Review</span>
+              </div>
+              <div class="rgrid" style="display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:14px 12px">
+                <sc-for list="{{ navItems }}" as="b" hint-placeholder-count="22">
+                  <button onClick="{{ b.go }}" style="position:relative;aspect-ratio:1;border:{{ b.border }};background:{{ b.bg }};color:{{ b.color }};font-weight:700;font-size:15px;border-radius:5px;padding:0">{{ b.n }}<sc-if value="{{ b.marked }}"><svg style="position:absolute;top:-5px;right:-4px" width="10" height="13"><polygon points="0,0 10,0 10,13 5,9 0,13" fill="#c8312a"></polygon></svg></sc-if></button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <div class="ftr" style="height:72px;flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:0 24px;background:#fff;position:relative;z-index:35">
+          <div class="fname">{{ studentName }}</div>
+          <div class="fmid"><sc-if value="{{ isExam }}"><button class="qnb" onClick="{{ openNav }}" aria-expanded="{{ navOpen }}">{{ navLabel }} <span class="car">{{ navCaret }}</span></button></sc-if></div>
+          <div class="fbtns"><sc-if value="{{ canBack }}"><button class="fbtn" onClick="{{ back }}" style-hover="background:#1d3399">Back</button></sc-if><button class="fbtn" onClick="{{ next }}" style-hover="background:#1d3399">Next</button></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTransition }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="06 Between modules" style="position:absolute;inset:0;padding:40px 24px 40px;display:flex;flex-direction:column;gap:16px;text-align:center;align-items:center">
+        <div style="flex:1"></div>
+        <div style="width:56px;height:56px;border-radius:50%;background:#1b1c20;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700">1</div>
+        <div style="font-family:'Source Serif 4',serif;font-size:34px;font-weight:600;line-height:1.15">{{ transitionTitle }}</div>
+        <div style="font-size:14.5px;line-height:1.55;color:#4a4d57;max-width:460px;text-wrap:pretty">Your answers are saved. You answered {{ m1Answered }} of 22. Module 2 starts with a new {{ minsLabel }} timer.</div>
+        <button onClick="{{ startM2 }}" style="margin-top:10px;border:0;background:#2b4bce;color:#fff;border-radius:999px;padding:15px 48px;font-size:16px;font-weight:700" style-hover="background:#1d3399">Start Module 2</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isResults }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="07 Results" style="position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column">
+        <div style="padding:20px max(24px,calc((100% - 900px)/2)) 22px;display:flex;flex-direction:column;gap:16px;border-bottom:1px solid #e3e4e8">
+          <button onClick="{{ goBook }}" style="all:unset;cursor:pointer;font-size:14px;font-weight:600;color:#2b4bce;min-height:32px;display:flex;align-items:center">‹ Part {{ bookPart }}</button>
+          <div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5d606b">{{ examLabel }} · Complete</div>
+          <div style="display:flex;align-items:baseline;gap:8px"><div style="font-family:'Source Serif 4',serif;font-size:52px;font-weight:600;line-height:1">{{ totalCorrect }}</div><div style="font-size:18px;color:#5d606b;font-weight:600">/ 44 correct</div></div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:12px">
+            <div style="background:#f3f4f7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#5d606b">Module 1</div><div style="font-size:18px;font-weight:700">{{ m1Correct }} / 22</div></div>
+            <div style="background:#f3f4f7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#5d606b">Module 2</div><div style="font-size:18px;font-weight:700">{{ m2Correct }} / 22</div></div>
+          </div>
+          <div style="display:flex;gap:6px;background:#eef0f4;border-radius:10px;padding:4px;max-width:452px">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+              <button onClick="{{ f.pick }}" style="flex:1;border:0;border-radius:7px;padding:8px 4px;font-size:13px;font-weight:600;background:{{ f.bg }};box-shadow:{{ f.shadow }}">{{ f.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:1">
+          <sc-for list="{{ resultItems }}" as="r" hint-placeholder-count="8">
+            <button onClick="{{ r.open }}" style="all:unset;cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px max(24px,calc((100% - 900px)/2));border-bottom:1px solid #eeeff2;min-height:56px" style-hover="background:#f6f7f9">
+              <div style="font-size:13px;font-weight:700">{{ r.label }}</div>
+              <div style="display:flex;gap:14px;font-size:13px;color:#4a4d57;align-items:center;flex-wrap:wrap">
+                <span style="display:flex;gap:5px;align-items:center">Yours <b style="font-family:'Source Serif 4',serif;font-size:15px;color:#1b1c20">{{ r.yours }}</b></span>
+                <sc-if value="{{ showKey }}"><span style="display:flex;gap:5px;align-items:center">Key <b style="font-family:'Source Serif 4',serif;font-size:15px;color:#1b1c20">{{ r.key }}</b></span></sc-if>
+              </div>
+              <div style="font-size:12px;font-weight:700;color:{{ r.color }}">{{ r.verdict }}</div>
+            </button>
+          </sc-for>
+          <sc-if value="{{ noResults }}"><div style="padding:28px 20px;text-align:center;font-size:14px;color:#5d606b">Nothing here.</div></sc-if>
+        </div>
+        <div style="padding:20px max(24px,calc((100% - 900px)/2)) 28px;display:flex;gap:12px;justify-content:flex-end">
+          <button onClick="{{ retake }}" style="width:200px;border:1px solid #c9cbd2;background:#fff;border-radius:999px;padding:13px;font-size:14.5px;font-weight:600">Retake exam</button>
+          <button onClick="{{ goHome }}" style="width:200px;border:0;background:#2b4bce;color:#fff;border-radius:999px;padding:13px;font-size:14.5px;font-weight:700">Library</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="position:absolute;left:0;top:72px;bottom:72px;width:{{ desmosW }};z-index:30;background:#fff;border-right:2px solid #1b1c20;display:flex;flex-direction:column;transform:{{ desmosTransform }};visibility:{{ desmosVis }};transition:transform .25s ease, width .25s ease;box-shadow:8px 0 24px -16px rgba(0,0,0,.35)">
+      <div style="height:42px;flex:none;display:flex;align-items:center;gap:8px;padding:0 6px 0 14px;background:#1b1c20;color:#fff">
+        <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0"><div style="font-size:13.5px;font-weight:700;margin-right:8px">Calculator</div><button onClick="{{ toGraph }}" style="border:1px solid rgba(255,255,255,.5);background:{{ graphTabBg }};color:{{ graphTabFg }};border-radius:999px;font-size:12px;font-weight:600;padding:4px 12px">Graphing</button><button onClick="{{ toSci }}" style="border:1px solid rgba(255,255,255,.5);background:{{ sciTabBg }};color:{{ sciTabFg }};border-radius:999px;font-size:12px;font-weight:600;padding:4px 12px">Scientific</button></div>
+        <sc-if value="{{ wide }}"><button onClick="{{ toggleDesmosFull }}" style="border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;font-size:12px;font-weight:600;padding:4px 12px">{{ desmosSizeLabel }}</button></sc-if>
+        <button onClick="{{ closePanel }}" style="border:0;background:transparent;color:#fff;font-size:22px;width:40px;height:40px;line-height:1">×</button>
+      </div>
+      <div ref="{{ desmosRef }}" style="flex:1;min-height:0;position:relative;display:{{ graphDisp }}"></div><div ref="{{ sciRef }}" style="flex:1;min-height:0;position:relative;display:{{ sciDisp }}"></div>
+      <sc-if value="{{ desmosFailed }}"><div style="position:absolute;inset:42px 0 0 0;display:grid;place-items:center;padding:24px;text-align:center;font-size:14px;color:#4a4d57;background:#fff">The Desmos calculator needs an internet connection. Check your connection and reopen the exam.</div></sc-if>
+    </div>
+
+    <sc-if value="{{ refOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;right:0;top:72px;bottom:72px;width:{{ refW }};z-index:31;background:#fff;border-left:2px solid #1b1c20;display:flex;flex-direction:column;box-shadow:-8px 0 24px -16px rgba(0,0,0,.35)">
+        <div style="height:42px;flex:none;display:flex;align-items:center;padding:0 6px 0 14px;background:#1b1c20;color:#fff"><div style="font-size:13.5px;font-weight:700;flex:1">Reference Sheet</div><button onClick="{{ closePanel }}" style="border:0;background:transparent;color:#fff;font-size:22px;width:40px;height:40px;line-height:1">×</button></div>
+        <div style="flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px;font-family:'Source Serif 4',serif">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="border:1px solid #e3e4e8;border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px"><svg width="56" height="56"><circle cx="28" cy="28" r="25" fill="none" stroke="#1b1c20" stroke-width="1.5"></circle><line x1="28" y1="28" x2="53" y2="28" stroke="#1b1c20" stroke-width="1.5"></line><circle cx="28" cy="28" r="2" fill="#1b1c20"></circle></svg><div style="font-size:15px;line-height:1.5;text-align:center"><i>A</i> = π<i>r</i><sup>2</sup><br><i>C</i> = 2π<i>r</i></div></div>
+            <div style="border:1px solid #e3e4e8;border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px"><svg width="72" height="56"><rect x="2" y="12" width="68" height="34" fill="none" stroke="#1b1c20" stroke-width="1.5"></rect></svg><div style="font-size:15px;line-height:1.5;text-align:center"><i>A</i> = ℓ<i>w</i></div></div>
+            <div style="border:1px solid #e3e4e8;border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px"><svg width="72" height="56"><polygon points="2,52 70,52 26,6" fill="none" stroke="#1b1c20" stroke-width="1.5"></polygon><line x1="26" y1="6" x2="26" y2="52" stroke="#1b1c20" stroke-width="1" stroke-dasharray="3 3"></line></svg><div style="font-size:15px;line-height:1.5;text-align:center;display:flex;align-items:center;gap:4px"><i>A</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;font-size:.85em;line-height:1.1"><span style="border-bottom:1px solid currentColor;padding:0 2px">1</span><span>2</span></span><i>bh</i></div></div>
+            <div style="border:1px solid #e3e4e8;border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px"><svg width="72" height="56"><polygon points="4,52 68,52 4,8" fill="none" stroke="#1b1c20" stroke-width="1.5"></polygon><polyline points="4,44 12,44 12,52" fill="none" stroke="#1b1c20" stroke-width="1.2"></polyline></svg><div style="font-size:15px;line-height:1.5;text-align:center"><i>c</i><sup>2</sup> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></div></div>
+          </div>
+          <div style="border:1px solid #e3e4e8;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+            <div style="font-family:'Public Sans',sans-serif;font-size:12px;font-weight:700;color:#5d606b;text-transform:uppercase;letter-spacing:.05em">Special right triangles</div>
+            <div style="font-size:15px;line-height:1.6">30°–60°–90°: sides <i>x</i>, <i>x</i>√3, 2<i>x</i></div>
+            <div style="font-size:15px;line-height:1.6">45°–45°–90°: sides <i>s</i>, <i>s</i>, <i>s</i>√2</div>
+          </div>
+          <div style="border:1px solid #e3e4e8;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+            <div style="font-family:'Public Sans',sans-serif;font-size:12px;font-weight:700;color:#5d606b;text-transform:uppercase;letter-spacing:.05em">Volume</div>
+            <div style="font-size:15px;line-height:1.7">Rectangular prism: <i>V</i> = ℓ<i>wh</i></div>
+            <div style="font-size:15px;line-height:1.7">Cylinder: <i>V</i> = π<i>r</i><sup>2</sup><i>h</i></div>
+            <div style="font-size:15px;line-height:1.7;display:flex;align-items:center;gap:4px">Sphere: <i>V</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;font-size:.85em;line-height:1.1"><span style="border-bottom:1px solid currentColor;padding:0 2px">4</span><span>3</span></span>π<i>r</i><sup>3</sup></div>
+            <div style="font-size:15px;line-height:1.7;display:flex;align-items:center;gap:4px">Cone: <i>V</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;font-size:.85em;line-height:1.1"><span style="border-bottom:1px solid currentColor;padding:0 2px">1</span><span>3</span></span>π<i>r</i><sup>2</sup><i>h</i></div>
+            <div style="font-size:15px;line-height:1.7;display:flex;align-items:center;gap:4px">Pyramid: <i>V</i> = <span style="display:inline-flex;flex-direction:column;align-items:center;font-size:.85em;line-height:1.1"><span style="border-bottom:1px solid currentColor;padding:0 2px">1</span><span>3</span></span>ℓ<i>wh</i></div>
+          </div>
+          <div style="font-size:14.5px;line-height:1.6;color:#2c2e35">The number of degrees of arc in a circle is 360.<br>The number of radians of arc in a circle is 2π.<br>The sum of the measures in degrees of the angles of a triangle is 180.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closePanel }}" style="position:absolute;inset:0;background:rgba(20,20,24,.38);z-index:40"></div>
+      <div role="dialog" aria-label="Questions" style="position:absolute;left:50%;transform:translateX(-50%);bottom:84px;width:min(600px,calc(100% - 24px));max-height:calc(100% - 170px);overflow:auto;z-index:41;background:#fff;border-radius:14px;padding:18px 22px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 40px -16px rgba(0,0,0,.4)">
+        <div style="display:flex;align-items:center"><div style="font-size:15px;font-weight:700;flex:1">{{ moduleTitle }} Questions</div><button onClick="{{ closePanel }}" style="border:0;background:transparent;font-size:24px;width:40px;height:40px;line-height:1">×</button></div>
+        <div style="display:flex;gap:14px;font-size:11.5px;color:#4a4d57;border-bottom:1px solid #e3e4e8;padding-bottom:12px;flex-wrap:wrap">
+          <span style="display:flex;gap:5px;align-items:center"><svg width="12" height="16" viewBox="0 0 12 16"><path d="M6 15.5C6 15.5 11 10 11 6A5 5 0 0 0 1 6C1 10 6 15.5 6 15.5Z" fill="#1b1c20"></path><circle cx="6" cy="6" r="2.1" fill="#fff"></circle></svg>Current</span>
+          <span style="display:flex;gap:5px;align-items:center"><span style="width:12px;height:12px;border:1.4px dashed #6b6e78;border-radius:2px"></span>Unanswered</span>
+          <span style="display:flex;gap:5px;align-items:center"><svg width="9" height="12"><polygon points="0,0 9,0 9,12 4.5,8.5 0,12" fill="#c8312a"></polygon></svg>For Review</span>
+        </div>
+        <div class="ngrid" style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:24px 12px;padding-top:12px">
+          <sc-for list="{{ navItems }}" as="b" hint-placeholder-count="22">
+            <button onClick="{{ b.go }}" style="position:relative;aspect-ratio:1;border:{{ b.border }};background:{{ b.bg }};color:{{ b.color }};font-weight:700;font-size:15px;border-radius:5px;padding:0">{{ b.n }}<sc-if value="{{ b.marked }}"><svg style="position:absolute;top:-5px;right:-4px" width="10" height="13"><polygon points="0,0 10,0 10,13 5,9 0,13" fill="#c8312a"></polygon></svg></sc-if><sc-if value="{{ b.current }}"><span style="position:absolute;top:-19px;left:50%;margin-left:-6px;line-height:0"><svg width="12" height="16" viewBox="0 0 12 16"><path d="M6 15.5C6 15.5 11 10 11 6A5 5 0 0 0 1 6C1 10 6 15.5 6 15.5Z" fill="#1b1c20"></path><circle cx="6" cy="6" r="2.1" fill="#fff"></circle></svg></span></sc-if></button>
+          </sc-for>
+        </div>
+        <button onClick="{{ gotoReview }}" style="align-self:center;border:1.5px solid #2b4bce;color:#2b4bce;background:#fff;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:700;margin-top:4px">Go to Review Page</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ dirOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closePanel }}" style="position:absolute;inset:0;background:rgba(20,20,24,.38);z-index:40"></div>
+      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(660px,calc(100% - 32px));max-height:80%;overflow:auto;z-index:41;background:#fff;border-radius:14px;padding:22px 26px 24px;box-shadow:0 20px 40px -16px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center"><div style="font-size:16px;font-weight:700;flex:1">Directions</div><button onClick="{{ closePanel }}" style="border:0;background:transparent;font-size:24px;width:40px;height:40px;line-height:1">×</button></div>
+        <div style="font-size:14px;line-height:1.6;color:#2c2e35;display:flex;flex-direction:column;gap:10px;text-wrap:pretty">
+          <div>The questions in this section address a number of important math skills.</div>
+          <div>Use of a calculator is permitted for all questions. A reference sheet, calculator, and these directions can be accessed throughout the test.</div>
+          <div>Unless otherwise indicated:</div>
+          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px"><li>All variables and expressions represent real numbers.</li><li>Figures provided are drawn to scale.</li><li>All figures lie in a plane.</li><li>The domain of a given function <i>f</i> is the set of all real numbers <i>x</i> for which <i>f</i>(<i>x</i>) is a real number.</li></ul>
+          <div>For <b>multiple-choice questions</b>, solve each problem and choose the correct answer from the choices provided. Each multiple-choice question has a single correct answer.</div>
+          <div>For <b>student-produced response questions</b>, solve each problem and enter your answer as described below.</div>
+          <div><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.5;color:#2c2e35"><li>If you find <b>more than one correct answer</b>, enter only one answer.</li><li>You can enter up to 5 characters for a <b>positive</b> answer and up to 6 characters (including the negative sign) for a <b>negative</b> answer.</li><li>If your answer is a <b>fraction</b> that doesn't fit in the provided space, enter the decimal equivalent.</li><li>If your answer is a <b>decimal</b> that doesn't fit in the provided space, enter it by truncating or rounding at the fourth digit.</li><li>If your answer is a <b>mixed number</b> (such as 3½), enter it as an improper fraction (7/2) or its decimal equivalent (3.5).</li><li>Don't enter <b>symbols</b> such as a percent sign, comma, or dollar sign.</li></ul><div style="font-size:14px;font-weight:700;margin:16px 0 8px;text-align:center">Examples</div><table class="sprt"><tr><th>Answer</th><th>Acceptable ways to enter answer</th><th>Unacceptable: will NOT receive credit</th></tr><tr><td>3.5</td><td>3.5<br>3.50<br>7/2</td><td>31/2<br>3 1/2</td></tr><tr><td>2/3</td><td>2/3<br>.6666<br>.6667<br>0.666<br>0.667</td><td>0.66<br>.66<br>0.67<br>.67</td></tr><tr><td>-1/3</td><td>-1/3<br>-.3333<br>-0.333</td><td>-.33<br>-0.33</td></tr></table></div>
+        </div>
+        <button onClick="{{ closePanel }}" style="align-self:flex-end;border:0;background:#2b4bce;color:#fff;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:700">Close</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ moreOpen }}">
+      <div onClick="{{ closePanel }}" style="position:absolute;inset:0;z-index:40"></div>
+      <div class="moremenu" role="menu">
+        <sc-for list="{{ moreItems }}" as="m">
+          <sc-if value="{{ m.sep }}"><div style="height:1px;background:#e3e4e8;margin:6px 0"></div></sc-if>
+          <button class="mi" role="menuitem" onClick="{{ m.go }}" style-hover="background:#f3f4f7"><span class="mic">{{ m.icon }}</span><span style="flex:1">{{ m.label }}</span><span class="mon">{{ m.tick }}</span></button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;background:rgba(20,20,24,.45);z-index:45;display:grid;place-items:center;padding:24px">
+        <div style="background:#fff;border-radius:16px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px;width:min(460px,100%)">
+          <div style="font-size:17px;font-weight:700">{{ confirmTitle }}</div>
+          <div style="font-size:14px;line-height:1.55;color:#4a4d57;text-wrap:pretty">{{ confirmBody }}</div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px">
+            <button onClick="{{ cancelConfirm }}" style="border:1px solid #c9cbd2;background:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600">Stay</button>
+            <button onClick="{{ doConfirm }}" style="border:0;background:#2b4bce;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700">Submit module</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ viewOpen }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="08 Question review" style="position:absolute;inset:0;z-index:44;background:#fff;display:flex;flex-direction:column">
+        <div style="height:60px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px 0 24px;border-bottom:1px solid #e3e4e8">
+          <div style="font-size:15px;font-weight:700;flex:1">{{ viewLabel }}</div>
+          <div style="font-size:12.5px;font-weight:700;color:{{ viewColor }}">{{ viewVerdict }}</div>
+          <button onClick="{{ closeView }}" style="border:0;background:transparent;font-size:24px;width:44px;height:44px;line-height:1">×</button>
+        </div>
+        <div style="flex:1;min-height:0;overflow:auto;padding:24px max(24px,calc((100% - 860px)/2));display:flex;flex-direction:column;gap:18px">
+          <sc-if value="{{ viewImg }}"><img src="{{ viewImg }}" alt="{{ viewLabel }}" style="display:block;width:100%;max-width:640px;height:auto"></sc-if><sc-if value="{{ viewHasChoices }}"><div class="chs"><sc-for list="{{ viewChoices }}" as="c"><div class="chr"><div class="ch" style="border:{{ c.border }};padding:{{ c.pad }};min-height:{{ c.minH }};cursor:default"><span class="chl" style="border-color:{{ c.circBorder }};background:{{ c.circBg }};color:{{ c.circFg }}">{{ c.letter }}</span><span class="chc"><sc-if value="{{ c.img }}"><img src="{{ c.img }}" alt="" style="width:{{ c.w }}"></sc-if></span><span class="vtag" style="color:{{ c.tagColor }}">{{ c.tag }}</span></div></div></sc-for></div></sc-if>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:12px">
+            <div style="background:#f3f4f7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px"><div style="font-size:12px;color:#5d606b">Your answer</div><div style="font-family:'Source Serif 4',serif;font-size:19px;font-weight:600">{{ viewYours }}</div></div>
+            <sc-if value="{{ showKey }}"><div style="background:#f3f4f7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px"><div style="font-size:12px;color:#5d606b">Correct answer</div><div style="font-family:'Source Serif 4',serif;font-size:19px;font-weight:600">{{ viewKey }}</div></div></sc-if>
+          </div>
+        </div>
+        <div style="height:72px;flex:none;border-top:1px solid #e3e4e8;display:flex;align-items:center;justify-content:space-between;padding:0 24px">
+          <div><sc-if value="{{ viewHasPrev }}"><button onClick="{{ viewPrev }}" style="border:1px solid #c9cbd2;background:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600">Previous</button></sc-if></div>
+          <div><sc-if value="{{ viewHasNext }}"><button onClick="{{ viewNext }}" style="border:0;background:#2b4bce;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700">Next</button></sc-if></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ infoOpen }}">
+      <div onClick="{{ closePanel }}" style="position:absolute;inset:0;background:rgba(20,20,24,.38);z-index:40"></div>
+      <div role="dialog" aria-label="{{ infoTitle }}" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100% - 24px));max-height:84%;overflow:auto;z-index:41;background:#fff;border-radius:14px;padding:20px 22px 22px;box-shadow:0 20px 40px -16px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center"><div style="font-size:17px;font-weight:700;flex:1">{{ infoTitle }}</div><button onClick="{{ closePanel }}" aria-label="Close" style="border:0;background:transparent;font-size:24px;width:40px;height:40px;line-height:1">×</button></div>
+        <div class="info">{{ infoBody }}</div>
+        <button onClick="{{ closePanel }}" style="align-self:flex-end;border:0;background:#2b4bce;color:#fff;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:700">Close</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ lrShown }}">
+      <div class="lr" aria-hidden="true" style="position:absolute;left:0;right:0;top:72px;bottom:72px;z-index:29;pointer-events:none;overflow:hidden">
+        <div style="position:absolute;left:0;right:0;top:0;height:{{ lrTop }};background:rgba(18,18,22,.62)"></div>
+        <div style="position:absolute;left:0;right:0;top:{{ lrBottom }};bottom:0;background:rgba(18,18,22,.62)"></div>
+        <div class="lrh" onPointerDown="{{ lrMove }}" title="Drag to move the Line Reader" style="top:{{ lrTop }};transform:translate(-50%,-100%);border-radius:8px 8px 0 0;cursor:grab"><span></span><span></span></div>
+        <div class="lrh" onPointerDown="{{ lrSize }}" title="Drag to change the height" style="top:{{ lrBottom }};transform:translateX(-50%);border-radius:0 0 8px 8px;cursor:ns-resize"><span></span><span></span></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ breakOpen }}">
+      <div data-screen-label="Unscheduled Break" style="position:absolute;inset:0;z-index:60;background:#1b1c20;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center">
+        <div style="font-size:28px;font-weight:700">Unscheduled Break</div>
+        <div style="font-size:15px;line-height:1.55;max-width:460px;color:#d9dae0">You may step away now. The test timer keeps running while you're away.</div>
+        <div style="border:1px solid rgba(255,255,255,.45);border-radius:12px;padding:16px 34px;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;color:#c9cbd2">Time left in this module</div><div style="font-size:40px;font-weight:800;font-variant-numeric:tabular-nums">{{ timerText }}</div></div>
+        <button onClick="{{ resumeBreak }}" style="margin-top:6px;border:0;background:#fedb00;color:#1b1c20;border-radius:999px;padding:14px 40px;font-size:16px;font-weight:700">Resume Testing</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;top:84px;left:50%;transform:translateX(-50%);z-index:50;background:#1b1c20;color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;white-space:nowrap">{{ toast }}</div>
+    </sc-if>
+  </div>
+</div>
+</template>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.DSAT_KEYS={"p1":[["B|D|A|A|40|D|D|B|-19|1/3, .3333|21/250, 0.084, .084|D|D|D|343|C|C|50|B|D|C|21/29, .7241","D|C|B|A|A|A|A|A|19/4, 4.75|8|2244|B|D|-11|35|6|D|A|A|A|C|B"],["D|C|2/7, .2857|B|C|A|A|A|D|8|138|B|C|D|C|3/11, .2727|33|A|A|A|98|-1146","C|B|21|77|A|D|C|C|C|D|A|C|B|A|B|B|D|26|D|-3/41, -.0731, -.0732|267.6|1/8, 0.125, .125"],["5|A|A|A|B|C|A|A|D|4.05|D|B|40|C|A|0.08, .08|B|77|D|A|A|B","C|D|B|B|C|D|B|255|B|D|D|D|.0028|3500|D|-256|24|D|1/22, .0454, .0455|A|A|B"],["B|C|D|C|A|8|C|D|3|A|B|28|B|192|D|A|A|C|D|C|338.4|21.06","D|B|D|A|A|D|C|B|A|D|C|96|A|D|C|81/83, .9759|D|D|A|215|27|-10, -15"],["A|A|C|88|B|63|D|A|C|8|D|B|C|B|A|10.25|D|B|D|0.34, .34|20.33|D","5|D|8|A|272|B|C|16|B|A|B|A|D|D|C|9|D|A|9.25|B|704|635"],["3|D|D|27|C|A|D|C|3610|B|A|C|26|B|19|18|C|158|A|B|A|C","D|B|A|D|C|B|B|C|-384|D|A|A|-266|D|D|242|B|31.8|D|D|A|B"],["A|A|D|47|B|19|D|A|D|C|D|12|B|C|B|45/4, 11.25|D|C|A|19/50, 0.38, .38|23.25|D","D|D|C|A|A|A|B|18|A|45|D|A|D|C|270|75|B|A|D|C|7/6, 1.166, 1.167|B"],["D|D|520|A|C|A|25|18|D|D|A|B|D|B|C|-5/9, -.5555, -.5556|B|A|C|2209|391|D","B|D|A|C|24|B|B|C|3/2, 1.5|D|B|A|18|A|15|C|39|C|D|1200|A|D"],["D|B|D|A|C|67|D|7|9|C|D|A|A|B|B|B|A|26|65|24|1/2, 0.5, .5|C","A|C|D|A|A|B|D|D|3|C|11|7/10, 0.7, .7|361|C|B|D|2210|B|C|A|D|A"],["164|D|C|C|B|25|488|D|A|42|B|B|330|C|A|D|A|18|B|D|C|D","B|B|B|C|C|C|C|D|B|A|25|B|A|103|A|D|A|4/225, .0177, .0178|B|D|700|-38"],["C|D|C|1756|D|B|D|81.65|D|2160|A|D|A|C|1/2, 0.5, .5|B|C|78|40|D|D|25","A|D|D|D|D|B|17|A|6|B|1896|C|D|D|D|B|C|1/33, .0303|D|923|D|B"],["130|D|150|A|D|D|D|A|D|D|C|C|B|A|A|176|A|B|A|-3|16|15","D|D|19|4|B|2.24|B|B|24|C|D|D|A|B|103|A|39|A|C|214/3, 71.33|B|A"],["10|98|D|B|124|A|C|D|C|735|A|B|D|A|B|C|B|C|700|-11/17, -0.647, -.647, -.6471|D|A","B|C|53|A|420|12|D|C|A|B|B|C|A|-24|A|B|35|C|D|D|D|19/2, 9.5"],["D|A|A|13|A|C|4|C|A|C|B|6|C|D|C|A|4/3, 1.333|555|B|83/84, 0.988, .988, .9881|C|C","A|B|A|D|D|B|C|D|70875|D|-7|C|40|6|-123|D|320|300|A|C|A|B"],["110|D|C|A|B|D|3500|1/2, 0.5, .5|C|D|13/4, 3.25|A|B|B|13/2, 6.5|B|D|D|36|D|A|C","A|B|A|D|D|B|C|D|70875|D|-7|C|40|6|-123|D|320|300|A|C|A|B"],["C|D|C|B|B|A|118|D|15|B|19/500, 0.038, .038|C|A|C|C|D|4, 5|-49|A|-314|B|0.866, .866","A|14, 15, 16|B|D|D|A|3|C|28/3, 9.333|A|D|B|A|14100|B|630|A|D|D|C|D|56.5"],["C|D|B|D|D|A|188|D|D|12|B|C|A|C|B|B|5, 6|-49|A|-117|B|0.866, .866","A|A|23|C|D|C|4.59|B|C|B|A|32|A|B|C|18|B|C|-7|15|D|-19"],["B|C|B|26|B|A|6|B|C|99|-9|A|17|C|A|D|A|4/5, 0.8, .8|D|D|A|B","D|C|A|D|D|A|B|450|6|B|B|0.64, .64|B|377/2, 188.5|A|26|34.1|1760|C|C|A|B"],["B|A|A|35|D|B|B|D|C|216|A|C|13/6, 2.166, 2.167|A|4|131|C|A|A|4|1130|C","D|A|D|D|C|-4/9, -.4444|4|C|B|A|B|D|B|D|D|4|A|.9958|55/57, .9649|C|A|11.5"],["C|A|A|B|A|C|D|35|A|A|B|C|22|C|D|D|D|15/2, 7.5|B|363|15100|-196","B|C|A|A|A|C|D|B|D|-12|A|D|4|D|A|D|29|C|A|12.8|32/21, 1.523, 1.524|-37"],["A|61|D|C|B|A|D|C|D|80|C|C|B|D|15|1/17, .0588|37|C|A|D|D|D","D|D|D|D|C|-8/3, -2.666, -2.667|10|C|A|9|B|A|B|C|C|A|.9966|85/87, 0.977, .977|D|C|A|8.5"],["C|A|40|C|35|B|8|C|A|B|28|6|D|13|D|B|A|A|A|263|32.5|D","C|D|A|C|C|A|D|-1/3, -.3333|C|C|D|A|D|D|B|B|A|64/67, .9552|127|D|49|650"],["A|D|C|A|C|B|21|D|C|D|9|A|B|D|3/5, 0.6, .6|3332|D|2/5, 0.4, .4|B|A|A|420","D|B|C|D|4|D|A|C|A|B|192|D|D|B|A|8893|B|A|1.3|1021|B|60000"]],"p2":[["C|C|D|A|D|A|A|B|D|B|C|18|D|12, 16|C|249|B|1470|B|B|-7|17.9","B|A|42|A|D|B|A|10000|C|B|B|A|5/2, 2.5|C|D|A|1/21, .0476|A|A|D|D|173/2, 86.5"],["D|C|18|A|A|C|5|A|8|28|B|16|B|21/2, 10.5|5|C|B|D|A|D|D|D","C|A|D|B|D|C|A|B|D|B|9600|C|C|A|A|5/9, .5555, .5556|C|C|1456|372|D|-35/4, -8.75"],["C|C|D|D|A|A|B|D|D|C|C|D|12, 20|C|260|B|1080|B|B|B|-3|17.9","C|A|A|B|D|C|A|13|D|B|16200|B|3|A|B|7/6, 1.166, 1.167|C|C|1360|358|D|-21/5, -4.2"],["B|A|C|C|14|D|A|C|C|C|C|B|C|10, 16|A|2|6/5, 1.2|D|B|28/3, 9.333|-6|A","C|A|B|A|A|B|D|D|D|A|9600|380|D|72/5, 14.4|D|55|9|D|A|7/16, .4375|28/17, 1.647|A"],["B|100|B|D|A|B|B|B|B|5940|A|1, 8, 11|C|D|A|7|C|168|D|A|13|1.732","B|C|A|D|A|D|252|D|80|C|D|C|D|C|A|B|A|A|D|152|-15|900"],["D|A|A|24|A|C|3510|B|29|A|B|B|C|B|D|257|20|D|D|C|1/2, 0.5, .5|D","A|C|A|B|B|D|400|5.94|C|D|B|A|B|B|14|B|D|D|C|292/3, 97.33|638|1215"],["C|30|D|D|16|C|35|C|D|A|8|B|C|B|C|A|72|B|253.2|14|D|A","C|C|A|A|D|B|A|B|216|D|D|A|12|B|A|B|B|-9|D|D|133|486"],["C|D|A|21|A|3710|D|C|B|D|B|3/8, 0.375, .375|C|B|B|B|A|340|A|C|74088|188.5, 188.6","B|A|B|A|D|D|B|C|B|-12|D|A|13.86|C|B|C|B|D|4|1512|750|1/12, .0833"],["B|A|A|A|C|A|5980|46|B|C|C|D|21/4, 5.25|42|C|4/3, 1.333|C|A|B|2|65/2, 32.5|D","A|B|C|D|C|7/3, 2.333|B|A|D|3/5, 0.6, .6|B|D|39, 40, 41|D|C|D|A|A|C|923|B|27"],["B|24|D|D|B|C|C|D|64|A|4|C|B|D|B|C|D|A|48|B|349.2|9","C|C|C|A|C|C|A|B|392|A|D|D|A|9|B|A|B|-7|D|D|179|638"],["D|D|A|21|D|3|A|B|C|C|B|9/4, 2.25|A|B|C|70|D|3500|A|A|103|B","A|C|C|36|D|D|B|C|C|550|A|A|A|B|D|D|C|11|13|31|1560|C"],["B|D|C|B|9|A|D|D|B|28|C|D|C|672|22|-.0893, -.0894|D|B|24|A|742.5|A","C|A|D|B|D|B|A|D|A|D|B|0.059, .059|D|B|11|C|C|C|A|40/9, 4.444|A|-24"],["B|D|D|B|C|D|1/10, 0.1, .1|D|A|B|A|C|-8|B|A|28|8/5, 1.6|D|51|D|C|-13/14, -.9285, -.9286","A|C|C|D|C|A|C|D|A|527.6, 527.7|A|D|14500|13|B|D|A|31/5, 6.2|B|5/3, 1.666, 1.667|167|A"],["C|B|A|D|D|76|C|C|44|B|24|B|A|D|1|B|A|188|226|D|33/5, 6.6|D","D|A|A|C|B|D|D|C|B|B|D|D|-12/7, -1.714|B|C|D|C|167|1821|B|-8/5, -1.6|391"],["B|100|B|D|A|B|B|B|A|5940|A|1, 8, 11|C|D|A|7|C|168|D|A|13|1.732","B|C|A|D|A|D|252|D|80|C|D|C|D|C|A|B|A|A|D|152|-15|900"],["D|A|D|A|D|C|C|D|B|17|D|B|D|19/4, 4.75|D|B|D|4700|2025|45/8, 5.625|1/8, 0.125, .125|A","A|D|B|343|C|D|B|A|D|D|8|A|45|D|C|26|192.1|-23|D|D|B|B"],["D|156|A|B|C|21|17/4, 4.25|D|A|C|7/13, .5384, .5385|B|A|C|11/2, 5.5|B|B|32|C|A|768|D","C|D|D|10|B|B|A|C|B|D|C|B|-54|A|A|C|D|A|C|D|9216|287"],["C|A|D|D|62|B|6|15|A|A|51|C|89|D|49|324|C|B|C|D|D|B","B|B|A|B|D|D|A|24/5, 4.8|A|D|98/5, 19.6|A|C|C|A|11|A|C|1360|B|D|-13"],["A|B|34|D|C|C|27|B|C|A|5500|B|12|15125|5/3, 1.666, 1.667|B|A|D|C|A|7/3, 2.333|C","A|B|A|A|C|B|C|C|5|1/6, .1666, .1667|725|D|C|A|A|C|D|42|61/65, .9384, .9385|D|C|195/2, 97.5"],["A|C|C|D|D|49|C|5340|8|A|D|C|1, 6, 9|D|B|A|14/29, .4827, .4828|A|11, 140|B|A|B","A|4|10|B|A|50/13, 3.846|A|D|D|81|B|12|C|A|A|C|C|D|B|C|A|34"],["A|A|100|D|C|D|B|A|C|1/7, .1428, .1429|8|A|B|C|D|9|D|A|24000|C|363|-16","A|B|3|A|A|A|15000|B|B|A|C|A|B|A|700|C|B|A|12|22/3, 7.333|A|C"],["B|D|A|D|1/4, 0.25, .25|D|B|A|A|A|D|D|D|D|D|B|B|A|D|B|B|C","A|C|D|A|D|C|B|D|B|C|A|B|D|A|C|1680|16/3, 5.333|700|B|C|D|A"]],"p3":[["45|D|D|A|22|2496|D|A|A|35|B|B|50|C|D|A|18|A|C|D|C|D","11|C|A|D|D|C|B|B|B|11094|D|A|B|3500|D|3/2, 1.5|C|19|D|D|60000|D"],["D|D|38|A|C|A|21|112|A|C|B|B|D|C|B|B|B|78/79, 0.987, .9873|C|D|2775|D","C|B|B|B|D|B|C|D|249|A|4.55|D|208|D|A|A|4.418|1.485|A|227|B|B"],["D|C|A|A|D|C|C|A|9|34|7|B|13|B|23/2, 11.5|9|C|A|A|D|A|D","C|A|A|B|D|C|A|D|B|15300|200|B|A|A|7/12, 0.583, .5833|C|C|A|1152|416|D|-27/5, -5.4"],["C|A|D|A|D|38|A|3490|B|B|4.65|B|A|C|A|B|D|272.4|D|4|A|187.0, 187.1","A|D|C|D|A|B|D|D|D|705|D|D|A|A|19/14, 1.357|B|C|B|C|1625|792|1/25, 0.04, .04"],["C|A|A|16|D|38|A|A|B|8|C|B|B|B|A|36|293|C|D|4|117|C","A|5780|B|D|A|C|C|C|5.94|C|D|D|A|A|B|B|D|D|C|292/3, 97.33|792|1701"],["B|A|D|D|B|C|D|2/25, 0.08, .08|D|C|A|C|-5|A|28|23/20, 1.15|C|54|D|D|C|-17/18, -.9444","A|C|C|4|D|C|A|C|D|D|A|D|14100|144|19|B|A|48/5, 9.6|B|-3/2, -1.5|115|A"],["D|250|C|C|B|D|49|D|C|9/13, .6923|C|D|A|A|C|13|A|B|B|150|D|19","B|B|D|C|A|D|D|C|A|B|D|42|D|C|C|B|B|-15|A|1152|384|-1287"],["B|B|D|B|A|A|D|C|D|B|80|D|C|C|B|-7|A|320|1456|-717|D|C","A|D|53235|24389|A|A|D|B|0.78, .78|C|D|D|576|A|1580|B|D|D|A|C|C|1821"],["2.4, 4.8|A|D|17|6|A|31152|A|C|C|D|A|D|B|D|25|B|121|A|B|D|B","B|B|B|C|C|5|C|D|B|18|76|C|A|A|B|C|405|A|B|B|-3|C"],["B|D|D|58|C|A|B|15|B|A|54|B|A|C|A|607|C|A|D|D|-15|D","B|D|A|14|A|D|B|D|A|B|C|11|B|C|27|D|D|A|D|B|-3|C"],["D|D|72|D|136|A|A|A|3/2, 1.5|C|A|B|B|C|A|14|B|-6|A|D|C|D","D|6|D|C|D|A|A|B|C|A|28|C|D|B|B|15|90, 35, 55|D|B|25|D|15435"],["D|12|B|134|C|2600|D|B|B|32|A|B|A|19|B|D|A|D|C|C|B|0","B|13|C|C|A|B|6/5, 1.2|C|B|B|C|B|4|D|3|D|A|48|D|A|D|C"],["494|D|6|B|B|D|B|6|A|A|D|455|B|A|0|5|C|C|B|C|D|C","78|B|C|C|A|A|32|35/12, 2.916, 2.917|A|175|B|B|D|C|A|C|312|D|A|D|26|B"],["5|D|B|5|4|D|D|A|A|A|A|C|B|1200|B|B|C|C|B|B|58|4","D|41|2/3, .6666, .6667, 0.666, 0.667|A|D|120|A|C|A|C|A|D|95000|D|B|C|B|A|A|A|1450|B"],["5|D|B|5|4|768|A|D|D|A|A|C|B|C|1200|B|D|B|D|C|D|A","A|16|648|D|C|A|B|B|B|A|A|A|C|A|D|95000|D|A|1450|B|A|D"],["B|96|A|C|B|66|6|D|52|B|D|60|72/7, 10.28, 10.29|C|A|A|A|C|D|D|A|D","B|D|3200|12|B|C|D|B|C|580.6|A|D|12|B|B|A|C|B|C|36/13, 2.769|B|B"],["C|A|B|D|3800|B|C|A|D|A|43|343|D|C|28|C|C|A|B|-9/17, -0.529, -.5294|C|D","B|A|B|8|D|C|C|36/13, 2.769|B|D|D|B|D|D|A|A|10/3, 3.333|C|36/5, 7.2|C|B|17/2, 8.5"],["A|7|A|D|C|C|B|13|B|15.6|D|C|D|C|B|D|545|A|B|A|B|4.8","B|D|18|D|D|B|A|B|13/5, 2.6|A|B|-36|72/7, 10.28, 10.29|C|A|C|28.2|C|32|B|-3|A"],["A|C|B|D|C|72|23|B|B|C|C|60|B|C|A|C|B|6|18|A|B|A","C|D|B|D|22|D|D|D|B|50/3, 16.66, 16.67|D|16|C|C|B|D|A|A|756, 1008, 1512|C|22|D"],["18/17, 1.058, 1.059|3/8, 0.375, .375|C|B|36|C|B|D|B|C|D|9|B|A|A|A|B|D|D|A|32|B","A|B|A|C|D|3/2, 1.5|D|84|D|B|D|1300|-37/4, -9.25|A|A|44|D|A|C|B|D|B"]]};</script>
+<script>/* A small runtime for the app's template: {{ name }} holes, <sc-if>, <sc-for>, onClick/onChange, ref, style-hover, style-focus. Renders with React. */
+(function () {
+  var RX = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var MAP = { onclick: 'onClick', onchange: 'onChange', inputmode: 'inputMode', viewbox: 'viewBox', 'stroke-width': 'strokeWidth', 'stroke-linejoin': 'strokeLinejoin', 'stroke-dasharray': 'strokeDasharray', 'stroke-linecap': 'strokeLinecap', 'fill-rule': 'fillRule', 'class': 'className', onpointerdown: 'onPointerDown', tabindex: 'tabIndex', colspan: 'colSpan', rowspan: 'rowSpan' };
+  var VOID = { img: 1, input: 1, br: 1 };
+  var css = [], nCls = 0;
+  function camel(p) { return p.indexOf('--') === 0 ? p : p.replace(/-([a-z])/g, function (m, c) { return c.toUpperCase(); }); }
+  function parseStyle(str) {
+    var o = {};
+    String(str).split(';').forEach(function (d) {
+      var i = d.indexOf(':'); if (i < 0) return;
+      var k = d.slice(0, i).trim(), v = d.slice(i + 1).trim();
+      if (k && v !== '') o[camel(k)] = v;
+    });
+    return o;
+  }
+  function look(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return +path;
+    var ps = path.split('.'), v;
+    for (var i = scope.length - 1; i >= 0; i--) { if (scope[i] && ps[0] in scope[i]) { v = scope[i][ps[0]]; break; } }
+    for (var k = 1; k < ps.length && v != null; k++) v = v[ps[k]];
+    return v;
+  }
+  function interp(str, scope) {
+    var m = str.match(/^\{\{\s*([^}]+?)\s*\}\}$/);
+    if (m) return look(m[1], scope);
+    return str.replace(RX, function (_, p) { var v = look(p, scope); return v == null ? '' : String(v); });
+  }
+  function compile(node) {
+    if (node.nodeType === 3) {
+      var t = node.nodeValue;
+      if (/^\s*$/.test(t) && t.indexOf('\n') >= 0) return null;
+      return { t: '#text', v: t, dyn: /\{\{/.test(t) };
+    }
+    if (node.nodeType !== 1) return null;
+    var tag = node.tagName.toLowerCase(), attrs = [], cls = [];
+    for (var i = 0; i < node.attributes.length; i++) {
+      var a = node.attributes[i], n = a.name;
+      if (n.indexOf('hint-placeholder') === 0) continue;
+      if (n === 'style-hover' || n === 'style-focus') {
+        var c = 'dc' + (++nCls), sel = n === 'style-hover' ? ':hover' : ':focus';
+        css.push('.' + c + sel + '{' + a.value.split(';').filter(Boolean).map(function (d) { return d + ' !important'; }).join(';') + '}');
+        cls.push(c); continue;
+      }
+      attrs.push([n, a.value]);
+    }
+    var kids = [], src = tag === 'template' ? node.content.childNodes : node.childNodes;
+    for (var j = 0; j < src.length; j++) { var k = compile(src[j]); if (k) kids.push(k); }
+    return { t: tag, attrs: attrs, cls: cls.join(' '), kids: kids };
+  }
+  function kids(n, scope) { return n.kids.map(function (k, i) { return R(k, scope, i); }); }
+  function R(n, scope, key) {
+    var h = React.createElement;
+    if (n.t === '#text') {
+      if (!n.dyn) return n.v;
+      var parts = [], last = 0;
+      n.v.replace(RX, function (m, p, off) {
+        if (off > last) parts.push(n.v.slice(last, off));
+        var v = look(p, scope); parts.push(v == null ? '' : v); last = off + m.length; return m;
+      });
+      if (last < n.v.length) parts.push(n.v.slice(last));
+      return h.apply(null, [React.Fragment, { key: key }].concat(parts));
+    }
+    if (n.t === 'sc-if') {
+      var on = interp(n.attrs.filter(function (a) { return a[0] === 'value'; })[0][1], scope);
+      return on ? h.apply(null, [React.Fragment, { key: key }].concat(kids(n, scope))) : null;
+    }
+    if (n.t === 'sc-for') {
+      var list = interp(n.attrs.filter(function (a) { return a[0] === 'list'; })[0][1], scope) || [];
+      var as = n.attrs.filter(function (a) { return a[0] === 'as'; })[0][1];
+      return h.apply(null, [React.Fragment, { key: key }].concat(list.map(function (it, i) {
+        var sc = {}; sc[as] = it;
+        return h.apply(null, [React.Fragment, { key: i }].concat(kids(n, scope.concat([sc]))));
+      })));
+    }
+    var props = { key: key };
+    n.attrs.forEach(function (a) {
+      var name = a[0], val = interp(a[1], scope);
+      if (name === 'style') props.style = parseStyle(val);
+      else if (name === 'ref') props.ref = val;
+      else if (name === 'src') { if (val) props.src = val; }
+      else props[MAP[name] || name] = val;
+    });
+    if (n.cls) props.className = (props.className ? props.className + ' ' : '') + n.cls;
+    if (n.t === 'input' && props.value == null) props.value = '';
+    return VOID[n.t] ? h(n.t, props) : h.apply(null, [n.t, props].concat(kids(n, scope)));
+  }
+  var ROOT = null;
+  window.DCLogic = class extends React.Component {
+    render() { return R(ROOT, [this.renderVals()], 'root'); }
+  };
+  window.DCMount = function (Comp, props) {
+    var tpl = compile(document.getElementById('tpl'));
+    ROOT = tpl.kids.filter(function (k) { return k.t !== '#text'; })[0];
+    var st = document.createElement('style'); st.textContent = css.join('\n'); document.head.appendChild(st);
+    ReactDOM.createRoot(document.getElementById('app')).render(React.createElement(Comp, props));
+  };
+})();
+</script>
+<script>
+class Component extends DCLogic {
+  static T1 = ["June 2023 · International Digital SAT","November 2023 · Digital SAT · Form B","December 2023 · International Digital SAT","March 2024 · Digital SAT · Form C","March 2024 · Digital SAT","May 2024 · Digital SAT · Form A","May 2024 · Digital SAT · Form C","June 2024 · Digital SAT · Form A","June 2024 · Digital SAT · Form B","June 2024 · Digital SAT · Form D","August 2024 · International Digital SAT · Form A","August 2024 · International Digital SAT · Form B","August 2024 · U.S. Digital SAT · Form B","October 2024 · International Digital SAT · Form A","October 2024 · International Digital SAT · Form B","October 2024 · U.S. Digital SAT · Form A","October 2024 · U.S. Digital SAT · Form B","October 2024 · U.S. Digital SAT · Form C","November 2024 · International Digital SAT · Form A","November 2024 · International Digital SAT · Form B","November 2024 · International Digital SAT · Form C","November 2024 · U.S. Digital SAT · Form A","November 2024 · U.S. Digital SAT · Form B"];
+  static T3 = ["June 2024 · Digital SAT · Form C","August 2024 · U.S. Digital SAT · Form A","December 2024 · International Digital SAT · Form F","March 2025 · International Digital SAT · Form A","March 2025 · International Digital SAT · Form B","May 2025 · International Digital SAT · Form A","August 2025 · U.S. Digital SAT · Form A","August 2025 · International Digital SAT · Form B","October 2025 · U.S. Digital SAT · Form A","October 2025 · International Digital SAT · Form B","October 2025 · U.S. Digital SAT · Form B","November 2025 · International Digital SAT · Form C","December 2025 · International Digital SAT · Form A","December 2025 · U.S. Digital SAT · Form A","December 2025 · U.S. Digital SAT · Form C","March 2026 · U.S. Digital SAT · Form A","March 2026 · International Digital SAT · Form B","March 2026 · International Digital SAT · Form C","May 2026 · International Digital SAT · Form B","May 2026 · International Digital SAT · Form C"];
+  static T2 = ["December 2024 · International Digital SAT · Form A","December 2024 · International Digital SAT · Form B","December 2024 · International Digital SAT · Form C","December 2024 · U.S. Digital SAT · Form A","December 2024 · U.S. Digital SAT · Form B","March 2025 · International Digital SAT · Form C","March 2025 · Digital SAT Make-Up · Form B","March 2025 · International Digital SAT · Form D","March 2025 · U.S. Digital SAT · Form A","March 2025 · U.S. Digital SAT · Form B","March 2025 · U.S. Digital SAT · Form C","May 2025 · International Digital SAT · Form B","May 2025 · International Digital SAT · Form C","June 2025 · International Digital SAT · Form B","June 2025 · U.S. Digital SAT · Form A","June 2025 · U.S. Digital SAT · Form B","June 2025 · U.S. Digital SAT · Form C","August 2025 · International Digital SAT · Form A","September 2025 · International Digital SAT · Form A","September 2025 · International Digital SAT · Form B","September 2025 · U.S. Digital SAT · Form A","October 2025 · International Digital SAT · Form A"];
+  static BOOKS = [{ id: 'p1', part: '1', n: 23, titles: Component.T1 }, { id: 'p2', part: '2', n: 22, titles: Component.T2 }, { id: 'p3', part: '3', n: 20, titles: Component.T3 }];
+  static F(s) {
+    return String(s)
+      .replace(/\^\{([^{}]*)\}/g, '<sup style="font-size:.68em;line-height:0">$1</sup>')
+      .replace(/√\{([^{}]*)\}/g, '<span style="white-space:nowrap">√<span style="border-top:1px solid currentColor;padding:0 1px">$1</span></span>')
+      .replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-size:.9em;margin:0 2px"><span style="border-bottom:1px solid currentColor;padding:0 3px">$1</span><span style="padding:0 3px">$2</span></span>');
+  }
+  static val(x) {
+    x = String(x).trim().replace(/−/g, '-');
+    if (!x) return NaN;
+    if (x.includes('/')) { const [a, b] = x.split('/'); return parseFloat(a) / parseFloat(b); }
+    return parseFloat(x);
+  }
+  desmosRef = React.createRef();
+  sciRef = React.createRef();
+  packs = {};
+  state = { viewQ: null, keysReady: !!window.DSAT_KEYS, screen: 'home', bookId: null, examNo: null, hasSaved: false, savedScreen: null, mod: 0, idx: 0, answers: [{}, {}], marked: [{}, {}], elim: [{}, {}], timeLeft: null, elimMode: false, timerHidden: false, panel: null, desmosFull: false, toast: null, desmosFailed: false, confirm: false, filter: 'all', autoEnded: false };
+
+  componentDidMount() {
+    window.addEventListener('resize', this._rs = () => this.forceUpdate());
+    this.timer = setInterval(() => this.tick(), 1000);
+    const waitKeys = () => { if (window.DSAT_KEYS) { this.setState({ keysReady: true }); return; } this.kT = setTimeout(waitKeys, 150); };
+    waitKeys();
+    let tries = 0;
+    const init = () => {
+      if (window.Desmos && this.desmosRef.current) {
+        try { this.calc = window.Desmos.GraphingCalculator(this.desmosRef.current, { keypad: true, expressions: true, settingsMenu: true, zoomButtons: true, expressionsTopbar: true, pointsOfInterest: true, trace: true, border: false, links: false, images: false, folders: false, notes: false }); }
+        catch (e) { this.setState({ desmosFailed: true }); }
+        return;
+      }
+      if (++tries > 240) { this.setState({ desmosFailed: true }); return; }
+      this.dInit = setTimeout(init, 250);
+    };
+    init();
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.dInit); clearTimeout(this.toastT); clearTimeout(this.kT); if (this.calc) this.calc.destroy(); }
+  componentDidUpdate(pp, ps) {
+    const s = this.state;
+    if (s.bookId && s.examNo && ['exam', 'review', 'transition', 'results'].includes(s.screen)) {
+      const snap = JSON.stringify({ mod: s.mod, idx: s.idx, answers: s.answers, marked: s.marked, elim: s.elim, timeLeft: s.timeLeft, screen: s.screen, autoEnded: s.autoEnded });
+      if (snap !== this._last) { this._last = snap; try { localStorage.setItem(this.key(s.bookId, s.examNo), snap); } catch (e) {} }
+    }
+    if ((s.panel === 'desmos' && ps.panel !== 'desmos') || s.desmosFull !== ps.desmosFull) setTimeout(() => this.calc && this.calc.resize(), 300);
+  }
+  key(b, e) { return 'dsatPractice.v1.' + b + '.' + e; }
+  load(b, e) { try { const v = localStorage.getItem(this.key(b, e)); return v ? JSON.parse(v) : null; } catch (x) { return null; } }
+  mins() { return this.props.timerMinutes ?? 35; }
+  fresh() { return { mod: 0, idx: 0, answers: [{}, {}], marked: [{}, {}], elim: [{}, {}], timeLeft: this.mins() * 60, autoEnded: false }; }
+  fmt(t) { t = Math.max(0, t || 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+  keyOf(b, e, mod, i) { const K = window.DSAT_KEYS; const row = K && K[b] && K[b][e - 1]; return row ? (row[mod].split('|')[i] || null) : null; }
+  isMcqKey(k) { return /^[ABCD]$/.test(k || ''); }
+  img(b, e, mod, i, sfx) {
+    const k = b + '/e' + String(e).padStart(2, '0'), p = this.packs[k];
+    if (!p) { setTimeout(() => this.loadPack(b, e)); return ''; }
+    if (!p.urls) return '';
+    const n = (mod + 1) + '-' + String(i + 1).padStart(2, '0'), u = p.urls;
+    if (sfx) return u[n + sfx] || '';
+    return u[n] || u[n + 'X'] || '';
+  }
+  // v3 packs: '1-01' stem, '1-01A'..'1-01D' choice pictures; '1-01X' = not split (whole picture, simple letter rows)
+  choicePics(b, e, mod, i) {
+    const p = this.packs[b + '/e' + String(e).padStart(2, '0')];
+    if (!p || !p.urls) return null;
+    const n = (mod + 1) + '-' + String(i + 1).padStart(2, '0'), u = p.urls, d = p.dims || {};
+    if (u[n + 'X'] || !u[n + 'A']) return null;
+    const sw = (d[n] || [0])[0];
+    return ['A', 'B', 'C', 'D'].map(L => {
+      const cw = (d[n + L] || [0])[0];
+      return { img: u[n + L] || '', w: sw && cw ? (cw / sw * 100).toFixed(2) + 'cqw' : 'auto' };
+    });
+  }
+  loadPack(b, e) {
+    const k = b + '/e' + String(e).padStart(2, '0');
+    if (this.packs[k] && !this.packs[k].failed) return;
+    this.packs[k] = { loading: true };
+    fetch('/q/' + k + '.pack?v=' + PACK_V).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(buf => {
+      const hl = new DataView(buf).getUint32(0, true), idx = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), urls = {}, dims = {};
+      for (const n in idx) {
+        const [o, l] = idx[n], u8 = new Uint8Array(buf, 4 + hl + o, l), png = u8[0] === 0x89 && u8[1] === 0x50;
+        urls[n] = URL.createObjectURL(new Blob([u8], { type: png ? 'image/png' : 'image/jpeg' })); dims[n] = imgSize(u8);
+      }
+      this.packs[k] = { urls, dims }; this.forceUpdate();
+    }).catch(() => { this.packs[k] = { failed: true }; this.forceUpdate(); });
+  }
+  isCorrect(b, e, mod, i, a) {
+    const k = this.keyOf(b, e, mod, i);
+    if (a == null || a === '' || !k) return false;
+    if (this.isMcqKey(k)) return a === k;
+    const v = Component.val(a);
+    return k.split(',').some(x => Math.abs(Component.val(x) - v) < 1e-6);
+  }
+  score(b, e, answers) { const m = [0, 0]; [0, 1].forEach(mod => { for (let i = 0; i < 22; i++) if (this.isCorrect(b, e, mod, i, (answers[mod] || {})[i])) m[mod]++; }); return m; }
+
+  tick() {
+    const s = this.state;
+    if (!['exam', 'review'].includes(s.screen) || s.timeLeft == null) return;
+    const t = s.timeLeft - 1;
+    if (t <= 0) { this.setState({ timeLeft: 0 }, () => this.endModule(true)); return; }
+    if (t === 300 && (this.props.fiveMinuteWarning ?? true)) this.showToast('5 minutes left in this module');
+    this.setState({ timeLeft: t });
+  }
+  showToast(msg) { clearTimeout(this.toastT); this.setState({ toast: msg }); this.toastT = setTimeout(() => this.setState({ toast: null }), 4000); }
+  endModule(auto) {
+    const s = this.state;
+    const next = s.mod === 0 ? 'transition' : 'results';
+    this.setState({ screen: next, panel: null, confirm: false, autoEnded: !!auto, filter: 'all' });
+    if (auto) this.showToast(s.mod === 0 ? 'Time is up. Module 1 submitted.' : 'Time is up. Exam submitted.');
+  }
+  openExam(b, e) {
+    this.loadPack(b, e);
+    const saved = this.load(b, e);
+    if (saved) {
+      this._last = JSON.stringify(saved);
+      this.setState({ ...this.fresh(), ...saved, bookId: b, examNo: e, hasSaved: true, savedScreen: saved.screen, screen: saved.screen === 'results' ? 'results' : 'intro', panel: null, filter: 'all' });
+    } else this.setState({ ...this.fresh(), bookId: b, examNo: e, hasSaved: false, savedScreen: null, screen: 'intro', panel: null });
+  }
+  select(L) {
+    const s = this.state, mod = s.mod, i = s.idx;
+    const answers = s.answers.map(x => ({ ...x })); answers[mod][i] = L;
+    const elim = s.elim.map(x => ({ ...x })); elim[mod][i] = (elim[mod][i] || []).filter(x => x !== L);
+    this.setState({ answers, elim });
+  }
+  toggleElim(L) {
+    const s = this.state, mod = s.mod, i = s.idx;
+    const elim = s.elim.map(x => ({ ...x })); const cur = elim[mod][i] || [];
+    const on = cur.includes(L);
+    elim[mod][i] = on ? cur.filter(x => x !== L) : [...cur, L];
+    const answers = s.answers.map(x => ({ ...x }));
+    if (!on && answers[mod][i] === L) delete answers[mod][i];
+    this.setState({ elim, answers });
+  }
+  onSpr(e) {
+    let v = e.target.value.replace(/−/g, '-');
+    if (!/^-?[0-9./]*$/.test(v)) return;
+    if (v.length > (v.startsWith('-') ? 6 : 5)) return;
+    const s = this.state; const answers = s.answers.map(x => ({ ...x }));
+    if (v === '') delete answers[s.mod][s.idx]; else answers[s.mod][s.idx] = v;
+    this.setState({ answers });
+  }
+  ansEl(mcq, a) {
+    if (a == null || a === '') return 'No answer';
+    let t = mcq ? a : String(a).replace('-', '−');
+    if (!mcq && t.includes('/')) { const [x, y] = t.split('/'); t = '{' + (x || ' ') + '|' + (y || ' ') + '}'; }
+    return React.createElement('span', { dangerouslySetInnerHTML: { __html: Component.F(t) } });
+  }
+
+  renderVals() {
+    const s = this.state, B = Component.BOOKS;
+    const book = B.find(b => b.id === s.bookId);
+    const mins = this.mins();
+    const h = t => React.createElement('span', { dangerouslySetInnerHTML: { __html: Component.F(t) } });
+    const closePanel = () => this.setState({ panel: null });
+    const togglePanel = p => () => this.setState({ panel: this.state.panel === p ? null : p });
+    const examLabel = s.examNo ? 'Exam ' + String(s.examNo).padStart(2, '0') : '';
+    const examTitle = book && s.examNo ? (book.titles[s.examNo - 1] || '') : '';
+
+    const books = B.map(b => {
+      let done = 0;
+      for (let e = 1; e <= b.n; e++) { const v = this.load(b.id, e); if (v && v.screen === 'results') done++; }
+      return { part: b.part, loaded: b.n > 0, meta: b.n ? b.n + ' exams · ' + b.n * 2 + ' modules' : 'Not loaded yet', progressW: b.n ? (done / b.n * 100) + '%' : '0%', doneLabel: done + ' of ' + b.n + ' done', open: () => this.setState({ screen: 'book', bookId: b.id }) };
+    });
+    const exams = book ? Array.from({ length: book.n }, (_, k) => {
+      const e = k + 1, v = this.load(book.id, e);
+      let status = 'Not started · 2 modules · 44 questions', color = '#5d606b', cta = 'Start';
+      if (v && v.screen === 'results') { const sc = this.score(book.id, e, v.answers); status = 'Completed · ' + (sc[0] + sc[1]) + ' / 44 correct'; color = 'oklch(0.5 0.13 150)'; cta = 'Results'; }
+      else if (v) { status = (v.screen === 'transition' ? 'Module 1 done · Module 2 next' : 'In progress · Module ' + (v.mod + 1) + ' · ' + this.fmt(v.timeLeft) + ' left'); color = '#2b4bce'; cta = 'Resume'; }
+      return { label: 'Exam ' + String(e).padStart(2, '0'), title: book.titles[k] || '', status, statusColor: color, cta, open: () => this.openExam(book.id, e) };
+    }) : [];
+
+    const qs = Array.from({ length: 22 });
+    const qKey = s.bookId && s.examNo ? this.keyOf(s.bookId, s.examNo, s.mod, s.idx) : null;
+    const mcq = this.isMcqKey(qKey);
+    const ans = s.answers[s.mod] || {}, marks = s.marked[s.mod] || {}, el = (s.elim[s.mod] || {})[s.idx] || [];
+    const isMarked = !!marks[s.idx];
+    const choices = mcq ? ['A', 'B', 'C', 'D'].map(L => {
+      const sel = ans[s.idx] === L, out = el.includes(L);
+      return { letter: L, eliminated: out, borderColor: sel ? '#2b4bce' : '#1b1c20', bg: sel ? '#2b4bce' : '#fff', color: sel ? '#fff' : '#1b1c20', opacity: out ? 0.4 : 1, elimLabel: out ? 'Undo' : 'Cross out', select: () => this.select(L), toggleElim: () => this.toggleElim(L) };
+    }) : [];
+    const sprValue = !mcq ? (ans[s.idx] || '') : '';
+    let sprPrev = '';
+    if (sprValue) { let t = sprValue.replace('-', '−'); if (t.includes('/')) { const [a, b] = t.split('/'); t = '{' + (a || ' ') + '|' + (b || ' ') + '}'; } sprPrev = h(t); }
+
+    const navItems = qs.map((_, i) => {
+      const a = ans[i] != null && ans[i] !== '';
+      return { n: i + 1, marked: !!marks[i], current: i === s.idx && s.screen === 'exam', border: a ? '1.5px solid #2b4bce' : '1.5px dashed #6b6e78', bg: a ? '#2b4bce' : '#fff', color: a ? '#fff' : '#2b4bce', go: () => this.setState({ idx: i, screen: 'exam', panel: null }) };
+    });
+    const answeredCount = Object.keys(ans).filter(k => ans[k] !== '').length;
+
+    const B_ = s.bookId, E_ = s.examNo;
+    const sc = B_ && E_ ? this.score(B_, E_, s.answers) : [0, 0];
+    const keyText = k => k ? (this.isMcqKey(k) ? k : k.replace(/-/g, '−').split(',').map(x => x.trim()).join(' or ')) : 'No answer';
+    const all = [];
+    [0, 1].forEach(mod => { for (let i = 0; i < 22; i++) {
+      const a = s.answers[mod][i], k = B_ && E_ ? this.keyOf(B_, E_, mod, i) : null, ok = B_ && E_ ? this.isCorrect(B_, E_, mod, i, a) : false, skipped = a == null || a === '';
+      all.push({ mod, i, ok, mk: !!s.marked[mod][i], label: 'M' + (mod + 1) + ' · Q' + (i + 1), yours: this.ansEl(this.isMcqKey(k), a), key: keyText(k), verdict: ok ? 'Correct' : skipped ? 'Omitted' : 'Incorrect', color: ok ? 'oklch(0.5 0.13 150)' : 'oklch(0.55 0.18 27)' });
+    } });
+    const items = all.filter(r => !(s.filter === 'wrong' && r.ok) && !(s.filter === 'marked' && !r.mk)).map(r => ({ ...r, open: () => this.setState({ viewQ: r.mod * 22 + r.i }) }));
+    const vq = s.viewQ != null ? all[s.viewQ] : null;
+    const filters = [['all', 'All 44'], ['wrong', 'Incorrect'], ['marked', 'Marked']].map(([id, label]) => ({ label, bg: s.filter === id ? '#fff' : 'transparent', shadow: s.filter === id ? '0 1px 2px rgba(0,0,0,.12)' : 'none', pick: () => this.setState({ filter: id }) }));
+
+    const t = s.timeLeft;
+    return {
+      isHome: s.screen === 'home', isBook: s.screen === 'book', isIntro: s.screen === 'intro',
+      isExamChrome: s.screen === 'exam' || s.screen === 'review', isExam: s.screen === 'exam', isReview: s.screen === 'review',
+      isTransition: s.screen === 'transition', isResults: s.screen === 'results',
+      books, exams, bookPart: book ? book.part : '', bookMeta: book && book.n ? book.n + ' exams · each 2 modules × 22 questions' : 'Waiting for the book', bookEmpty: !!book && !book.n,
+      goHome: () => this.setState({ screen: 'home', panel: null }), goBook: () => this.setState({ screen: 'book', panel: null }),
+      examLabel, examTitle, minsLabel: mins + ' minutes', hasSaved: s.hasSaved,
+      startLabel: s.hasSaved ? (s.savedScreen === 'transition' ? 'Continue to Module 2' : 'Resume · Module ' + (s.mod + 1) + ', ' + this.fmt(s.timeLeft) + ' left') : 'Start Module 1',
+      start: () => this.setState({ screen: s.hasSaved ? (s.savedScreen || 'exam') : 'exam', panel: null }),
+      startOver: () => { try { localStorage.removeItem(this.key(s.bookId, s.examNo)); } catch (e) {} this._last = null; this.setState({ ...this.fresh(), hasSaved: false, savedScreen: null, screen: 'exam' }); },
+      moduleTitle: 'Math · Module ' + (s.mod + 1),
+      timerText: this.fmt(t), timerShown: !s.timerHidden, timerHidden: s.timerHidden, timerBtn: s.timerHidden ? 'Show' : 'Hide', timerColor: t != null && t <= 300 ? '#c8312a' : '#1b1c20',
+      toggleTimer: () => this.setState({ timerHidden: !s.timerHidden }),
+      openDirections: () => this.setState({ panel: 'dir' }),
+      toggleDesmos: togglePanel('desmos'), toggleRef: togglePanel('ref'), toggleMore: togglePanel('more'),
+      desmosBtnBg: s.panel === 'desmos' ? '#e3e7f7' : 'transparent', refBtnBg: s.panel === 'ref' ? '#e3e7f7' : 'transparent', moreBtnBg: s.panel === 'more' ? '#e3e7f7' : 'transparent',
+      qNum: s.idx + 1, isMarked, markFill: isMarked ? '#c8312a' : 'none', markStroke: isMarked ? '#c8312a' : '#1b1c20',
+      toggleMark: () => { const m = s.marked.map(x => ({ ...x })); if (m[s.mod][s.idx]) delete m[s.mod][s.idx]; else m[s.mod][s.idx] = true; this.setState({ marked: m }); },
+      isMcq: mcq, isSpr: !mcq, qImg: s.bookId && s.examNo ? this.img(s.bookId, s.examNo, s.mod, s.idx) : '', choices,
+      viewOpen: !!vq && s.screen === 'results', viewLabel: vq ? 'Module ' + (vq.mod + 1) + ' · Question ' + (vq.i + 1) : '', viewImg: vq && B_ ? this.img(B_, E_, vq.mod, vq.i) : '', viewYours: vq ? vq.yours : '', viewKey: vq ? vq.key : '', viewVerdict: vq ? vq.verdict : '', viewColor: vq ? vq.color : '#1b1c20',
+      closeView: () => this.setState({ viewQ: null }), viewPrev: () => this.setState({ viewQ: Math.max(0, (s.viewQ || 0) - 1) }), viewNext: () => this.setState({ viewQ: Math.min(43, (s.viewQ || 0) + 1) }), viewHasPrev: (s.viewQ || 0) > 0, viewHasNext: (s.viewQ || 0) < 43,
+      elimMode: s.elimMode, toggleElimMode: () => this.setState({ elimMode: !s.elimMode }),
+      elimBtnBg: s.elimMode ? '#2b4bce' : '#fff', elimBtnColor: s.elimMode ? '#fff' : '#1b1c20', elimBtnBorder: s.elimMode ? '#2b4bce' : '#1b1c20',
+      sprValue, onSpr: e => this.onSpr(e), sprPreview: sprPrev,
+      navLabel: 'Question ' + (s.idx + 1) + ' of 22', openNav: togglePanel('nav'), navItems, answeredLabel: answeredCount + ' of 22 answered',
+      gotoReview: () => this.setState({ screen: 'review', panel: null }),
+      canBack: s.screen === 'review' || s.idx > 0,
+      back: () => s.screen === 'review' ? this.setState({ screen: 'exam', idx: 21, panel: null }) : this.setState({ idx: Math.max(0, s.idx - 1) }),
+      next: () => s.screen === 'review' ? this.setState({ confirm: true, panel: null }) : s.idx < 21 ? this.setState({ idx: s.idx + 1 }) : this.setState({ screen: 'review', panel: null }),
+      confirmOpen: s.confirm,
+      confirmTitle: s.mod === 0 ? 'Submit Module 1?' : 'Submit the exam?',
+      confirmBody: (s.mod === 0 ? "You won't be able to return to Module 1. " : 'This ends the exam and shows your results. ') + 'You still have ' + this.fmt(t) + ' and ' + (22 - answeredCount) + ' unanswered.',
+      cancelConfirm: () => this.setState({ confirm: false }), doConfirm: () => this.endModule(false),
+      transitionTitle: s.autoEnded ? 'Time is up for Module 1' : 'Module 1 is complete', m1Answered: Object.keys(s.answers[0] || {}).length,
+      startM2: () => this.setState({ mod: 1, idx: 0, timeLeft: mins * 60, screen: 'exam', panel: null, autoEnded: false, hasSaved: true, savedScreen: 'exam' }),
+      totalCorrect: sc[0] + sc[1], m1Correct: sc[0], m2Correct: sc[1], filters, resultItems: items, noResults: items.length === 0, showKey: this.props.showAnswersInResults ?? true,
+      retake: () => { this.setState({ viewQ: null }); try { localStorage.removeItem(this.key(s.bookId, s.examNo)); } catch (e) {} this._last = null; this.setState({ ...this.fresh(), hasSaved: false, savedScreen: null, screen: 'intro' }); },
+      saveExit: () => this.setState({ screen: 'book', panel: null }),
+      desmosRef: this.desmosRef, desmosFailed: s.desmosFailed,
+      desmosTop: '72px', desmosW: s.desmosFull ? '66%' : 'min(520px,46%)', contentPadL: s.panel === 'desmos' && s.screen === 'exam' ? (s.desmosFull ? '66%' : 'min(520px,46%)') : '0px', contentPadR: s.panel === 'ref' && s.screen === 'exam' ? 'min(460px,44%)' : '0px', desmosTransform: s.panel === 'desmos' && s.screen === 'exam' ? 'translateX(0)' : 'translateX(-105%)', desmosVis: s.panel === 'desmos' && s.screen === 'exam' ? 'visible' : 'hidden',
+      desmosSizeLabel: s.desmosFull ? 'Collapse' : 'Expand', toggleDesmosFull: () => this.setState({ desmosFull: !s.desmosFull }),
+      refOpen: s.panel === 'ref' && s.screen === 'exam', navOpen: s.panel === 'nav' && s.screen === 'exam', dirOpen: s.panel === 'dir', moreOpen: s.panel === 'more',
+      closePanel, hasToast: !!s.toast, toast: s.toast,
+    };
+  }
+}
+
+const PACK_V = 7;
+const _rv = Component.prototype.renderVals;
+Component.prototype.renderVals = function () {
+  const v = _rv.call(this), s = this.state, wide = window.innerWidth >= 700, sci = s.calcMode === 'sci';
+  const k = s.bookId && s.examNo ? s.bookId + '/e' + String(s.examNo).padStart(2, '0') : '', p = this.packs[k];
+  v.qReady = !!v.qImg; v.qLoading = !v.qImg;
+  v.qLoadText = p && p.failed ? 'This question could not load. Check your internet connection, then open the question again.' : 'Loading the question…';
+  if (p && p.failed) setTimeout(() => { if (this.packs[k] && this.packs[k].failed) { delete this.packs[k]; } }, 4000);
+  v.wide = wide;
+  if (!wide) { v.desmosW = '100%'; v.contentPadL = '0px'; v.contentPadR = '0px'; }
+  v.refW = wide ? 'min(460px,44%)' : '100%';
+  v.graphDisp = sci ? 'none' : 'block'; v.sciDisp = sci ? 'block' : 'none';
+  v.graphTabBg = sci ? 'transparent' : '#fff'; v.graphTabFg = sci ? '#fff' : '#1b1c20';
+  v.sciTabBg = sci ? '#fff' : 'transparent'; v.sciTabFg = sci ? '#1b1c20' : '#fff';
+  v.toGraph = () => { this.setState({ calcMode: 'graph' }); setTimeout(() => this.calc && this.calc.resize(), 60); };
+  v.toSci = () => {
+    if (!this.sci && window.Desmos && this.sciRef.current) {
+      try { this.sci = window.Desmos.ScientificCalculator(this.sciRef.current, { links: false }); } catch (e) {}
+    }
+    this.setState({ calcMode: 'sci' }); setTimeout(() => this.sci && this.sci.resize(), 60);
+  };
+  v.sciRef = this.sciRef;
+  return v;
+};
+
+// ---------- Bluebook interface ----------
+function imgSize(u8) {
+  try {
+    if (u8[0] === 0x89 && u8[1] === 0x50) { const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); return [dv.getUint32(16), dv.getUint32(20)]; }
+    if (u8[0] !== 0xFF || u8[1] !== 0xD8) return null;
+    let i = 2;
+    while (i + 9 < u8.length) {
+      if (u8[i] !== 0xFF) { i++; continue; }
+      const m = u8[i + 1];
+      if (m === 0xFF || m === 0xD8 || m === 0x01 || (m >= 0xD0 && m <= 0xD7)) { i++; continue; }
+      if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return [(u8[i + 7] << 8) | u8[i + 8], (u8[i + 5] << 8) | u8[i + 6]];
+      i += 2 + ((u8[i + 2] << 8) | u8[i + 3]);
+    }
+  } catch (e) {}
+  return null;
+}
+const EXIT_LABEL = 'Save and Exit';
+const MI = {
+  help: '<circle cx="10" cy="10" r="8.2"/><path d="M7.6 7.7a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.5"/><circle cx="10" cy="14.6" r=".5" fill="#1b1c20"/>',
+  keys: '<rect x="1.5" y="5" width="17" height="10.5" rx="1.8"/><path d="M4.6 8.3h.8M7.6 8.3h.8M10.6 8.3h.8M13.6 8.3h.8M4.6 11.3h.8M14.4 11.3h.8M7.6 12.4h4.8"/>',
+  at: '<circle cx="10" cy="10" r="8.2"/><circle cx="10" cy="5.9" r="1.1" fill="#1b1c20" stroke="none"/><path d="M5.8 8.3l4.2 1 4.2-1M10 9.3v3M10 12.3l-2.1 3.3M10 12.3l2.1 3.3"/>',
+  lr: '<rect x="2" y="7" width="16" height="6" rx="1"/><path d="M2 3.6h16M2 16.4h16"/>',
+  brk: '<path d="M3.5 7.5h10v4.4a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4z"/><path d="M13.5 9h1.2a2 2 0 0 1 0 4h-1.5"/><path d="M6.5 2.6v2.4M9.5 2.6v2.4"/>',
+  exit: '<path d="M8 3.5H4.5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1H8"/><path d="M8.6 10h8.4M14 6.8l3.2 3.2-3.2 3.2"/>',
+};
+const ICON = s => React.createElement('span', { style: { display: 'grid', placeItems: 'center' }, dangerouslySetInnerHTML: { __html: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1b1c20" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + s + '</svg>' } });
+const HTML = s => React.createElement('div', { dangerouslySetInnerHTML: { __html: s } });
+const HELP_HTML = `<h4>Moving through the test</h4>
+<p>Use <b>Back</b> and <b>Next</b> at the bottom right to move between questions. Select <b>Question 1 of 22</b> at the bottom to open the question menu: it shows your current question, the unanswered questions and the questions marked for review, and you can go to any question from it. <b>Go to Review Page</b> opens Check Your Work, where you see every question of the module before you move on.</p>
+<h4>Answering</h4>
+<p>For a multiple-choice question, select one answer choice. For a student-produced response question, type your answer in the box; Answer Preview shows how your answer will be read.</p>
+<h4>Tools</h4>
+<ul>
+<li><b>Timer</b>: the time left in this module. Select Hide to hide it; it shows again when 5 minutes remain.</li>
+<li><b>Calculator</b>: the Desmos graphing and scientific calculator, beside the question.</li>
+<li><b>Reference</b>: the reference sheet of common formulas.</li>
+<li><b>Mark for Review</b>: select the bookmark to flag a question you want to come back to.</li>
+<li><b>Option eliminator (ABC)</b>: turn it on to cross out answer choices you think are wrong. Select Undo to bring a choice back.</li>
+<li><b>Line Reader</b> (in More): shades the screen except a clear band you can drag and resize, to help you focus.</li>
+<li><b>Unscheduled Break</b> (in More): covers the test while you step away. The timer keeps running.</li>
+<li><b>${EXIT_LABEL}</b> (in More): saves your answers and the time left, and returns to the exam list. Open the exam again to continue.</li>
+</ul>`;
+const KEYS_HTML = `<table class="kt"><tr><th>Action</th><th>Windows and Chromebook</th></tr>
+<tr><td>Open or close Shortcuts</td><td>F1</td></tr>
+<tr><td>Back</td><td>Control + Alt + B</td></tr>
+<tr><td>Next</td><td>Control + Alt + X</td></tr>
+<tr><td>Open or close the question menu</td><td>Control + Alt + G</td></tr>
+<tr><td>Help</td><td>Control + Alt + H</td></tr>
+<tr><td>Open or close Directions</td><td>Control + Alt + Shift + D</td></tr>
+<tr><td>Hide or show the timer</td><td>Control + Alt + T</td></tr>
+<tr><td>Mark for Review</td><td>Control + Alt + V</td></tr>
+<tr><td>Open or close the calculator</td><td>Control + Alt + C</td></tr>
+<tr><td>Open or close the reference sheet</td><td>Control + Alt + R</td></tr>
+<tr><td>Option eliminator on or off</td><td>Control + Alt + O</td></tr>
+<tr><td>Eliminate option A, B, C or D</td><td>Control + Alt + 1, 2, 3 or 4</td></tr>
+<tr><td>Select or deselect option A, B, C or D</td><td>Control + Shift + 1, 2, 3 or 4</td></tr>
+<tr><td>Open or close the Line Reader</td><td>Control + L</td></tr>
+<tr><td>Zoom in, zoom out, back to 100%</td><td>Control + Plus, Control + Minus, Control + 0</td></tr></table>
+<p style="margin-top:12px">On a Mac or an iPad keyboard, use <b>Command + Option</b> in place of Control + Alt, <b>Command + Control + 1 to 4</b> to select an option, and <b>Command + L</b> for the Line Reader.</p>`;
+const AT_HTML = `<p>This test works with the assistive technology already on your device: its screen reader, zoom (pinch to zoom on a tablet or phone, Control + Plus or Minus on a computer), and its colour, contrast and display settings.</p>
+<p>Nothing needs to be set up inside the test. Set your device's own options before you start.</p>
+<p>Keyboard shortcuts work without any setup. Open <b>More</b>, then <b>Shortcuts</b> to see them.</p>`;
+function rowLook(sel, pic) {
+  return { img: pic ? pic.img : '', w: pic ? pic.w : 'auto', minH: pic ? '56px' : '50px',
+    border: sel ? '3px solid #2b4bce' : '1.5px solid #1b1c20', pad: sel ? '6.5px 12.5px' : '8px 14px',
+    circBorder: sel ? '#2b4bce' : '#1b1c20', circBg: sel ? '#2b4bce' : '#fff', circFg: sel ? '#fff' : '#1b1c20' };
+}
+const _rv2 = Component.prototype.renderVals;
+Component.prototype.renderVals = function () {
+  const v = _rv2.call(this), s = this.state, wide = window.innerWidth >= 700;
+  const B_ = s.bookId, E_ = s.examNo, onTest = s.screen === 'exam' || s.screen === 'review';
+  v.moduleTitle = 'Section 2, Module ' + (s.mod + 1) + ': Math'; v.moduleShort = 'Module ' + (s.mod + 1) + ': Math';
+  v.desmosOn = s.panel === 'desmos' && s.screen === 'exam'; v.refOn = s.panel === 'ref' && s.screen === 'exam'; v.moreOn = s.panel === 'more';
+  v.desmosBtnBg = v.refBtnBg = v.moreBtnBg = 'transparent';
+  v.qbCls = v.isSpr ? 'spr' : ''; v.qMax = v.isSpr && wide ? '1180px' : '760px';
+  // answer rows
+  const pics = B_ && E_ && v.isMcq ? this.choicePics(B_, E_, s.mod, s.idx) : null;
+  const ans = (s.answers[s.mod] || {})[s.idx];
+  v.showChoices = !!(v.isMcq && v.qReady);
+  v.choices = v.choices.map((c, j) => Object.assign(c, rowLook(ans === c.letter, pics && pics[j]), {
+    sel: ans === c.letter, notElim: !c.eliminated, elimText: c.eliminated ? ', crossed out' : '',
+    elimAria: (c.eliminated ? 'Undo crossing out choice ' : 'Cross out choice ') + c.letter }));
+  // results: choice pictures under the stem
+  v.viewHasChoices = false; v.viewChoices = [];
+  if (v.viewOpen && s.viewQ != null && B_ && E_) {
+    const mod = Math.floor(s.viewQ / 22), i = s.viewQ % 22, k = this.keyOf(B_, E_, mod, i), vp = this.isMcqKey(k) ? this.choicePics(B_, E_, mod, i) : null;
+    if (vp) {
+      const yours = (s.answers[mod] || {})[i], showKey = this.props.showAnswersInResults ?? true;
+      v.viewHasChoices = true;
+      v.viewChoices = vp.map((p, j) => { const L = 'ABCD'[j], y = yours === L, ok = showKey && k === L;
+        return Object.assign({ letter: L }, rowLook(y, p), { tag: y && ok ? 'Your answer, correct' : y ? 'Your answer' : ok ? 'Correct answer' : '', tagColor: ok ? 'oklch(0.5 0.13 150)' : '#2b4bce' }, ok && !y ? { border: '3px solid oklch(0.5 0.13 150)', pad: '6.5px 12.5px' } : {}); });
+    }
+  }
+  // footer
+  v.studentName = ''; v.navOpen = s.panel === 'nav' && s.screen === 'exam'; v.navCaret = v.navOpen ? '▾' : '▴';
+  if (s.screen === 'review') v.next = () => this.endModule(false);   // Bluebook: Next moves on at once
+  // More menu
+  v.moreItems = [
+    { label: 'Help', icon: ICON(MI.help), go: () => this.setState({ panel: 'help' }) },
+    { label: 'Shortcuts', icon: ICON(MI.keys), go: () => this.setState({ panel: 'keys' }) },
+    { label: 'Assistive Technology', icon: ICON(MI.at), go: () => this.setState({ panel: 'at' }) },
+    { label: 'Line Reader', icon: ICON(MI.lr), tick: s.lr ? '✓' : '', go: () => this.toggleLR() },
+    { label: 'Unscheduled Break', icon: ICON(MI.brk), go: () => this.setState({ panel: 'break' }) },
+    { label: EXIT_LABEL, icon: ICON(MI.exit), sep: true, go: () => this.saveAndExit() },
+  ];
+  v.saveExit = () => this.saveAndExit();
+  v.infoOpen = ['help', 'keys', 'at'].includes(s.panel);
+  v.infoTitle = { help: 'Help', keys: 'Keyboard Shortcuts', at: 'Assistive Technology' }[s.panel] || '';
+  v.infoBody = v.infoOpen ? HTML({ help: HELP_HTML, keys: KEYS_HTML, at: AT_HTML }[s.panel]) : '';
+  v.breakOpen = s.panel === 'break' && onTest; v.resumeBreak = () => this.setState({ panel: null });
+  // Line Reader
+  const ly = s.lrY ?? 140, lh = s.lrH ?? 72;
+  v.lrShown = !!s.lr && onTest && s.panel !== 'break'; v.lrTop = ly + 'px'; v.lrBottom = (ly + lh) + 'px';
+  v.lrMove = e => this.lrDrag(e, 'move'); v.lrSize = e => this.lrDrag(e, 'size');
+  return v;
+};
+Component.prototype.toggleLR = function () { this.setState({ lr: !this.state.lr, panel: this.state.panel === 'more' ? null : this.state.panel }); };
+Component.prototype.saveAndExit = function () { this.setState({ screen: 'book', panel: null, lr: false }); this.showToast('Your answers are saved.'); };
+Component.prototype.lrDrag = function (e, mode) {
+  e.preventDefault();
+  const el = e.currentTarget.parentElement, H = el ? el.clientHeight : window.innerHeight - 144;
+  const y0 = e.clientY, a = this.state.lrY ?? 140, h = this.state.lrH ?? 72;
+  const mv = ev => {
+    const dy = ev.clientY - y0;
+    if (mode === 'move') this.setState({ lrY: Math.round(Math.max(22, Math.min(H - h - 22, a + dy))) });
+    else this.setState({ lrH: Math.round(Math.max(36, Math.min(H - a - 22, h + dy))) });
+  };
+  const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+};
+// the hidden timer shows again at 5 minutes, as in Bluebook
+const _tick = Component.prototype.tick;
+Component.prototype.tick = function () {
+  const s = this.state, t0 = s.timeLeft, on = ['exam', 'review'].includes(s.screen);
+  _tick.call(this);
+  if (on && t0 === 301 && s.timerHidden) this.setState({ timerHidden: false });
+};
+// keyboard shortcuts (College Board's list): Control + Alt on Windows, Command + Option on a Mac
+Component.prototype.onKey = function (e) {
+  const s = this.state; if (s.screen !== 'exam' && s.screen !== 'review') return;
+  const c = e.code || '', C = e.ctrlKey, A = e.altKey, M = e.metaKey, Sh = e.shiftKey;
+  const dg = /^(?:Digit|Numpad)([1-4])$/.exec(c), L = c.indexOf('Key') === 0 ? c.slice(3) : '';
+  const combo = (C && A) || (M && A) || (M && C);
+  const v = () => this.renderVals(), onQ = s.screen === 'exam';
+  const mcq = () => onQ && this.isMcqKey(this.keyOf(s.bookId, s.examNo, s.mod, s.idx));
+  let act = null;
+  if (c === 'F1') act = () => this.setState({ panel: s.panel === 'keys' ? null : 'keys' });
+  else if ((C || M) && !A && !Sh && L === 'L') act = () => this.toggleLR();
+  else if (dg && ((C && Sh && !A) || (M && C && !A))) act = () => { if (!mcq()) return; const X = 'ABCD'[dg[1] - 1]; if ((s.answers[s.mod] || {})[s.idx] === X) { const an = s.answers.map(x => ({ ...x })); delete an[s.mod][s.idx]; this.setState({ answers: an }); } else this.select(X); };
+  else if (dg && ((C && A) || (M && A))) act = () => { if (!mcq()) return; this.setState({ elimMode: true }); this.toggleElim('ABCD'[dg[1] - 1]); };
+  else if (M && Sh && !C && !A && L === 'V') act = () => onQ && v().toggleMark();
+  else if (combo && L) act = ({
+    B: () => v().canBack && v().back(), X: () => v().next(), G: () => onQ && v().openNav(),
+    H: () => this.setState({ panel: s.panel === 'help' ? null : 'help' }), D: Sh ? () => this.setState({ panel: s.panel === 'dir' ? null : 'dir' }) : null,
+    T: () => v().toggleTimer(), V: () => onQ && v().toggleMark(), C: () => onQ && v().toggleDesmos(), R: () => onQ && v().toggleRef(),
+    O: () => mcq() && v().toggleElimMode(),
+  })[L] || null;
+  if (!act) return;
+  e.preventDefault();
+  if (s.panel === 'break') return;
+  act();
+};
+const _cdm = Component.prototype.componentDidMount;
+Component.prototype.componentDidMount = function () { _cdm.call(this); window.addEventListener('keydown', this._kd = e => this.onKey(e)); };
+
+DCMount(Component, { timerMinutes: 35, fiveMinuteWarning: true, showAnswersInResults: true });
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+</script>
+</body>
+</html>
