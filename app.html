@@ -830,7 +830,7 @@ class Component extends DCLogic {
   }
 }
 
-const PACK_V = 7;
+const PACK_V = 8;
 const _rv = Component.prototype.renderVals;
 Component.prototype.renderVals = function () {
   const v = _rv.call(this), s = this.state, wide = window.innerWidth >= 700, sci = s.calcMode === 'sci';
