@@ -659,6 +659,7 @@ class Component extends DCLogic {
     get(0).then(buf => {
       const hl = new DataView(buf).getUint32(0, true), idx = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), urls = {}, dims = {};
       for (const n in idx) {
+        if (!Array.isArray(idx[n])) { urls[n] = idx[n]; continue; }  // a flag such as '1-08X': 1 (the choices are inside the picture)
         const [o, l] = idx[n], u8 = new Uint8Array(buf, 4 + hl + o, l), png = u8[0] === 0x89 && u8[1] === 0x50;
         urls[n] = URL.createObjectURL(new Blob([u8], { type: png ? 'image/png' : 'image/jpeg' })); dims[n] = imgSize(u8);
       }
