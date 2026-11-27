@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lesson Video</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#f4f6fb;color:#1b2333;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.top{background:#13294b;color:#fff;padding:12px 18px;font-size:14px;letter-spacing:.2px}
+.top b{font-weight:600}
+.wrap{max-width:880px;margin:0 auto;padding:18px 14px 40px}
+.card{background:#fff;border:1px solid #dfe4ee;border-radius:12px;padding:22px 20px;box-shadow:0 1px 3px rgba(20,30,60,.06)}
+h1{font-size:22px;margin:0 0 4px;color:#13294b}
+.sub{color:#5b6680;font-size:14.5px;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:15px;margin:6px 0 8px}
+input[type=text]{width:100%;font-size:17px;padding:12px 13px;border:1.5px solid #c5cddd;border-radius:8px;outline:none}
+input[type=text]:focus{border-color:#2b59c3}
+.howto{background:#f3f5fa;border:1px solid #e2e7f1;border-radius:9px;padding:12px 14px 12px 14px;margin:16px 0;font-size:14.5px;line-height:1.5}
+.howto div{font-weight:700;margin-bottom:4px;color:#13294b}
+.howto ul{margin:0;padding-left:19px}
+.warn{color:#b3261e;font-size:14.5px;font-weight:600;margin:4px 0 16px;line-height:1.45}
+.btn{display:inline-block;border:0;border-radius:24px;background:#2b59c3;color:#fff;font-size:16.5px;font-weight:600;padding:12px 26px;cursor:pointer}
+.btn:disabled{background:#a9b6d3;cursor:default}
+.btn2{background:#fff;color:#2b59c3;border:1.5px solid #2b59c3}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.link{background:none;border:0;color:#2b59c3;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0;margin-top:10px}
+.err{color:#b3261e;font-size:14px;margin-top:8px;min-height:18px}
+.player{background:#000;border-radius:10px;overflow:hidden}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:#5b6680;margin:10px 2px 0}
+.note{font-size:13.5px;color:#6a7488;margin:12px 2px 0;line-height:1.45}
+.hide{display:none!important}
+.center{text-align:center;padding:40px 10px;color:#5b6680}
+.player{position:relative}
+.cover{position:absolute;inset:0;background:rgba(10,20,40,.88);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:17px;line-height:1.5;font-weight:600}
+.stopbox{background:#fff;border:1px solid #dfe4ee;border-radius:12px;padding:30px 20px;text-align:center;font-size:17px;line-height:1.55;color:#1b2333}
+.stopbox b{color:#b3261e}
+</style>
+</head>
+<body>
+<div class="top"><b>Mr. Magued Antoun</b> &nbsp;·&nbsp; Mathematics</div>
+<div class="wrap">
+  <div id="loading" class="center">Loading the video…</div>
+
+  <div id="gate" class="card hide">
+    <h1 id="t1"></h1>
+    <div class="sub" id="s1"></div>
+    <div id="newBox">
+      <label for="nm">Your full name</label>
+      <input id="nm" type="text" autocomplete="name" maxlength="60" placeholder="First and last name">
+      <div class="howto"><div>How it works</div><ul>
+        <li>Write your full name, then press <b>Start watching</b>.</li>
+        <li>You can pause and come back later on the same phone or computer: the video continues where you stopped.</li>
+        <li>Watch the whole video, to the end.</li>
+      </ul></div>
+      <div class="warn">Your teacher sees how much of the video you watch, where you stop, the parts you skip, and when you come back.</div>
+      <button id="go" class="btn" disabled>Start watching</button>
+      <div class="err" id="err"></div>
+    </div>
+    <div id="backBox" class="hide">
+      <label id="wb"></label>
+      <div class="warn">Your teacher sees how much of the video you watch, where you stop, the parts you skip, and when you come back.</div>
+      <div class="row"><button id="cont" class="btn"></button><button id="again" class="btn btn2">Start from the beginning</button></div>
+      <button id="notme" class="link"></button>
+    </div>
+  </div>
+
+  <div id="watch" class="hide">
+    <h1 id="t2" style="margin:2px 2px 10px"></h1>
+    <div class="player"><div id="cover" class="cover hide">Your teacher has paused the video for you.<br>Wait here: it continues when your teacher allows it.</div><video id="vd" controls playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture oncontextmenu="return false"></video></div>
+    <div class="who"><span id="wn"></span><span id="wp"></span></div>
+  </div>
+
+  <div id="out" class="stopbox hide"></div>
+  <div id="bad" class="center hide">This video is not available. Check the link with your teacher.</div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ID=(location.pathname.split('/')[2]||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
+var META=null, R=null, V=$('vd');
+var LS='vid:'+ID;
+function now(){return Date.now()}
+function mmss(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
+function rid(){var c='abcdefghijklmnopqrstuvwxyz0123456789',s='';var a=new Uint8Array(16);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach(function(_,i){a[i]=Math.random()*256});for(var i=0;i<16;i++)s+=c[a[i]%36];return s}
+function load(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(R))}catch(e){}}
+function show(id){['loading','gate','watch','bad','out'].forEach(function(x){$(x).classList.toggle('hide',x!==id)})}
+
+fetch('/media/'+ID+'/meta.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
+  META=m; document.title=m.title;
+  $('t1').textContent=m.title; $('t2').textContent=m.title;
+  $('s1').textContent=(m.date?m.date+' · ':'')+Math.round(m.dur/60)+' minutes';
+  R=load();
+  var sid=(R&&R.v===ID&&R.sid)?R.sid:'';
+  var gone=false;try{gone=localStorage.getItem(LS+':out')==='1'}catch(e){}
+  if(gone){outScreen('remove');return}
+  fetch('/api/ctl?v='+ID+'&sid='+sid,{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){
+    if(c.me==='remove'){outScreen('remove');return}
+    if(c.closed&&!(R&&R.v===ID&&R.name)){outScreen('closed');return}
+    gateUp(m);
+  }).catch(function(){gateUp(m)});
+}).catch(function(){show('bad')});
+function gateUp(m){
+  if(R&&R.v===ID&&R.name){
+    $('newBox').classList.add('hide');$('backBox').classList.remove('hide');
+    $('wb').textContent='Welcome back, '+R.name+'.';
+    $('notme').textContent='Not '+R.name+'? Write your name';
+    if(R.pos>10&&R.pos<m.dur-5){$('cont').textContent='Continue from '+mmss(R.pos)}else{$('cont').textContent='Watch the video';}
+  }
+  show('gate');
+}
+function outScreen(k){
+  $('out').innerHTML=k==='remove'?'<b>Your teacher has removed you from this video.</b><br>If you think this is a mistake, talk to your teacher.':'<b>This video is closed.</b><br>Ask your teacher.';
+  show('out');
+}
+
+$('nm').addEventListener('input',function(){$('go').disabled=$('nm').value.trim().replace(/\s+/g,' ').length<3});
+$('nm').addEventListener('keydown',function(e){if(e.key==='Enter'&&!$('go').disabled)$('go').click()});
+$('go').onclick=function(){
+  var n=$('nm').value.trim().replace(/\s+/g,' ');
+  if(n.length<3){$('err').textContent='Write your full name.';return}
+  R={v:ID,sid:rid(),name:n,dur:META.dur,created:now(),ua:navigator.userAgent.slice(0,160),ses:[],ev:[],cov:'',pos:0,maxPos:0,spent:0,done:false,doneAt:0,state:'opened',rate:1};
+  start(0);
+};
+$('cont').onclick=function(){start(R.pos>10&&R.pos<META.dur-5?R.pos:0)};
+$('again').onclick=function(){start(0)};
+$('notme').onclick=function(){R=null;try{localStorage.removeItem(LS)}catch(e){};$('backBox').classList.add('hide');$('newBox').classList.remove('hide');$('nm').focus()};
+
+/* ---------- recording ---------- */
+var cov=null,lastT=null,lastCounted=-1,seekFrom=null,progSeek=false,lastFlush=0,dirty=true,started=false;
+function covGet(){var a=new Uint8Array(Math.ceil(META.dur)+1);var s=R.cov||'';for(var i=0;i<s.length&&i<a.length;i++)a[i]=s.charCodeAt(i)-48;return a}
+function covStr(){var s='';for(var i=0;i<cov.length;i++)s+=String.fromCharCode(48+Math.min(9,cov[i]));return s}
+function ev(code,x,y){
+  var t=now(),L=R.ev;
+  L.push(y===undefined?[t,code,x]:[t,code,x,y]);
+  if(L.length>1600){R.ev=L.slice(0,40).concat([[t,'cut']],L.slice(-1400))}
+  dirty=true;
+}
+function r1(x){return Math.round(x*10)/10}
+function snap(state){
+  if(state)R.state=state;
+  R.cov=covStr(); R.at=now();
+  var s=R.ses[R.ses.length-1]; if(s)s.b=R.at;
+  save();
+}
+function send(flush){
+  if(!R||!started)return;
+  snap();
+  var o=JSON.parse(JSON.stringify(R)); if(flush)o.flush=1;
+  var body=JSON.stringify(o);
+  if(flush) lastFlush=now();
+  dirty=false;
+  try{fetch('/api/log',{method:'POST',body:body,keepalive:body.length<60000,headers:{'content-type':'text/plain'}}).catch(function(){dirty=true})}catch(e){dirty=true}
+}
+function beacon(){
+  if(!R||!started)return;
+  snap(); var o=JSON.parse(JSON.stringify(R)); o.flush=1; var body=JSON.stringify(o);
+  var ok=false; try{ok=navigator.sendBeacon&&navigator.sendBeacon('/api/log',new Blob([body],{type:'text/plain'}))}catch(e){}
+  if(!ok)send(true); lastFlush=now();
+}
+
+function start(at){
+  show('watch');
+  $('wn').textContent='Watching as '+R.name;
+  cov=covGet(); started=true;
+  R.ses.push({a:now(),b:now()});
+  ev('open',r1(at));
+  R.state='opened';
+  var src='/media/'+ID+'/index.m3u8';
+  var begin=function(){
+    if(at>0){progSeek=true;ev('resume',r1(at));try{V.currentTime=at}catch(e){}}
+    lastT=at;
+    var p=V.play(); if(p&&p.catch)p.catch(function(){});
+  };
+  if(V.canPlayType('application/vnd.apple.mpegurl')){
+    V.src=src; V.addEventListener('loadedmetadata',begin,{once:true});
+  }else{
+    var s=document.createElement('script'); s.src='/media/lib/hls-1.7.4.min.js';
+    s.onload=function(){
+      if(window.Hls&&Hls.isSupported()){var h=new Hls({maxBufferLength:40});hlsObj=h;h.loadSource(src);h.attachMedia(V);h.on(Hls.Events.MANIFEST_PARSED,begin)}
+      else{V.src=src;V.addEventListener('loadedmetadata',begin,{once:true})}
+    };
+    document.head.appendChild(s);
+  }
+  send(true);
+}
+
+V.addEventListener('play',function(){ev('play',r1(V.currentTime));snap('playing');lastT=V.currentTime;send(false)});
+V.addEventListener('pause',function(){if(V.ended)return;ev('pause',r1(V.currentTime));snap('paused');if(now()-lastFlush>45000)send(true);else send(false)});
+V.addEventListener('seeking',function(){
+  if(progSeek)return;
+  if(seekFrom===null)seekFrom=(lastT!=null?lastT:V.currentTime);
+});
+V.addEventListener('seeked',function(){
+  var to=V.currentTime;
+  if(progSeek){progSeek=false;lastT=to;lastCounted=-1;return}
+  var from=seekFrom; seekFrom=null;
+  if(from===null)return;
+  lastT=to; lastCounted=-1;
+  if(Math.abs(to-from)<2)return;
+  var L=R.ev,last=L[L.length-1];
+  if(last&&last[1]==='seek'&&now()-last[0]<2500){last[3]=r1(to);last[0]=now()}
+  else ev('seek',r1(from),r1(to));
+  R.pos=to; snap(); send(now()-lastFlush>45000);
+});
+V.addEventListener('ratechange',function(){R.rate=V.playbackRate;ev('rate',V.playbackRate,r1(V.currentTime))});
+V.addEventListener('ended',function(){
+  ev('end',r1(V.duration||META.dur));
+  if(!R.done){R.done=true;R.doneAt=now()}
+  snap('ended'); send(true);
+});
+V.addEventListener('timeupdate',function(){
+  var cur=V.currentTime;
+  if(!V.paused&&!V.seeking&&lastT!=null&&seekFrom===null){
+    var d=cur-lastT, lim=2.5*(V.playbackRate||1)+0.75;
+    if(d>0&&d<=lim){
+      R.spent+=d/(V.playbackRate||1);
+      for(var s=Math.floor(lastT);s<=Math.floor(cur)&&s<cov.length;s++){if(s!==lastCounted){if(cov[s]<9)cov[s]++;lastCounted=s}}
+    }
+  }
+  if(!V.seeking)lastT=cur;
+  R.pos=cur; if(cur>R.maxPos)R.maxPos=cur;
+  $('wp').textContent=mmss(cur)+' / '+mmss(META.dur);
+});
+document.addEventListener('visibilitychange',function(){
+  if(!started)return;
+  var L=R.ev,last=L[L.length-1];
+  if(last&&last[1]==='close'&&now()-last[0]<3000)return;
+  if(document.visibilityState==='hidden'){ev('hide',r1(V.currentTime),V.paused?0:1);snap('away');beacon()}
+  else{ev('show',r1(V.currentTime));snap(V.paused?'paused':'playing');send(false)}
+});
+window.addEventListener('pagehide',function(){if(!started)return;ev('close',r1(V.currentTime));snap('closed');beacon()});
+setInterval(function(){
+  if(!started)return;
+  if(!V.paused){dirty=true}
+  if(!V.paused&&now()-lastFlush>240000){send(true);return}
+  if(dirty)send(false);
+},15000);
+setInterval(function(){if(started&&R){R.cov=covStr();save()}},5000);
+var CTL=null,hlsObj=null;
+function applyCtl(me){
+  if(!started||!R)return;
+  if(me===CTL)return;
+  if(me==='remove'){
+    CTL=me; ev('tremove',r1(V.currentTime)); try{V.pause()}catch(e){}
+    snap('removed'); beacon();
+    try{localStorage.setItem(LS+':out','1')}catch(e){}
+    try{if(hlsObj)hlsObj.destroy()}catch(e){}
+    try{V.removeAttribute('src');V.load()}catch(e){}
+    started=false; outScreen('remove'); return;
+  }
+  if(me==='stop'){CTL=me;ev('tstop',r1(V.currentTime));$('cover').classList.remove('hide');try{V.pause()}catch(e){};send(true);return}
+  if(CTL==='stop'&&!me){CTL=null;ev('tplay',r1(V.currentTime));$('cover').innerHTML='Your teacher let you continue. Press play.';setTimeout(function(){$('cover').classList.add('hide');$('cover').innerHTML='Your teacher has paused the video for you.<br>Wait here: it continues when your teacher allows it.'},2500);send(false);return}
+  CTL=me;
+}
+V.addEventListener('play',function(){if(CTL==='stop'){try{V.pause()}catch(e){}}else{$('cover').classList.add('hide')}},true);
+// the pause message shows only while the teacher has paused this student; never over a playing video
+setInterval(function(){if(CTL!=='stop'&&!V.paused){$('cover').classList.add('hide')}},1000);
+setInterval(function(){
+  if(!started||!R)return;
+  fetch('/api/ctl?v='+ID+'&sid='+R.sid,{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){applyCtl(c.me||null)}).catch(function(){});
+},12000);
+})();
+</script>
+</body>
+</html>

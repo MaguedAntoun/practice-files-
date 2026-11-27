@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lesson Videos · Teacher</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:#1b2333;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.top{background:#13294b;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top b{font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:14px 12px 50px}
+select,button{font-size:15px}
+select{padding:8px 10px;border-radius:8px;border:1px solid #c5cddd;max-width:100%}
+.rbtn{background:#fff;color:#13294b;border:0;border-radius:18px;padding:7px 14px;font-weight:600;cursor:pointer}
+.tbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tbtns .rbtn{white-space:nowrap}
+.head{margin:6px 2px 12px}
+.head h1{font-size:20px;margin:0 0 3px;color:#13294b}
+.head .meta{color:#5b6680;font-size:14px}
+.sum{background:#fff;border:1px solid #dfe4ee;border-radius:10px;padding:10px 14px;font-size:14.5px;margin-bottom:12px}
+.card{background:#fff;border:1px solid #dfe4ee;border-radius:12px;padding:14px 15px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+.nm{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.nm b{font-size:17px}
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.p-live{background:#e3f6e8;color:#1c7c3a}.p-pause{background:#fff3dc;color:#8a5a00}.p-away{background:#fde7e5;color:#b3261e}.p-done{background:#e5ecfb;color:#2b59c3}.p-off{background:#eef0f4;color:#5b6680}
+.stats{font-size:14.5px;margin:8px 0 4px;line-height:1.6}
+.stats span{white-space:nowrap}
+.big{font-size:22px;font-weight:800}
+.ok{color:#1c7c3a;font-weight:700}.no{color:#b3261e;font-weight:700}
+.bar{position:relative;height:22px;border-radius:5px;overflow:hidden;background:#e4e7ee;margin:10px 0 2px;border:1px solid #d3d8e3}
+.bar canvas{width:100%;height:100%;display:block}
+.mk{position:absolute;top:-2px;bottom:-2px;width:3px;background:#b3261e;border-radius:2px}
+.ticks{display:flex;justify-content:space-between;font-size:11.5px;color:#7a8396;margin-bottom:6px}
+.leg{font-size:12.5px;color:#5b6680;display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 8px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.parts{font-size:14px;margin:6px 0;line-height:1.55}
+.parts b{color:#13294b}
+details{margin-top:8px}
+summary{cursor:pointer;color:#2b59c3;font-weight:600;font-size:14.5px;padding:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+td{padding:6px 6px;border-top:1px solid #edf0f5;vertical-align:top}
+td.t{white-space:nowrap;color:#5b6680;width:1%}
+tr.ses td{background:#f3f5fa;font-weight:700;color:#13294b}
+.red{color:#b3261e}.grn{color:#1c7c3a}.blu{color:#2b59c3}
+.empty{text-align:center;color:#5b6680;padding:30px 10px}
+.small{font-size:12.5px;color:#7a8396}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.ab{border:0;border-radius:18px;padding:8px 15px;font-size:14px;font-weight:700;cursor:pointer}
+.a-stop{background:#fff3dc;color:#8a5a00}.a-play{background:#e3f6e8;color:#1c7c3a}.a-rem{background:#b3261e;color:#fff}.a-back{background:#e5ecfb;color:#2b59c3}
+.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14.5px;font-weight:600}
+.e-open{background:#e3f6e8;color:#1c7c3a}.e-closed{background:#fde7e5;color:#b3261e}
+.p-rem{background:#b3261e;color:#fff}
+.a-del{background:#fff;color:#b3261e;border:1.5px solid #e7b9b5}.a-res{background:#1c7c3a;color:#fff}
+.rbtn.on{background:#f6c344}.pick{width:24px;height:24px;flex:none;margin:0 8px 0 0;accent-color:#13294b;vertical-align:middle}.selbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#13294b;color:#fff;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.2)}body.selmode{padding-bottom:150px}[data-lp]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.lpm-bg{position:fixed;inset:0;background:rgba(10,20,40,.28);z-index:50}.lpm{position:fixed;z-index:51;min-width:220px;max-width:300px;background:#fff;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.28);overflow:hidden}.lpm .h{padding:11px 14px;font-size:13px;color:#5b6680;border-bottom:1px solid #e5e9f0;font-weight:600}.lpm .h small{display:block;font-weight:400;margin-top:2px}.lpm button{display:block;width:100%;text-align:left;background:#fff;color:#13294b;border:0;border-bottom:1px solid #eef1f5;padding:14px;font-size:15px;font-weight:600;cursor:pointer}.lpm button:last-child{border-bottom:0}.lpm button.r{color:#b3261e}.lpm button:disabled{color:#9aa3b2}.selbar b{flex:1 1 100%;font-size:14.5px}.selbar .ab:disabled{opacity:.5}.s-w{background:#fff;color:#13294b}.nm .who{display:flex;align-items:center}.delall{margin:0 0 12px}.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #dfe4ee;border-radius:12px;padding:12px 14px;margin-bottom:10px}.trow b{font-size:16px}.trow .small{display:block;margin-top:2px}.note{font-size:14px;color:#5b6680;margin:0 2px 10px}.vrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dfe4ee;border-radius:12px;padding:13px 14px;margin-bottom:10px;cursor:pointer;box-shadow:0 1px 3px rgba(20,30,60,.05)}.vrow:active{transform:scale(.99)}.vrow .vi{width:44px;height:44px;border-radius:11px;background:#13294b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}.vrow .vx{flex:1;min-width:0}.vrow .vx b{display:block;font-size:16.5px;color:#13294b}.vrow .vx .small{display:block;margin-top:3px;font-size:13.5px}.vrow .go{color:#9aa3b2;font-size:22px;flex:none}.vrow.picked{outline:2px solid #13294b;outline-offset:-2px}.vrow .pill{font-size:12px;padding:3px 9px}.lpm.ren{width:min(340px,calc(100vw - 16px));max-width:none}.lpm .rb{padding:12px 14px 14px}.lpm .rb input{width:100%;box-sizing:border-box;font-size:16px;padding:11px 12px;border:1.5px solid #c9d1df;border-radius:10px;color:#13294b;outline:none}.lpm .rb input:focus{border-color:#13294b}.lpm .rbb{display:flex;gap:10px;margin-top:12px}.lpm .rbb button{flex:1;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:700;text-align:center;border-bottom:0}.lpm .rbb .rc{background:#eef1f5;color:#13294b}.lpm .rbb .rs{background:#13294b;color:#fff}.lpm .rbb .rs:disabled{opacity:.6;color:#fff}.lpm .rerr{color:#b3261e;font-size:13px;margin-top:8px;min-height:1px}
+</style>
+</head>
+<body>
+<div class="top"><b id="tt">Lesson Videos · Who watched</b><span class="tbtns"><button class="rbtn" id="hm" style="display:none">‹ All videos</button> <button class="rbtn" id="sl">Select</button> <button class="rbtn" id="bn">Deleted</button> <button class="rbtn" id="rf">Refresh</button></span></div>
+<div class="wrap">
+  <div class="head"><h1 id="vt">Loading…</h1><div class="meta" id="vm"></div></div>
+  <div id="entry"></div>
+  <div class="sum" id="sum"></div>
+  <div id="list"></div>
+  <div class="small" id="upd"></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY=new URLSearchParams(location.search).get('key')||'';
+var cur=new URLSearchParams(location.search).get('v')||'', open={}, data=null, BIN=false, TR=null, SEL=false, PICK={}, HOME=!cur, VTR=null;
+function goVideo(id){location.href='?key='+encodeURIComponent(KEY)+'&v='+encodeURIComponent(id)}
+function goHome(){location.href='?key='+encodeURIComponent(KEY)}
+function npick(){return Object.keys(PICK).length}
+function selBar(keys,bin){if(!SEL)return '';Object.keys(PICK).forEach(function(k){if(keys.indexOf(k)<0)delete PICK[k]});var n=npick(),all=keys.length&&n===keys.length,dis=n?'':' disabled';
+  return '<div class="selbar"><b>'+(keys.length?n+' selected'+(n?'':(HOME?': tap the videos':': tap the boxes beside the names')):(bin?'Nothing to select here':'Nothing to select: students watching now can be deleted after they close the video'))+'</b>'+(keys.length?'<button class="ab s-w" data-a="sa">'+(all?'Unselect all':'Select all')+'</button>':'')+
+    (bin?'<button class="ab a-res" data-a="sres"'+dis+'>Restore ('+n+')</button><button class="ab a-rem" data-a="spurge"'+dis+'>Delete forever ('+n+')</button>':'<button class="ab a-rem" data-a="sdel"'+dis+'>Delete ('+n+')</button>')+
+    '<button class="ab s-w" data-a="scancel">Cancel</button></div>'}
+function box(k){return '<input type="checkbox" class="pick" data-k="'+esc(k)+'"'+(PICK[k]?' checked':'')+'>'}
+function busy(r,now){return now-(r.serverAt||r.at||0)<45000&&(r.state==='playing'||r.state==='paused'||r.state==='away')}
+var TZ='Africa/Cairo';
+function fmt(t,withDay){try{return new Intl.DateTimeFormat('en-GB',withDay?{timeZone:TZ,weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}:{timeZone:TZ,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date(t))}catch(e){return new Date(t).toLocaleString()}}
+function dayKey(t){try{return new Intl.DateTimeFormat('en-GB',{timeZone:TZ,day:'numeric',month:'short'}).format(new Date(t))}catch(e){return ''}}
+function mmss(s){s=Math.max(0,Math.round(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dev(ua){ua=ua||'';if(/iPhone/.test(ua))return 'iPhone';if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&/Mobile/.test(ua)))return 'iPad';if(/Android/.test(ua))return /Mobile/.test(ua)?'Android phone':'Android tablet';if(/Windows/.test(ua))return 'Windows computer';if(/Macintosh/.test(ua))return 'Mac';if(/CrOS/.test(ua))return 'Chromebook';return 'Device'}
+function covArr(r){var n=Math.ceil(r.dur||0),a=new Array(n);var s=r.cov||'';for(var i=0;i<n;i++)a[i]=i<s.length?s.charCodeAt(i)-48:0;return a}
+function ranges(a,test,min){var out=[],st=-1;for(var i=0;i<=a.length;i++){var ok=i<a.length&&test(a[i]);if(ok&&st<0)st=i;if(!ok&&st>=0){if(i-st>=min)out.push([st,i]);st=-1}}return out}
+function status(r,now){
+  var fresh=now-(r.serverAt||r.at||0)<45000;
+  if(r.state==='playing'&&fresh)return ['p-live','Watching now · '+mmss(r.pos)];
+  if(r.state==='paused'&&fresh)return ['p-pause','Paused at '+mmss(r.pos)+' · page open'];
+  if(r.state==='away'&&fresh)return ['p-away','Left the page at '+mmss(r.pos)];
+  if(r.done)return ['p-done','Finished the video'];
+  return ['p-off','Not watching · stopped at '+mmss(r.pos)];
+}
+function drawBar(cv,a){
+  var W=Math.max(300,Math.min(1400,a.length)),c=cv;c.width=W;c.height=22;var g=c.getContext('2d');
+  for(var x=0;x<W;x++){
+    var s0=Math.floor(x*a.length/W),s1=Math.max(s0+1,Math.floor((x+1)*a.length/W)),w=0,rw=0;
+    for(var s=s0;s<s1;s++){if(a[s]>0)w++;if(a[s]>1)rw++}
+    var f=w/(s1-s0);
+    g.fillStyle=rw/(s1-s0)>.5?'#2b59c3':(f>.5?'#34a853':'#e4e7ee');
+    g.fillRect(x,0,1,22);
+  }
+}
+function evText(e,prev){
+  var c=e[1],x=e[2],y=e[3];
+  switch(c){
+    case 'open':return x>0?'Opened the video (it starts at '+mmss(x)+')':'Opened the video';
+    case 'resume':return 'Continued from '+mmss(x)+', where the student stopped last time';
+    case 'play':return '<span class="grn">▶ Played from '+mmss(x)+'</span>'+(prev.pauseAt?' <span class="small">(after a pause of '+mmss((e[0]-prev.pauseAt)/1000)+')</span>':'');
+    case 'pause':return '<span>⏸ Paused at <b>'+mmss(x)+'</b></span>';
+    case 'seek':return y>x?'<span class="red">⏩ Skipped forward from '+mmss(x)+' to '+mmss(y)+' ('+mmss(y-x)+' not watched)</span>':'<span class="blu">⏪ Went back from '+mmss(x)+' to '+mmss(y)+' (to watch '+mmss(x-y)+' again)</span>';
+    case 'rate':return 'Changed the speed to <b>'+x+'×</b> at '+mmss(y);
+    case 'hide':return '<span class="red">Left the page (another app or tab) at '+mmss(x)+(y?' while the video was playing':'')+'</span>';
+    case 'show':return 'Came back to the page'+(prev.hideAt?' after <b>'+mmss((e[0]-prev.hideAt)/1000)+'</b>':'');
+    case 'close':return '<span class="red">Closed the page at '+mmss(x)+'</span>';
+    case 'end':return '<span class="ok">✓ Reached the end of the video</span>';
+    case 'tstop':return '<span style="color:#8a5a00">You paused the video for this student at '+mmss(x)+'</span>';
+    case 'tplay':return '<span class="grn">You let this student continue</span>';
+    case 'tremove':return '<span class="red"><b>You removed this student</b> at '+mmss(x)+'</span>';
+    case 'cut':return '<span class="small">(some older steps were shortened)</span>';
+  }
+  return esc(c);
+}
+function log(r){
+  var h='<table>',prev={},sesN=0,lastDay='';
+  r.ev.forEach(function(e){
+    if(e[1]==='open'){sesN++;h+='<tr class="ses"><td colspan="2">Time '+sesN+' opened · '+fmt(e[0],true)+'</td></tr>';prev={}}
+    h+='<tr><td class="t">'+fmt(e[0])+'</td><td>'+evText(e,prev)+'</td></tr>';
+    if(e[1]==='pause')prev.pauseAt=e[0];
+    if(e[1]==='play')prev.pauseAt=0;
+    if(e[1]==='hide')prev.hideAt=e[0];
+    if(e[1]==='show')prev.hideAt=0;
+  });
+  return h+'</table>';
+}
+function render(){
+  var d=data;if(!d)return;
+  document.body.classList.toggle('selmode',SEL);
+  if(HOME)return BIN?renderVBin():renderHome();
+  if(BIN)return renderBin();
+  $('sum').style.display='';
+  var v=(d.videos||[]).filter(function(x){return x.id===d.v})[0];
+  if(!v){$('vt').textContent='No videos yet';$('list').innerHTML='';$('sum').textContent='';return}
+  $('vt').textContent=v.title+(v.date?' · '+v.date:'');
+  $('vm').innerHTML=(v.date?esc(v.date)+' · ':'')+'Length '+mmss(v.dur)+' · Students\' link: <span class="small">'+esc(location.origin+'/w/'+v.id)+'</span>';
+  var recs=(d.recs||[]).slice().sort(function(a,b){return (b.serverAt||0)-(a.serverAt||0)});
+  var now=d.now,live=0,fin=0;
+  var html='';
+  recs.forEach(function(r){
+    var a=covArr(r),n=a.length||1,w=0,rw=0;a.forEach(function(c){if(c>0)w++;if(c>1)rw++});
+    var pct=Math.round(100*w/n);
+    var cs=(d.ctl&&d.ctl.s&&d.ctl.s[r.sid])||null;
+    var st=cs==='remove'?['p-rem','Removed by you']:(cs==='stop'?['p-pause','Paused by you at '+mmss(r.pos)]:status(r,now));if(st[0]==='p-live')live++;if(r.done)fin++;
+    var opens=r.ev.filter(function(e){return e[1]==='open'}).length;
+    var skipped=ranges(a,function(c){return c===0},3);
+    var again=ranges(a,function(c){return c>1},5);
+    var leaves=r.ev.filter(function(e){return e[1]==='hide'}).length;
+    var fwd=r.ev.filter(function(e){return e[1]==='seek'&&e[3]>e[2]}).length;
+    var back=r.ev.filter(function(e){return e[1]==='seek'&&e[3]<e[2]}).length;
+    var first=r.ses&&r.ses[0]?r.ses[0].a:r.created;
+    html+='<div class="card" data-lp="'+r.sid+'" data-n="'+esc(r.name)+'" data-f="'+(busy(r,now)?0:1)+'"><div class="nm"><span class="who">'+(SEL&&!busy(r,now)?box(r.sid):'')+'<b>'+esc(r.name)+'</b></span><span class="pill '+st[0]+'">'+st[1]+'</span></div>';
+    html+='<div class="stats"><span class="big">'+pct+'%</span> of the video watched &nbsp;·&nbsp; <span>'+mmss(w)+' of '+mmss(n)+'</span><br>'+
+      '<span>Saw the whole video: '+(pct>=97?'<span class="ok">Yes</span>':'<span class="no">No</span>')+'</span> &nbsp;·&nbsp; '+
+      '<span>Reached the end: '+(r.done?'<span class="ok">Yes, '+fmt(r.doneAt,true)+'</span>':'<span class="no">No</span> (furthest point '+mmss(r.maxPos)+')')+'</span><br>'+
+      '<span>Time spent watching: <b>'+mmss(r.spent)+'</b></span> &nbsp;·&nbsp; <span>Opened <b>'+opens+'</b> time'+(opens===1?'':'s')+'</span> &nbsp;·&nbsp; <span>First opened '+fmt(first,true)+'</span> &nbsp;·&nbsp; <span>Last seen '+fmt(r.serverAt||r.at,true)+'</span><br>'+
+      '<span>Skipped forward <b>'+fwd+'</b> · Went back <b>'+back+'</b> · Left the page <b>'+leaves+'</b> time'+(leaves===1?'':'s')+'</span> &nbsp;·&nbsp; <span class="small">'+dev(r.ua)+'</span></div>';
+    html+='<div class="bar"><canvas data-sid="'+r.sid+'"></canvas><div class="mk" style="left:calc('+(100*Math.min(r.pos,n)/n)+'% - 1px)" title="Last position"></div></div>';
+    html+='<div class="ticks"><span>0:00</span><span>'+mmss(n/4)+'</span><span>'+mmss(n/2)+'</span><span>'+mmss(3*n/4)+'</span><span>'+mmss(n)+'</span></div>';
+    html+='<div class="leg"><span><i style="background:#34a853"></i>Watched</span><span><i style="background:#2b59c3"></i>Watched again</span><span><i style="background:#e4e7ee;border:1px solid #cfd5e0"></i>Not watched</span><span><i style="background:#b3261e"></i>Where the student stopped</span></div>';
+    html+='<div class="acts">'+(cs==='remove'?'<button class="ab a-back" data-a="back" data-s="'+r.sid+'" data-n="'+esc(r.name)+'">Let back in</button>':
+      (cs==='stop'?'<button class="ab a-play" data-a="play" data-s="'+r.sid+'" data-n="'+esc(r.name)+'">▶ Let continue</button>':'<button class="ab a-stop" data-a="stop" data-s="'+r.sid+'" data-n="'+esc(r.name)+'">⏸ Pause the video</button>')+
+      '<button class="ab a-rem" data-a="remove" data-s="'+r.sid+'" data-n="'+esc(r.name)+'">Remove</button>')+'</div>';
+    html+='<div class="parts"><b>Parts not watched:</b> '+(skipped.length?skipped.map(function(x){return mmss(x[0])+' to '+mmss(x[1])}).join(' · '):'<span class="ok">none</span>')+'</div>';
+    if(again.length)html+='<div class="parts"><b>Parts watched again:</b> '+again.map(function(x){return mmss(x[0])+' to '+mmss(x[1])}).join(' · ')+'</div>';
+    html+='<details data-sid="'+r.sid+'"'+(open[r.sid]?' open':'')+'><summary>Show every step, with the time</summary>'+log(r)+'</details></div>';
+  });
+  $('list').innerHTML=selBar(recs.filter(function(r){return !busy(r,now)}).map(function(r){return r.sid}),false)+(html||'<div class="empty">Nobody has opened this video yet.</div>');
+  $('sum').innerHTML='<b>'+recs.length+'</b> opened the video &nbsp;·&nbsp; <b>'+fin+'</b> reached the end &nbsp;·&nbsp; <b class="grn">'+live+'</b> watching now';
+  recs.forEach(function(r){var c=document.querySelector('canvas[data-sid="'+r.sid+'"]');if(c)drawBar(c,covArr(r))});
+  document.querySelectorAll('details').forEach(function(x){x.addEventListener('toggle',function(){open[x.dataset.sid]=x.open})});
+  var cl=d.ctl&&d.ctl.closed;
+  $('entry').innerHTML=(d.deleted?'<div class="entry e-closed"><span>This video is in Deleted videos. Restore it from the list of all videos.</span></div>':'')+(cl?'<div class="entry e-closed"><span>Video closed: nobody new can start it. Students already in it can go on.</span><button class="ab a-back" data-a="open">Open it again</button></div>':'<div class="entry e-open"><span>Video open: anyone with the link can start it.</span><button class="ab a-rem" data-a="close">Close the video</button></div>');
+  $('upd').textContent='Updated '+fmt(d.now)+' (Cairo time). The page refreshes by itself every 15 seconds.';
+}
+function renderHome(){
+  var d=data;$('vt').textContent='Lesson videos';$('entry').innerHTML='';$('sum').style.display='none';
+  var hs=d.home||[];
+  $('vm').textContent=hs.length?hs.length+' video'+(hs.length===1?'':'s')+'. Tap a video to see who watched it.':'';
+  if(!hs.length){$('list').innerHTML='<div class="empty">No videos yet.</div>';$('upd').textContent='';return}
+  $('list').innerHTML=selBar(hs.map(function(v){return v.id}),false)+hs.map(function(v){
+    var pk=SEL&&PICK[v.id];
+    return '<div class="vrow'+(pk?' picked':'')+'" data-lp="'+esc(v.id)+'" data-n="'+esc(v.title)+'" data-home="1">'+(SEL?box(v.id):'')+'<div class="vi">▶</div><div class="vx"><b>'+esc(v.title)+'</b>'+
+      '<span class="small">'+(v.date?esc(v.date)+' · ':'')+'Length '+mmss(v.dur)+'</span>'+
+      '<span class="small"><b style="display:inline;font-size:13.5px">'+v.opened+'</b> opened · <b style="display:inline;font-size:13.5px">'+v.fin+'</b> reached the end'+(v.live?' · <span class="grn"><b style="display:inline;font-size:13.5px;color:inherit">'+v.live+'</b> watching now</span>':'')+'</span></div>'+
+      '<span class="pill '+(v.closed?'p-away':'p-live')+'">'+(v.closed?'Closed':'Open')+'</span>'+(SEL?'':'<span class="go">›</span>')+'</div>'}).join('');
+  $('upd').textContent='Updated '+fmt(d.now)+' (Cairo time). The page refreshes by itself every 15 seconds.';
+}
+function renderVBin(){
+  $('vt').textContent='Deleted videos';$('vm').textContent='';$('entry').innerHTML='';$('sum').style.display='none';$('upd').textContent='';
+  if(!VTR){$('list').innerHTML='<div class="empty">Loading…</div>';return}
+  if(!VTR.length){$('list').innerHTML='<div class="empty">No deleted videos.</div>';return}
+  $('list').innerHTML='<p class="note">Deleted videos are closed for students and wait here with all their records. Restore puts a video back as it was. Delete forever removes the video and all its records for good and frees its space.</p>'
+    +selBar(VTR.map(function(x){return x.id}),true)
+    +VTR.map(function(x){return '<div class="trow" data-lp="'+esc(x.id)+'" data-n="'+esc(x.title)+'" data-bin="1" data-home="1"><div class="who" style="display:flex;align-items:center">'+(SEL?box(x.id):'')+'<div><b>'+esc(x.title)+'</b><span class="small">'+(x.date?esc(x.date)+' · ':'')+'Length '+mmss(x.dur)+' · Deleted '+fmt(x.at,true)+'</span></div></div></div>'}).join('');
+}
+function vPost(act,ids){return fetch('?key='+encodeURIComponent(KEY)+'&act='+act,{method:'POST',body:JSON.stringify({ids:ids})}).then(function(r){return r.json()})}
+function loadVBin(){fetch('?key='+encodeURIComponent(KEY)+'&json=1&vtrash=1',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){VTR=d.ok?d.items:[];render()}).catch(function(){VTR=[];render()})}
+function vDel(ids){var set={};ids.forEach(function(x){set[x]=1});if(data&&data.home)data.home=data.home.filter(function(v){return !set[v.id]});endSel();render();vPost('vdel',ids).then(function(){load()}).catch(function(){load()})}
+function vBinDo(act,ids){vPost(act,ids).then(function(){VTR=null;render();loadVBin()}).catch(function(){alert('No connection. Try again.')})}
+function renderBin(){
+  var d=data,v=(d.videos||[]).filter(function(x){return x.id===d.v})[0];
+  $('vt').textContent='Deleted'+(v?' · '+v.title:'');$('sum').innerHTML='';$('sum').style.display='none';$('entry').innerHTML='';
+  if(!TR){$('list').innerHTML='<div class="empty">Loading…</div>';return}
+  if(!TR.length){$('list').innerHTML='<div class="empty">Nothing deleted for this video.</div>';return}
+  $('list').innerHTML='<p class="note">Deleted records wait here. Tap Select, choose them (or Select all), then Restore to put them back with everything they had, or Delete forever to remove them for good.</p>'
+    +selBar(TR.map(function(x){return x.path}),true)
+    +TR.map(function(x){return '<div class="trow" data-lp="'+esc(x.path)+'" data-n="'+esc(x.name)+'" data-bin="1"><div class="who" style="display:flex;align-items:center">'+(SEL?box(x.path):'')+'<div><b>'+esc(x.name)+'</b><span class="small">Watched '+x.pct+'% · Deleted '+fmt(x.deleted,true)+'</span></div></div></div>'}).join('');
+}
+function binPost(act,body){return fetch('?key='+encodeURIComponent(KEY)+'&v='+encodeURIComponent(cur)+'&act='+act,{method:'POST',body:JSON.stringify(body||{})}).then(function(r){return r.json()})}
+function loadBin(){binPost('trash').then(function(d){TR=d.ok?d.items:[];render()}).catch(function(){TR=[];render()})}
+function load(force){
+  if(HOME){fetch('?key='+encodeURIComponent(KEY)+'&json=1&home=1'+(force?'&refresh=1':''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){data=d;if(!BIN)render()}).catch(function(){$('upd').textContent='No connection. Trying again…'});return}
+  fetch('?key='+encodeURIComponent(KEY)+'&json=1'+(cur?'&v='+encodeURIComponent(cur):'')+(force?'&refresh=1':''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){var vv=(d.videos||[]).filter(function(x){return x.id===d.v})[0];if(!cur&&vv&&vv.hidden){var f=(d.videos||[]).filter(function(x){return !x.hidden})[0];if(f){cur=f.id;load();return}}data=d;cur=d.v||cur;render()}).catch(function(){$('upd').textContent='No connection. Trying again…'});
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]');if(!b)return;
+  var a=b.dataset.a,sid=b.dataset.s||'',n=b.dataset.n||'';
+  if(a==='sa'){var ks=[].slice.call(document.querySelectorAll('input.pick')).map(function(c){return c.dataset.k});if(ks.every(function(k){return PICK[k]}))PICK={};else ks.forEach(function(k){PICK[k]=1});render();return}
+  if(a==='scancel'){endSel();render();return}
+  if(a==='sdel'){b.disabled=true;if(HOME)vDel(Object.keys(PICK));else delSids(Object.keys(PICK));return}
+  if(a==='sres'||a==='spurge'){
+    var paths=Object.keys(PICK);
+    if(a==='spurge'&&!confirm(HOME?'Delete '+paths.length+' video'+(paths.length===1?'':'s')+' forever? The video and all its records are removed and cannot come back.':'Delete '+paths.length+' forever? They cannot come back.'))return;
+    b.disabled=true;endSel();
+    if(HOME){vBinDo(a==='sres'?'vrestore':'vpurge',paths);return}
+    binDo(a==='sres'?'restore':'purge',paths);return;
+  }
+  var ask={remove:'Remove '+n+' from this video? The video stops for this student at once and will not open again on that phone.',close:'Close this video? Nobody new will be able to start it.'}[a];
+  if(ask&&!confirm(ask))return;
+  b.disabled=true;
+  fetch('?key='+encodeURIComponent(KEY)+'&v='+encodeURIComponent(cur)+'&act='+a+(sid?'&sid='+sid:''),{method:'POST'}).then(function(r){return r.json()}).then(function(){load()}).catch(function(){b.disabled=false;alert('No connection. Try again.')});
+});
+function delSids(sids){var set={};sids.forEach(function(x){set[x]=1});data.recs=(data.recs||[]).filter(function(r){return !set[r.sid]});endSel();render();binPost('del',{sids:sids}).then(function(){load()}).catch(function(){load()})}
+function binDo(act,paths){binPost(act,{paths:paths}).then(function(){TR=null;render();loadBin();load()}).catch(function(){alert('No connection. Try again.')})}
+// press and hold (or right-click) a student: a small menu with Delete and Select; a video: Open, Rename, Delete, Select; in Deleted: Restore and Delete forever
+// Rename a video: a small box with its title, Save and Cancel. The link stays the same.
+function renBox(k,n){
+  var bg=document.createElement('div');bg.className='lpm-bg';var m=document.createElement('div');m.className='lpm ren';
+  m.innerHTML='<div class="h">Rename the video<small>The new name shows on your page and on the students\' page. The link stays the same.</small></div><div class="rb"><input id="rnin" type="text" maxlength="120" autocomplete="off" autocapitalize="words"><div class="rbb"><button class="rc" type="button">Cancel</button><button class="rs" type="button">Save</button></div><div class="rerr" id="rnerr"></div></div>';
+  var close=function(){bg.remove();m.remove()};
+  document.body.appendChild(bg);document.body.appendChild(m);
+  var inp=m.querySelector('#rnin');inp.value=n;
+  m.style.left=Math.max(8,(innerWidth-m.offsetWidth)/2)+'px';m.style.top=Math.max(12,Math.min(innerHeight*0.18,innerHeight-m.offsetHeight-12))+'px';
+  setTimeout(function(){inp.focus();inp.select()},50);
+  var save=function(){var t=inp.value.replace(/\s+/g,' ').trim();if(!t){$('rnerr').textContent='Write the new name first.';return}if(t===n){close();return}
+    var sb=m.querySelector('.rs');sb.disabled=true;sb.textContent='Saving…';
+    fetch('?key='+encodeURIComponent(KEY)+'&act=vren',{method:'POST',body:JSON.stringify({id:k,title:t})}).then(function(r){return r.json()}).then(function(d){
+      if(!d.ok){sb.disabled=false;sb.textContent='Save';$('rnerr').textContent='Could not rename it. Try again.';return}
+      close();if(data){(data.home||[]).forEach(function(v){if(v.id===k)v.title=d.title});(data.videos||[]).forEach(function(v){if(v.id===k)v.title=d.title})}render();load(true)
+    }).catch(function(){sb.disabled=false;sb.textContent='Save';$('rnerr').textContent='No connection. Try again.'})};
+  bg.onclick=close;m.querySelector('.rc').onclick=close;m.querySelector('.rs').onclick=save;
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();save()}if(e.key==='Escape')close()});
+}
+function lpMenu(el,x,y){
+  var k=el.dataset.lp,n=el.dataset.n||'',bin=!!el.dataset.bin,fin=el.dataset.f==='1',items=[],head=esc(n);
+  var startSel=function(){if(!SEL){SEL=true;PICK={};$('sl').classList.add('on');$('sl').textContent='Cancel'}PICK[k]=1;render()};
+  if(el.dataset.home){
+    if(bin){items.push(['Restore','',function(){vBinDo('vrestore',[k])}]);items.push(['Delete forever','r',function(){if(confirm('Delete '+n+' forever? The video and all its records are removed and cannot come back.'))vBinDo('vpurge',[k])}]);items.push(['Select','',startSel])}
+    else{items.push(['Open','',function(){goVideo(k)}]);items.push(['Rename','',function(){renBox(k,n)}]);items.push(['Delete','r',function(){vDel([k])}]);items.push(['Select','',startSel])}
+  }
+  else if(bin){items.push(['Restore','',function(){binDo('restore',[k])}]);items.push(['Delete forever','r',function(){if(confirm('Delete '+n+' forever? It cannot come back.'))binDo('purge',[k])}]);items.push(['Select','',startSel])}
+  else if(fin){items.push(['Delete','r',function(){delSids([k])}]);items.push(['Select','',startSel])}
+  else{head+='<small>Watching now: you can delete after the student closes the video.</small>';items.push(['Delete','r',null])}
+  var bg=document.createElement('div');bg.className='lpm-bg';var m=document.createElement('div');m.className='lpm';
+  m.innerHTML='<div class="h">'+head+'</div>'+items.map(function(it,i){return '<button class="'+it[1]+'" data-i="'+i+'"'+(it[2]?'':' disabled')+'>'+it[0]+'</button>'}).join('');
+  var close=function(){bg.remove();m.remove()};
+  bg.onclick=close;m.onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;close();items[Number(b.dataset.i)][2]()};
+  document.body.appendChild(bg);document.body.appendChild(m);
+  var w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(8,Math.min(x-w/2,innerWidth-w-8))+'px';m.style.top=Math.max(8,Math.min(y+8,innerHeight-h-8))+'px';
+}
+(function(){var L=$('list'),t=null,sx=0,sy=0,fired=false;
+  L.addEventListener('touchstart',function(e){var el=e.target.closest('[data-lp]');if(!el||e.target.closest('button,a,input,canvas,summary'))return;var p=e.touches[0];sx=p.clientX;sy=p.clientY;fired=false;clearTimeout(t);t=setTimeout(function(){fired=true;if(navigator.vibrate)navigator.vibrate(15);lpMenu(el,sx,sy)},550)},{passive:true});
+  L.addEventListener('touchmove',function(e){var p=e.touches[0];if(Math.abs(p.clientX-sx)>10||Math.abs(p.clientY-sy)>10)clearTimeout(t)},{passive:true});
+  L.addEventListener('touchend',function(e){clearTimeout(t);if(fired){e.preventDefault();fired=false}});
+  L.addEventListener('touchcancel',function(){clearTimeout(t)});
+  L.addEventListener('contextmenu',function(e){var el=e.target.closest('[data-lp]');if(!el)return;e.preventDefault();lpMenu(el,e.clientX,e.clientY)});
+  L.addEventListener('click',function(e){if(fired)return;if(!SEL&&HOME&&!BIN){var vr=e.target.closest('.vrow[data-lp]');if(vr){goVideo(vr.dataset.lp);return}}if(!SEL||e.target.closest('button,a,input,summary'))return;var el=e.target.closest('[data-lp]');if(!el)return;var c=el.querySelector('input.pick');if(!c)return;if(PICK[c.dataset.k])delete PICK[c.dataset.k];else PICK[c.dataset.k]=1;render()});
+})();
+function endSel(){SEL=false;PICK={};$('sl').classList.remove('on');$('sl').textContent='Select'}
+document.addEventListener('change',function(e){var c=e.target.closest&&e.target.closest('input.pick');if(!c)return;if(c.checked)PICK[c.dataset.k]=1;else delete PICK[c.dataset.k];render()});
+$('sl').onclick=function(){if(SEL)endSel();else{SEL=true;PICK={};this.classList.add('on');this.textContent='Cancel'}render()};
+$('hm').onclick=goHome;
+if(!HOME)$('hm').style.display='';
+$('bn').onclick=function(){endSel();BIN=!BIN;this.classList.toggle('on',BIN);this.textContent=BIN?(HOME?'Back to videos':'Back to records'):'Deleted';TR=null;VTR=null;render();if(BIN){if(HOME)loadVBin();else loadBin()}else load()};
+$('rf').onclick=function(){if(BIN){if(HOME)loadVBin();else loadBin()}else load(true)};
+load();
+setInterval(function(){if(document.visibilityState==='visible')load()},15000);
+})();
+</script>
+</body>
+</html>
