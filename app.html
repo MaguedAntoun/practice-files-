@@ -58,6 +58,7 @@
 @media (max-width:520px){.ftr{grid-template-columns:minmax(0,max-content) minmax(0,1fr) auto!important;gap:6px!important}.fbtns{gap:6px}.fbtn{padding:9px 16px;font-size:14px}.qnb{padding:8px 10px;font-size:13px;gap:4px}
 .ch{gap:10px}.chl{width:27px;height:27px;font-size:14px}.chr{gap:4px}.elb{width:38px}}
 
+@media (max-width:640px){.scrow{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}.scbox{padding:10px!important}.scbox div[style*='46px']{font-size:32px!important}.scbox div[style*='16px']{font-size:13px!important}.scbox div[style*='12px']{font-size:10.5px!important}}
 </style>
 </head>
 <body><div id="topstrip"></div>
@@ -282,12 +283,9 @@
         <div style="padding:20px max(24px,calc((100% - 900px)/2)) 22px;display:flex;flex-direction:column;gap:16px;border-bottom:1px solid #e3e4e8">
           <button onClick="{{ goBook }}" style="all:unset;cursor:pointer;font-size:14px;font-weight:600;color:#2b4bce;min-height:32px;display:flex;align-items:center">‹ Part {{ bookPart }}</button>
           <div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5d606b">{{ examLabel }} · Complete</div>
-          <div style="display:flex;align-items:baseline;gap:8px"><div style="font-family:'Source Serif 4',serif;font-size:52px;font-weight:600;line-height:1">{{ totalCorrect }}</div><div style="font-size:18px;color:#5d606b;font-weight:600">/ 44 correct</div></div>
-          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:12px">
-            <div style="background:#f3f4f7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#5d606b">Module 1</div><div style="font-size:18px;font-weight:700">{{ m1Correct }} / 22</div></div>
-            <div style="background:#f3f4f7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#5d606b">Module 2</div><div style="font-size:18px;font-weight:700">{{ m2Correct }} / 22</div></div>
-          </div>
-          <div style="display:flex;gap:6px;background:#eef0f4;border-radius:10px;padding:4px;max-width:452px">
+          <div class="scrow" style="display:grid;grid-template-columns:repeat(3,minmax(0,200px));gap:12px"><div class="scbox" style="background:#eef8f1;border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0"><div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:oklch(0.5 0.13 150)">Correct</div><div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><div style="font-family:'Source Serif 4',serif;font-size:46px;font-weight:600;line-height:1;color:oklch(0.5 0.13 150)">{{ totalCorrect }}</div><div style="font-size:16px;color:#5d606b;font-weight:600">/ 44</div></div></div><div class="scbox" style="background:#fcf0ee;border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0"><div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:oklch(0.55 0.18 27)">Incorrect</div><div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><div style="font-family:'Source Serif 4',serif;font-size:46px;font-weight:600;line-height:1;color:oklch(0.55 0.18 27)">{{ totalWrong }}</div><div style="font-size:16px;color:#5d606b;font-weight:600">/ 44</div></div></div><div class="scbox" style="background:#f3f4f7;border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0"><div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5d606b">Omitted</div><div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><div style="font-family:'Source Serif 4',serif;font-size:46px;font-weight:600;line-height:1;color:#5d606b">{{ totalOmit }}</div><div style="font-size:16px;color:#5d606b;font-weight:600">/ 44</div></div></div></div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:12px"><div style="background:#f3f4f7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0"><div style="font-size:12px;color:#5d606b">Module 1</div><div style="display:flex;gap:6px 14px;flex-wrap:wrap;font-size:15px;font-weight:700"><span style="color:oklch(0.5 0.13 150);white-space:nowrap">{{ m1Correct }} Correct</span><span style="color:oklch(0.55 0.18 27);white-space:nowrap">{{ m1Wrong }} Incorrect</span><span style="color:#5d606b;white-space:nowrap">{{ m1Omit }} Omitted</span></div></div><div style="background:#f3f4f7;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0"><div style="font-size:12px;color:#5d606b">Module 2</div><div style="display:flex;gap:6px 14px;flex-wrap:wrap;font-size:15px;font-weight:700"><span style="color:oklch(0.5 0.13 150);white-space:nowrap">{{ m2Correct }} Correct</span><span style="color:oklch(0.55 0.18 27);white-space:nowrap">{{ m2Wrong }} Incorrect</span><span style="color:#5d606b;white-space:nowrap">{{ m2Omit }} Omitted</span></div></div></div>
+          <div style="display:flex;gap:6px;background:#eef0f4;border-radius:10px;padding:4px;max-width:600px">
             <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
               <button onClick="{{ f.pick }}" style="flex:1;border:0;border-radius:7px;padding:8px 4px;font-size:13px;font-weight:600;background:{{ f.bg }};box-shadow:{{ f.shadow }}">{{ f.label }}</button>
             </sc-for>
@@ -617,6 +615,7 @@ class Component extends DCLogic {
     if ((s.panel === 'desmos' && ps.panel !== 'desmos') || s.desmosFull !== ps.desmosFull) setTimeout(() => this.calc && this.calc.resize(), 300);
   }
   key(b, e) { return 'dsatPractice.v1.' + b + '.' + e; }
+  wrongOmit(ans, sc) { let o = 0; for (let m = 0; m < 2; m++) for (let i = 0; i < 22; i++) { const a = ((ans || [])[m] || {})[i]; if (a == null || a === '') o++; } return [44 - sc[0] - sc[1] - o, o]; }
   load(b, e) { try { const v = localStorage.getItem(this.key(b, e)); return v ? JSON.parse(v) : null; } catch (x) { return null; } }
   mins() { return this.props.timerMinutes ?? 35; }
   fresh() { return { mod: 0, idx: 0, answers: [{}, {}], marked: [{}, {}], elim: [{}, {}], timeLeft: this.mins() * 60, autoEnded: false }; }
@@ -746,7 +745,7 @@ class Component extends DCLogic {
     const exams = book ? Array.from({ length: book.n }, (_, k) => {
       const e = k + 1, v = this.load(book.id, e);
       let status = 'Not started · 2 modules · 44 questions', color = '#5d606b', cta = 'Start';
-      if (v && v.screen === 'results') { const sc = this.score(book.id, e, v.answers); status = 'Completed · ' + (sc[0] + sc[1]) + ' / 44 correct'; color = 'oklch(0.5 0.13 150)'; cta = 'Results'; }
+      if (v && v.screen === 'results') { const sc = this.score(book.id, e, v.answers); status = 'Completed · ' + (sc[0] + sc[1]) + ' correct · ' + this.wrongOmit(v.answers, sc)[0] + ' incorrect · ' + this.wrongOmit(v.answers, sc)[1] + ' omitted'; color = 'oklch(0.5 0.13 150)'; cta = 'Results'; }
       else if (v) { status = (v.screen === 'transition' ? 'Module 1 done · Module 2 next' : 'In progress · Module ' + (v.mod + 1) + ' · ' + this.fmt(v.timeLeft) + ' left'); color = '#2b4bce'; cta = 'Resume'; }
       return { label: 'Exam ' + String(e).padStart(2, '0'), title: book.titles[k] || '', status, statusColor: color, cta, open: () => this.openExam(book.id, e) };
     }) : [];
@@ -778,9 +777,9 @@ class Component extends DCLogic {
       const a = s.answers[mod][i], k = B_ && E_ ? this.keyOf(B_, E_, mod, i) : null, ok = B_ && E_ ? this.isCorrect(B_, E_, mod, i, a) : false, skipped = a == null || a === '';
       all.push({ mod, i, ok, mk: !!s.marked[mod][i], label: 'M' + (mod + 1) + ' · Q' + (i + 1), yours: this.ansEl(this.isMcqKey(k), a), key: keyText(k), verdict: ok ? 'Correct' : skipped ? 'Omitted' : 'Incorrect', color: ok ? 'oklch(0.5 0.13 150)' : 'oklch(0.55 0.18 27)' });
     } });
-    const items = all.filter(r => !(s.filter === 'wrong' && r.ok) && !(s.filter === 'marked' && !r.mk)).map(r => ({ ...r, open: () => this.setState({ viewQ: r.mod * 22 + r.i }) }));
+    const items = all.filter(r => !(s.filter === 'wrong' && (r.ok || r.verdict === 'Omitted')) && !(s.filter === 'omit' && r.verdict !== 'Omitted') && !(s.filter === 'marked' && !r.mk)).map(r => ({ ...r, open: () => this.setState({ viewQ: r.mod * 22 + r.i }) }));
     const vq = s.viewQ != null ? all[s.viewQ] : null;
-    const filters = [['all', 'All 44'], ['wrong', 'Incorrect'], ['marked', 'Marked']].map(([id, label]) => ({ label, bg: s.filter === id ? '#fff' : 'transparent', shadow: s.filter === id ? '0 1px 2px rgba(0,0,0,.12)' : 'none', pick: () => this.setState({ filter: id }) }));
+    const filters = [['all', 'All 44'], ['wrong', 'Incorrect'], ['omit', 'Omitted'], ['marked', 'Marked']].map(([id, label]) => ({ label, bg: s.filter === id ? '#fff' : 'transparent', shadow: s.filter === id ? '0 1px 2px rgba(0,0,0,.12)' : 'none', pick: () => this.setState({ filter: id }) }));
 
     const t = s.timeLeft;
     return {
@@ -852,6 +851,9 @@ Component.prototype.renderVals = function () {
     this.setState({ calcMode: 'sci' }); setTimeout(() => this.sci && this.sci.resize(), 60);
   };
   v.sciRef = this.sciRef;
+  const om = [0, 1].map(m => { let n = 0; for (let i = 0; i < 22; i++) { const a = (s.answers[m] || {})[i]; if (a == null || a === '') n++; } return n; });
+  v.m1Omit = om[0]; v.m2Omit = om[1]; v.totalOmit = om[0] + om[1];
+  v.m1Wrong = 22 - v.m1Correct - om[0]; v.m2Wrong = 22 - v.m2Correct - om[1]; v.totalWrong = v.m1Wrong + v.m2Wrong;
   return v;
 };
 
