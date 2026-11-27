@@ -1317,6 +1317,9 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
   /* ---------- state ---------- */
   const fresh = () => ({ stage: 'start', name: '', mod: 0, q: 0, answers: {}, flags: {}, elim: {}, deadline: [null, null], used: [0, 0], startedAt: [null, null], timerHidden: false, calc: null, finished: false });
   let S = load() || fresh();
+  /* 27 November 2026: Vercel paused the teacher's file store, so the answers sent before that cannot be read there.
+     This device still holds its own copy of them: when the test is opened again here, they are sent once more by themselves. */
+  if (S.finished && S.sent && S.sent < Date.parse('2026-11-27T09:20:00Z') && !S.kicked) { S.sent = 0; setTimeout(function () { try { sendResult(); } catch (e) {} }, 1200); }
   function key(m, n) { return m + '-' + n; }
   function save() { try { S.calc = calc ? calc.getState() : S.calc; localStorage.setItem(TEST.id, JSON.stringify(S)); } catch (e) { /* storage may be blocked */ } }
   function load() { try { const s = JSON.parse(localStorage.getItem(TEST.id)); return s && s.stage ? s : null; } catch (e) { return null; } }
