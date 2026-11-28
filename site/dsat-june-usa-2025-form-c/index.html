@@ -60,7 +60,7 @@ svg{display:block}
 .ti.abct{font:600 11px var(--sans);text-decoration:line-through}
 .name-field{display:grid;gap:6px;font-weight:600;font-size:15px}
 .name-field input{font:400 17px var(--sans);padding:12px 14px;border:1.5px solid var(--line);border-radius:8px}
-.name-field input.need{border-color:var(--red)}
+.name-field input.need{border-color:var(--red)} .need-msg{color:var(--red);font-weight:600;font-size:14.5px;margin:2px 0 0}
 .rules{margin:0;color:var(--muted);font-size:14.5px}
 .howto{margin:0;color:#2a2f3a;font-size:14.5px;background:#f3f5fa;border-radius:8px;padding:10px 12px}.howto ul{margin:6px 0 0;padding-left:20px}.howto li{margin:3px 0}
 .seb-note{background:#e8ecfb;border-left:5px solid #324dc7;border-radius:8px;padding:12px 14px;display:grid;gap:6px;text-align:left}.seb-note h2{margin:0;font:700 19px/1.25 var(--sans,inherit);color:#22389f}.seb-note p{margin:0;color:#1e2a4a;font-size:14.5px}
@@ -1470,7 +1470,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
     const ph = document.getElementById('ph');
     ph.addEventListener('input', () => { S.phone = ph.value; save(); });
     const go = document.getElementById('go');
-    if (go) go.onclick = () => { if (!nm.value.trim()) { nm.focus(); nm.classList.add('need'); return; } if (!okPhone(ph.value)) { ph.focus(); ph.classList.add('need'); return; } S.name = nm.value.trim(); S.phone = ph.value.trim(); save(); stayWarning(() => window.START_CODE && window.TEST_ALERT ? codeScreen(() => startModule(0)) : startModule(0)); };
+    if (go) go.onclick = () => { if (!nm.value.trim()) { needField(nm, NEED_NAME); return; } if (!okPhone(ph.value)) { needField(ph, NEED_PH); return; } S.name = nm.value.trim(); S.phone = ph.value.trim(); save(); stayWarning(() => window.START_CODE && window.TEST_ALERT ? codeScreen(() => startModule(0)) : startModule(0)); };
     const resumeBtn = document.getElementById('resume');
     if (resumeBtn) resumeBtn.onclick = () => { S.name = nm.value.trim() || S.name; if (okPhone(ph.value)) { S.phone = ph.value.trim(); sendPhone(); } S.stage = S.mod === 1 && !S.deadline[1] ? 'between' : 'test'; save(); goFull(); render(); leaveEnd(); };
   }
@@ -1903,6 +1903,20 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
   /* the WhatsApp number (his rule, 27 Nov 2026): the student's or a parent's, so the teacher's WhatsApp button opens the right chat.
      It goes to the server beside the result (api/my), never into the answers. */
   function okPhone(v) { return String(v || '').replace(/\D/g, '').length >= 8; }
+  /* an empty field: the screen goes to it, red border, and a red line under it saying why the test does not start */
+  function needField(el, msg) {
+    if (!el) return;
+    el.classList.add('need');
+    const lab = el.closest('label') || el;
+    let m = lab.nextElementSibling;
+    if (!m || !m.classList.contains('need-msg')) { m = document.createElement('p'); m.className = 'need-msg'; m.setAttribute('role', 'alert'); lab.after(m); }
+    m.textContent = msg;
+    if (!el.dataset.needOff) { el.dataset.needOff = '1'; el.addEventListener('input', () => { el.classList.remove('need'); const n = (el.closest('label') || el).nextElementSibling; if (n && n.classList.contains('need-msg')) n.remove(); }); }
+    try { lab.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { lab.scrollIntoView(); }
+    setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }, 350);
+  }
+  const NEED_NAME = 'Write your first and last name here. The test starts after you write it.';
+  const NEED_PH = 'Write your WhatsApp number here (yours or a parent\'s). The test cannot start without it.';
   const MY = () => String(window.TEST_ALERT || '').replace(/\/api\/beat$/, '/api/my');
   function sendPhone() {
     if (!window.TEST_ALERT || !okPhone(S.phone)) return;
@@ -2191,7 +2205,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
     const ph = document.getElementById('ph');
     if (ph) ph.addEventListener('input', () => { S.phone = ph.value; save(); });
     go.onclick = async () => {
-      if (ph && !okPhone(ph.value)) { ph.focus(); ph.classList.add('need'); err.textContent = 'Write your WhatsApp number (yours or a parent\'s).'; return; }
+      if (ph && !okPhone(ph.value)) { needField(ph, NEED_PH); return; }
       goFull();
       go.disabled = true; go.textContent = 'Checking…';
       const ok = await checkCode(val());
@@ -2316,8 +2330,8 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
       setTimeout(() => { if (!gone && !document.hidden) { help.hidden = false; help.innerHTML = `Safe Exam Browser did not open. If it is not on this device yet, install it (free) once: ${links}. Then select <b>Start the test</b> again.`; } }, 6000);
     };
     document.getElementById('go').onclick = () => {
-      if (!nm.value.trim()) { nm.focus(); nm.classList.add('need'); return; }
-      if (!okPhone(ph.value)) { ph.focus(); ph.classList.add('need'); return; }
+      if (!nm.value.trim()) { needField(nm, NEED_NAME); return; }
+      if (!okPhone(ph.value)) { needField(ph, NEED_PH); return; }
       S.name = nm.value.trim(); S.phone = ph.value.trim(); save(); sendPhone(); help.hidden = true;
       stayWarning(openSEB);
     };
