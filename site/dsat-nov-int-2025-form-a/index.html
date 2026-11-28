@@ -1438,7 +1438,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
           ${LOCK1() ? `<li>You <b>cannot move on to Module 2</b> before the time for Module 1 ends. If you finish early, check your work: you can go back to any question in Module 1 until the time ends.</li>
           <li>When the time for Module 1 ends, <b>Module 2 starts by itself</b>. You cannot go back to Module 1.</li>
           <li><b>You do not submit the test yourself.</b> When the time for Module 2 ends, your answers are <b>submitted by themselves</b> and you see <b>Test complete</b>.</li>` : `<li>When the time for a module ends, your answers are submitted and the next module begins. You cannot go back to a module you have finished.</li>`}
-          <li>You will not see your score. Your teacher will share your results with you.</li>
+          <li><b>After Test complete, wait on that page:</b> a <b>My Report</b> button appears. Tap it, and your score and your report open by themselves. If it does not appear, ask your teacher.</li>
         </ul></div>
         <p class="rules watch-note"><b>Do not leave the test until you see Test complete.</b> ${ALERT_ON() ? 'Once the test starts, the moment you leave it (another app, WhatsApp, another tab or window, or closing the test), your teacher is told at once, with your name, the question and the time.' : 'Once the test starts, the moment you leave it (another app, WhatsApp, another tab or window, or closing the test), it is recorded with the time, and your teacher sees it.'}</p>
         <div class="start-actions">
@@ -1922,8 +1922,8 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
     const sent = !!S.sent, offline = navigator.onLine === false;
     const state = !window.TEST_ALERT ? '<p class="rules">Your answers are saved on this device.</p>'
       : sent ? '<p class="send ok">Your answers have been sent to your teacher.</p>'
-        + (S.mine && !IN_SEB ? '<p class="rules">Your teacher has sent your results.</p><div class="start-actions" style="justify-content:center"><a class="btn primary" target="_blank" rel="noopener" href="' + MY() + '?t=' + TESTNO + '&s=' + LID() + '">My Report</a></div>'
-          : '<p class="rules">Your teacher will share your results with you. When your teacher sends them, a <b>My Report</b> button appears here' + (IN_SEB ? '' : ' on this device') + ', and your report can also come to you on WhatsApp.</p>')
+        + (S.mine && !IN_SEB ? '<p class="rules">Your report is ready: tap <b>My Report</b> to see your score and your report.</p><div class="start-actions" style="justify-content:center"><a class="btn primary" target="_blank" rel="noopener" href="' + MY() + '?t=' + TESTNO + '&s=' + LID() + '">My Report</a></div>'
+          : (IN_SEB ? '<p class="rules">Tap <b>Exit Safe Exam Browser</b>: you go back to the page you started from, and your <b>My Report</b> button appears there. If it does not appear, ask your teacher.</p>' : '<p class="rules">Wait on this page: a <b>My Report</b> button appears here. Tap it to see your score and your report. If it does not appear, ask your teacher.</p>'))
         + (IN_SEB ? '<div class="start-actions" style="justify-content:center"><a class="btn primary" href="/seb-done">Exit Safe Exam Browser</a></div>' : '')
       : offline ? '<p class="send">No internet connection. Your answers are saved on this device and will be sent to your teacher as soon as the internet is back. Keep this page open.</p>'
       : '<p class="send">Sending your answers to your teacher…</p><p class="rules">Keep this page open until they are sent.</p>';
@@ -2207,7 +2207,36 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
      shows how to install SEB and a button that opens the test in SEB (sebs://HOST/exam.seb). SEB itself locks the device. */
   const IN_SEB = !!(window.SEB_LOCK && window.SEB_LOCK.ua && navigator.userAgent.indexOf(window.SEB_LOCK.ua) >= 0);
   /* the name typed on the Safari page comes with Safe Exam Browser's start address (?n=NAME): SEB opens on Enter Start Code */
-  const SEB_NAME = IN_SEB ? (new URLSearchParams(location.search).get('n') || '').trim().slice(0, 40) : '';
+  const SEB_RAW = IN_SEB ? (new URLSearchParams(location.search).get('n') || '') : '';
+  const SEB_NAME = SEB_RAW.split('~')[0].trim().slice(0, 40);
+  /* the browser page's id comes with the name (NAME~ID): the result is filed under it, so that page shows My Report after Exit */
+  const SEB_LID = (/^[a-z0-9]{12}$/.exec((SEB_RAW.split('~')[1] || '').trim()) || [''])[0];
+  if (SEB_LID && S.stage === 'start' && !(S.startedAt && S.startedAt[0]) && S.lid !== SEB_LID) { S.lid = SEB_LID; delete S.ord; delete S.ver; }
+  /* the WhatsApp number typed on the browser page comes too (NAME~ID~NUMBER), so Safe Exam Browser does not ask for it again */
+  const SEB_PH = (SEB_RAW.split('~')[2] || '').replace(/[^0-9+]/g, '').slice(0, 20);
+  if (SEB_PH && okPhone(SEB_PH)) S.phone = SEB_PH;
+  /* after Safe Exam Browser opened: this browser page waits; when the student exits SEB it shows Test complete and My Report */
+  let sebTimer = null;
+  function renderSebBack() {
+    const done = !!S.sebDone, rep = MY() + '?t=' + TESTNO + '&s=' + LID();
+    app.innerHTML = '<div class="start"><div class="start-card narrow">' + (done
+      ? '<div class="kicker">Test complete</div><h1>Thank you' + (S.name ? ', ' + esc(S.name.split(' ')[0]) : '') + '</h1><p class="sub">' + esc(TEST.title) + ' · ' + esc(TEST.sub) + '</p>'
+        + '<p class="send ok">Your answers have been sent to your teacher.</p><p class="rules">Your report is ready: tap <b>My Report</b> to see your score and your report.</p>'
+        + '<div class="start-actions" style="justify-content:center"><a class="btn primary" target="_blank" rel="noopener" href="' + rep + '">My Report</a></div>'
+      : '<div class="kicker">Safe Exam Browser</div><h1>Your test is open in Safe Exam Browser</h1><p class="sub">' + esc(TEST.title) + ' · ' + esc(TEST.sub) + '</p>'
+        + '<p class="rules">When you see <b>Test complete</b>, tap <b>Exit Safe Exam Browser</b>. You come back to this page, and your <b>My Report</b> button appears here. If it does not appear, ask your teacher.</p>'
+        + '<div class="start-actions" style="justify-content:center"><button class="btn" id="sebAgain">Open Safe Exam Browser again</button></div>') + '</div></div>';
+    const again = document.getElementById('sebAgain');
+    if (again) again.onclick = () => { location.href = 'sebs://' + location.host + '/exam.seb?n=' + encodeURIComponent(S.name + '~' + LID() + '~' + (S.phone || '')); };
+    if (!done) sebCheck();
+  }
+  async function sebCheck() {
+    clearTimeout(sebTimer);
+    try { const r = await fetch(MY() + '?q=1&t=' + TESTNO + '&s=' + LID() + '&v=' + Date.now()); const d = await r.json();
+      if (d && d.ok && d.done && d.ready) { S.sebDone = Date.now(); save(); return render(); } } catch (e) {}
+    sebTimer = setTimeout(sebCheck, 10000);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && window.SEB_LOCK && !IN_SEB && S.sebAt && !S.sebDone) sebCheck(); });
   function renderNeedSEB() {
     /* his rule (24 Nov 2026): no install or start buttons; this page is the name page. Start the test -> Before you start ->
        Safe Exam Browser opens by itself (sebs://HOST/exam.seb?n=NAME) straight on Enter Start Code with the name; the install
@@ -2239,33 +2268,38 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
       app.innerHTML = `<div class="start"><div class="start-card">${head}${sebBox}<p class="send bad">Android phones and tablets cannot run Safe Exam Browser. Take this test on an iPad, a Windows laptop or tablet, or a Mac, as on test day in Bluebook.</p></div></div>`;
       return;
     }
+    if (S.sebAt) return renderSebBack();
     app.innerHTML = `<div class="start"><div class="start-card">${head}
       <label class="name-field">Your name<input id="nm" type="text" autocomplete="name" maxlength="40" value="${esc(S.name)}" placeholder="First and last name"></label>
+      <label class="name-field">WhatsApp number (yours or a parent's)<input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(S.phone || '')}" placeholder="e.g. 01012345678"></label>
       <div class="howto" style="text-align:left"><b>How the test works</b><ul>
         <li>The timer starts when you start the test, and it keeps running even if you close the page.</li>
         <li>Each module is <b>${TEST.minutes} minutes</b>.</li>
         ${LOCK1() ? `<li>You <b>cannot move on to Module 2</b> before the time for Module 1 ends. If you finish early, check your work: you can go back to any question in Module 1 until the time ends.</li>
         <li>When the time for Module 1 ends, <b>Module 2 starts by itself</b>. You cannot go back to Module 1.</li>
         <li><b>You do not submit the test yourself.</b> When the time for Module 2 ends, your answers are <b>submitted by themselves</b> and you see <b>Test complete</b>.</li>` : `<li>When the time for a module ends, your answers are submitted and the next module begins. You cannot go back to a module you have finished.</li>`}
-        <li>You will not see your score. Your teacher will share your results with you.</li>
+        <li><b>After Test complete,</b> tap <b>Exit Safe Exam Browser</b>: you come back to the page you started from, and a <b>My Report</b> button appears there. Tap it, and your score and your report open by themselves. If it does not appear, ask your teacher.</li>
       </ul></div>
       ${sebBox}
       <p class="rules" id="sebHelp" hidden></p>
       <div class="start-actions"><button class="btn primary" id="go">Start the test</button></div>
     </div></div>`;
-    const nm = document.getElementById('nm'), help = document.getElementById('sebHelp');
+    const nm = document.getElementById('nm'), help = document.getElementById('sebHelp'), ph = document.getElementById('ph');
+    ph.addEventListener('input', () => { S.phone = ph.value; save(); });
     nm.addEventListener('input', () => { S.name = nm.value; save(); });
     const links = [ipad || !(win || mac) ? `<a href="${store}">iPad: App Store</a>` : '', win || !(ipad || mac) ? `<a href="${dl}">Windows: download</a>` : '', mac || !(ipad || win) ? `<a href="${dl}">Mac: download</a>` : ''].filter(Boolean).join(' · ');
     const openSEB = () => {
       let gone = false; const away = () => { gone = true; };
       addEventListener('blur', away, { once: true }); addEventListener('pagehide', away, { once: true });
       document.addEventListener('visibilitychange', () => { if (document.hidden) gone = true; }, { once: true });
-      location.href = 'sebs://' + location.host + '/exam.seb?n=' + encodeURIComponent(S.name);
+      S.sebAt = Date.now(); delete S.sebDone; save();
+      location.href = 'sebs://' + location.host + '/exam.seb?n=' + encodeURIComponent(S.name + '~' + LID() + '~' + (S.phone || ''));
       setTimeout(() => { if (!gone && !document.hidden) { help.hidden = false; help.innerHTML = `Safe Exam Browser did not open. If it is not on this device yet, install it (free) once: ${links}. Then select <b>Start the test</b> again.`; } }, 6000);
     };
     document.getElementById('go').onclick = () => {
       if (!nm.value.trim()) { nm.focus(); nm.classList.add('need'); return; }
-      S.name = nm.value.trim(); save(); help.hidden = true;
+      if (!okPhone(ph.value)) { ph.focus(); ph.classList.add('need'); return; }
+      S.name = nm.value.trim(); S.phone = ph.value.trim(); save(); sendPhone(); help.hidden = true;
       stayWarning(openSEB);
     };
   }
