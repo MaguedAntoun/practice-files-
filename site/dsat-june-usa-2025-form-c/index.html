@@ -1311,6 +1311,24 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
   const HIDE = !!window.HIDE_RESULTS;
   const FIGW = window.FIGW || { ChA: 113, ChB: 113, ChC: 113, ChD: 113, FigMIIqii: 223, FigMIIqiii: 112, FigMIIqix: 197, FigMIIqxi: 223, FigMIIqxv: 191, FigMIqi: 252, FigMIqii: 146, FigMIqix: 145, FigMIqvi: 188, FigMIqxi: 136, FigMIqxxii: 180 };
   const mods = [1, 2].map(m => QS.filter(q => q.module === m).sort((a, b) => a.n - b.n));
+  /* versions (28 Nov 2026): the order of the student's version, from the server; q.d is the number the student sees */
+  const ORIG = mods.map(a => a.slice());
+  let ordFor = null, verBusy = false;
+  function getVer() {
+    if (verBusy || S.ord || !S.shuf || S.stage !== 'start' || !window.TEST_ALERT) return; verBusy = true;
+    fetch(String(window.TEST_ALERT).replace(/\/api\/beat$/, '/api/my') + '?ver=1&t=' + TESTNO + '&s=' + LID())
+      .then(r => r.json()).then(d => { verBusy = false; if (d && d.ok && d.v && Array.isArray(d.ord) && S.stage === 'start' && !S.ord) { S.ord = d.ord; S.ver = d.v; save(); render(); } })
+      .catch(() => { verBusy = false; setTimeout(() => { try { render(); } catch (e) {} }, 4000); });
+  }
+  function applyOrder() {
+    if (!S.shuf && S.stage === 'start') { S.shuf = 1; save(); }
+    getVer();
+    const tag = LID() + '|' + (S.shuf && S.ord ? JSON.stringify(S.ord) : '');
+    if (ordFor === tag) return; ordFor = tag;
+    ORIG.forEach((a, m) => { let b = a.slice(); const o = S.shuf && S.ord && S.ord[m];
+      if (o && o.length === a.length) { const byN = {}; a.forEach(q => { byN[q.n] = q; }); const c = o.map(n => byN[n]); if (c.every(Boolean)) b = c; }
+      mods[m].length = 0; b.forEach((q, i) => { q.d = i + 1; mods[m].push(q); }); });
+  }
   const LET = ['A', 'B', 'C', 'D'];
   const app = document.getElementById('app');
 
@@ -1399,6 +1417,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
   /* ---------- render roots ---------- */
   let calc = null, timerId = null;
   function render() {
+    applyOrder();
     clearInterval(timerId);
     app.className = 'stage-' + S.stage;
     if (window.SEB_LOCK && !IN_SEB) return renderNeedSEB();
@@ -1755,7 +1774,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
     const flagged = !!S.flags[k];
     const elimOn = !!S.elimMode;
     const bar = `<div class="qbar">
-        <span class="qnum">${q.n}</span>
+        <span class="qnum">${q.d || q.n}</span>
         <button class="mark ${flagged ? 'on' : ''}" id="markBtn" aria-pressed="${flagged}">${ICON.flag}<span>Mark for Review</span></button>
         ${q.type === 'mcq' ? `<button class="abc ${elimOn ? 'on' : ''}" id="abcBtn" aria-pressed="${elimOn}" title="Cross out answer choices"><s>ABC</s></button>` : ''}
       </div>`;
@@ -1841,7 +1860,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
     return `<div class="legend"><span>${ICON.pin} Current</span><span><i class="ub"></i> Unanswered</span><span class="lf">${ICON.flag} For Review</span></div>
       <div class="grid ${big ? 'big' : ''}">${list.map((q, i) => {
         const k = key(q.module, q.n), cur = S.view === 'q' && i === S.q;
-        return `<button class="gbtn ${answered(S.mod, q.n) ? 'done' : ''} ${S.flags[k] ? 'flag' : ''}" data-i="${i}">${cur ? `<span class="pin">${ICON.pin}</span>` : ''}${S.flags[k] ? `<span class="gflag">${ICON.flag}</span>` : ''}${q.n}</button>`;
+        return `<button class="gbtn ${answered(S.mod, q.n) ? 'done' : ''} ${S.flags[k] ? 'flag' : ''}" data-i="${i}">${cur ? `<span class="pin">${ICON.pin}</span>` : ''}${S.flags[k] ? `<span class="gflag">${ICON.flag}</span>` : ''}${q.d || q.n}</button>`;
       }).join('')}</div>`;
   }
   function bindGrid(root) { root.querySelectorAll('.gbtn').forEach(b => b.onclick = () => { S.view = 'q'; S.q = +b.dataset.i; const p = document.getElementById('navPop'); if (p) p.hidden = true; save(); drawStage(); }); }
@@ -1904,10 +1923,10 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
   async function sendResult() {
     if (!S.finished || S.sent || !window.TEST_ALERT || S.kicked || sending) return;
     clearTimeout(sendTimer); sending = true;
-    const all = mods[0].concat(mods[1]);
+    const all = ORIG[0].concat(ORIG[1]);
     const w = S.watch || { leaves: 0, away: 0, fs: 0 };
     const body = JSON.stringify({ t: TESTNO, sid: LID(), id: S.sub && S.sub.id, name: S.name || '', title: TEST.title, at: S.endAt || Date.now(),
-      answers: all.map(q => S.answers[key(q.module, q.n)] || ''), t1: S.used[0], t2: S.used[1], timeUp: !!S.timeUp,
+      answers: all.map(q => S.answers[key(q.module, q.n)] || ''), ord: mods.map(a => a.map(q => q.n)), t1: S.used[0], t2: S.used[1], timeUp: !!S.timeUp,
       watch: { leaves: w.leaves || 0, away: w.away || 0, fs: w.fs || 0 } });
     let ok = false;
     if (navigator.onLine !== false) {
@@ -1967,7 +1986,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
       </div>
       ${[0, 1].map(m => `<section class="res-mod"><h2>Module ${m + 1}</h2><div class="tbl-wrap"><table class="res">
         <thead><tr><th>Question</th><th>Your answer</th><th>Correct answer</th><th>Result</th><th></th></tr></thead>
-        <tbody>${rows[m].map((r, i) => `<tr class="${r.ok ? 'ok' : r.a ? 'bad' : 'skip'}"><td>${r.q.n}</td><td>${r.a ? esc(r.a).replace(/-/g, '−') : '<span class="muted">Omitted</span>'}</td><td>${keyText(r.q)}</td><td>${r.ok ? '✓ Correct' : r.a ? '✗ Incorrect' : 'Omitted'}</td><td><button class="link" data-m="${m}" data-i="${i}">Review</button></td></tr>`).join('')}</tbody>
+        <tbody>${rows[m].map((r, i) => `<tr class="${r.ok ? 'ok' : r.a ? 'bad' : 'skip'}"><td>${r.q.d || r.q.n}</td><td>${r.a ? esc(r.a).replace(/-/g, '−') : '<span class="muted">Omitted</span>'}</td><td>${keyText(r.q)}</td><td>${r.ok ? '✓ Correct' : r.a ? '✗ Incorrect' : 'Omitted'}</td><td><button class="link" data-m="${m}" data-i="${i}">Review</button></td></tr>`).join('')}</tbody>
       </table></div></section>`).join('')}
     </div>`;
     app.querySelectorAll('.link').forEach(b => b.onclick = () => { S.rv = [+b.dataset.m, +b.dataset.i]; S.stage = 'qreview'; save(); render(); });
@@ -1988,9 +2007,9 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
       ans = `<div class="spr-res"><div><span>Your answer</span><b class="${ok ? 'r' : 'w'}">${a ? esc(a).replace(/-/g, '−') : 'Omitted'}</b></div><div><span>Correct answer</span><b class="r">${q.key.join(' or ').replace(/-/g, '−')}</b></div></div>`;
     }
     app.innerHTML = `<div class="qreview">
-      <div class="qr-top"><button class="btn ghost sm" id="backRes">Back to results</button><span>Module ${m + 1} · Question ${q.n}</span>
+      <div class="qr-top"><button class="btn ghost sm" id="backRes">Back to results</button><span>Module ${m + 1} · Question ${q.d || q.n}</span>
         <span class="verdict ${ok ? 'r' : 'w'}">${ok ? 'Correct' : a ? 'Incorrect' : 'Omitted'}</span></div>
-      <div class="qcol"><div class="qbar"><span class="qnum">${q.n}</span></div><div class="stem">${stem}</div>${ans}</div>
+      <div class="qcol"><div class="qbar"><span class="qnum">${q.d || q.n}</span></div><div class="stem">${stem}</div>${ans}</div>
       <div class="qr-nav"><button class="btn primary sm" id="prevQ" ${m === 0 && i === 0 ? 'disabled' : ''}>Previous</button><button class="btn primary sm" id="nextQ" ${m === 1 && i === 21 ? 'disabled' : ''}>Next</button></div>
     </div>`;
     document.getElementById('backRes').onclick = () => { S.stage = 'results'; save(); render(); };
@@ -2008,7 +2027,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
   const W = () => S.watch || (S.watch = { leaves: 0, away: 0, fs: 0, events: [], out: null });
   function where() {
     const list = mods[S.mod] || [];
-    return { m: S.mod, q: S.stage === 'test' && S.view === 'q' && list[S.q] ? list[S.q].n : 0 };
+    return { m: S.mod, q: S.stage === 'test' && S.view === 'q' && list[S.q] ? (list[S.q].d || list[S.q].n) : 0 };
   }
   function leaveStart() {
     if (!watching()) return;
