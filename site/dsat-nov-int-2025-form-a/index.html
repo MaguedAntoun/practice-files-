@@ -2123,6 +2123,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
     app.innerHTML = `<div class="start"><div class="start-card narrow warn-card">
       <h1>You have been removed from this test</h1>
       <p class="rules">Your teacher removed you from this test. If you think this is a mistake, contact your teacher.</p>
+      <p class="rules">If your teacher lets you back in, keep this page open: the test opens again by itself where you stopped.</p>
     </div></div>`;
   }
   /* every 10 s: a beat goes when something changed (question, answer, mark, page) and at least every 30 s; the removal check every 20 s */
@@ -2415,6 +2416,20 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
   bindWatch();
   if (S.watch && S.watch.out && S.stage !== 'start') leaveEnd();
   if (watching()) { startBeats(); if (navigator.onLine !== false) netOn(); checkOut(); }
+  /* 6 Dec 2026: the teacher can let a removed student back in (Let back in on his page). A removed device keeps asking every
+     15 s; when its id is on the let-back list and no longer on the removed list, it opens the test again where it stopped (the timer kept running). */
+  if (S.kicked && window.TEST_ALERT && S.lid) {
+    const letBackCheck = async () => {
+      if (navigator.onLine === false) return;
+      try {
+        const url = String(window.TEST_ALERT).replace(/\/api\/beat$/, '/api/out') + '?t=' + TESTNO + '&b=' + Date.now();
+        const d = await (await fetch(url, { cache: 'no-store' })).json();
+        if (d && Array.isArray(d.back) && d.back.indexOf(S.lid) >= 0 && Array.isArray(d.out) && d.out.indexOf(S.lid) < 0) { S.kicked = false; save(); location.reload(); }
+      } catch (e) { /* try again */ }
+    };
+    letBackCheck(); setInterval(letBackCheck, 15000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) letBackCheck(); });
+  }
   app.dataset.ok = '1';
   window.__bb = { S: () => S, QS, isCorrect, parseEntry };
 })();
