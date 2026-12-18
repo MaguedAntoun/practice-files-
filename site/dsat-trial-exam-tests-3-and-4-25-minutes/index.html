@@ -363,6 +363,10 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
   .stem,.choice{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#lkCover{position:fixed;inset:0;z-index:2147483000;background:#15294a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none}
+#lkCover .lk-in{max-width:520px}#lkCover h2{font-size:24px;margin:6px 0 12px;color:#fff}#lkCover p{margin:8px 0;opacity:.95}
+#lkCover .lk-ic{font-size:44px}#lkCover .lk-big{font-size:46px;font-weight:700;letter-spacing:1px;margin:4px 0 10px}
+#lkCover .lk-n{display:inline-block;margin-top:16px;background:#c4372f;border-radius:8px;padding:9px 16px;font-weight:700;opacity:1}
 </style>
 <div id="app"><p style="padding:40px 16px;text-align:center;font:16px system-ui,sans-serif;color:#555">Loading the test…</p></div>
 <script>window.addEventListener("error",function(e){var a=document.getElementById("app");if(a&&!a.dataset.ok){a.innerHTML='<p style="padding:40px 16px;text-align:center;font:16px system-ui,sans-serif;color:#b4232c">The test could not start in this browser. Please open the link in Chrome or Safari (updated), or tell your teacher.</p>';}});</script>
@@ -2088,7 +2092,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
   // the student's live status for the teacher's room page: where they are, time left, answered and marked in this module
   function liveState() {
     const list = mods[S.mod] || [], w = S.watch || {};
-    const st = S.finished ? 'done' : S.stage === 'between' ? 'between' : S.view === 'review' ? 'review' : 'q';
+    const st = S.finished ? 'done' : lkLocked() ? 'locked' : S.stage === 'between' ? 'between' : S.view === 'review' ? 'review' : 'q';
     return { st, tot: list.length, ans: list.filter(q => answered(S.mod, q.n)).length, fl: list.filter(q => S.flags[key(q.module, q.n)]).length,
       left: S.deadline[S.mod] && !S.finished ? Math.max(0, Math.round(remaining())) : 0, lv: w.leaves || 0, aw: w.away || 0, seb: IN_SEB ? 1 : 0 };
   }
@@ -2157,7 +2161,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
   function leaveEnd() {
     if (!S.watch || !S.watch.out || S.stage === 'start') return;
     const sec = closeLeave();
-    if (watching()) leftWarning(sec, S.watch.leaves);
+    if (watching()) { if (lkOn()) lkAfter(sec); else leftWarning(sec, S.watch.leaves); }
   }
   function leftWarning(sec, n) {
     const old = document.getElementById('leftWarn'); if (old) old.remove();
@@ -2393,8 +2397,8 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
     document.addEventListener('visibilitychange', () => { if (document.hidden) leaveStart(); else { leaveEnd(); checkOut(); } });
     window.addEventListener('pagehide', leaveStart);
     window.addEventListener('pageshow', () => { if (!document.hidden) leaveEnd(); });
-    if (!TOUCH) {
-      window.addEventListener('blur', () => { clearTimeout(blurTimer); blurTimer = setTimeout(() => { if (!document.hasFocus()) leaveStart(); }, 2000); });
+    if (true) {
+      window.addEventListener('blur', () => { if (TOUCH && !lkOn()) return; clearTimeout(blurTimer); blurTimer = setTimeout(() => { if (!document.hasFocus()) leaveStart(); }, 2000); });
       window.addEventListener('focus', () => { clearTimeout(blurTimer); leaveEnd(); });
     }
     const fsChange = () => {
@@ -2416,8 +2420,119 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
     d.querySelector('#mYes').focus();
   }
 
+
+  /* ---------- leave rule (his rules, 18 Dec 2026): cover at once, 3 s grace, 1 warning, 2 hidden 60 s, 3 locked until the teacher ---------- */
+  window.LEAVELOCK = true;
+  const LK_GRACE = 3, LK_HIDE = 60, LK_LOCKAT = 3;
+  function lkS() { return S.lk || (S.lk = { n: 0, hide: 0, locked: false, ln: 1 }); }
+  function lkOn() { return !IN_SEB && !!window.TEST_ALERT && watching(); }
+  function lkLocked() { return !!(S.lk && S.lk.locked) && !S.finished; }
+  function lkHiding() { return !!(S.lk && S.lk.hide > Date.now()) && !S.finished; }
+  function lkPhone() { return String(S.phone || '').replace(/\D/g, ''); }
+  function lkToken() { return LID() + 'lk' + (lkS().ln || 1); }
+  let lkAwayNow = false;
+  function lkCover() {
+    let c = document.getElementById('lkCover');
+    const active = lkOn() || ((lkLocked() || lkHiding()) && !S.finished && S.stage !== 'start');
+    const show = active && (lkAwayNow || lkLocked() || lkHiding());
+    if (!show) { if (c) c.remove(); return; }
+    if (!c) { c = document.createElement('div'); c.id = 'lkCover'; c.setAttribute('role', 'alertdialog'); c.setAttribute('aria-modal', 'true'); document.body.appendChild(c); }
+    const k = lkS(), n = Math.min(k.n, LK_LOCKAT);
+    let h;
+    if (lkLocked()) h = `<div class="lk-ic">&#128274;</div><h2>Your test is locked</h2>
+      <p>You left the test ${k.n} times. Ask your teacher to let you back in.</p>
+      <p>Your timer keeps running. Keep this page open: the test opens again by itself where you stopped.</p>`;
+    else if (lkHiding() && !lkAwayNow) h = `<div class="lk-ic">&#9203;</div><h2>Your questions are hidden</h2>
+      <p class="lk-big">${clock(Math.ceil((k.hide - Date.now()) / 1000))}</p>
+      <p>You left the test ${k.n} times. Your timer keeps running.</p>
+      <p>The next time you leave the test, it locks until your teacher lets you back in.</p>
+      <p class="lk-n">Times you left the test: ${n} of ${LK_LOCKAT}</p>`;
+    else h = `<div class="lk-ic">&#128274;</div><h2>Your questions are hidden</h2>
+      <p>You left the test. Your questions come back only when you are inside the test.</p>
+      ${k.n ? `<p class="lk-n">Times you left the test: ${n} of ${LK_LOCKAT}</p>` : ''}`;
+    if (c.dataset.h !== h) { c.innerHTML = '<div class="lk-in">' + h + '</div>'; c.dataset.h = h; }
+  }
+  function lkAway() { if (!lkOn()) return; lkAwayNow = true; lkCover(); }
+  function lkBack() { if (document.hidden) return; lkAwayNow = false; lkCover(); }
+  function lkWarn1() {
+    const old = document.getElementById('leftWarn'); if (old) old.remove();
+    const d = document.createElement('div');
+    d.className = 'modal'; d.id = 'leftWarn';
+    d.innerHTML = `<div class="modal-card warn-card" role="alertdialog" aria-modal="true" aria-labelledby="lwT"><h2 id="lwT">You left the test (1 of ${LK_LOCKAT})</h2>
+      <p>Your teacher has been told.</p>
+      <p><b>Next time:</b> your questions will be hidden for ${LK_HIDE} seconds, and your timer keeps running.</p>
+      <p><b>The third time:</b> your test locks until your teacher lets you back in.</p>
+      <div class="modal-actions"><button class="btn primary" id="lwOk">Back to the test</button></div></div>`;
+    document.body.appendChild(d);
+    d.querySelector('#lwOk').onclick = () => { d.remove(); goFull(); };
+    d.querySelector('#lwOk').focus();
+  }
+  function lkLock() {
+    const k = lkS(); if (k.locked) return;
+    k.locked = true; k.lockAt = Date.now(); save();
+    document.querySelectorAll('.modal').forEach(m => m.remove());
+    lkCover(); liveSend('beat'); lkPush(); lkPoll();
+  }
+  // a leave of 3 seconds or more counts; a shorter one is only recorded (the teacher still gets it)
+  function lkAfter(sec) {
+    lkAwayNow = false;
+    if (sec < LK_GRACE) { lkCover(); return; }
+    const k = lkS(); k.n++; save();
+    if (k.n >= LK_LOCKAT || k.locked) lkLock();
+    else if (k.n === 2) { k.hide = Date.now() + LK_HIDE * 1000; save(); document.querySelectorAll('.modal').forEach(m => m.remove()); lkCover(); }
+    else { lkCover(); lkWarn1(); }
+    lkPush();
+  }
+  // the teacher lets him back in: SIDlkN appears on the let-back list (/api/out); then the next lock waits for N + 1
+  let lkPollT = null;
+  async function lkCheck() {
+    if (!lkLocked() || navigator.onLine === false) return;
+    try {
+      const url = String(window.TEST_ALERT).replace(/\/api\/beat$/, '/api/out') + '?t=' + TESTNO + '&b=' + Date.now();
+      const d = await (await fetch(url, { cache: 'no-store' })).json();
+      if (d && Array.isArray(d.back) && d.back.indexOf(lkToken()) >= 0) {
+        const k = lkS(); k.locked = false; k.ln = (k.ln || 1) + 1; k.hide = 0; save();
+        lkCover(); liveSend('beat'); lkPush();
+      }
+    } catch (e) { /* try again */ }
+  }
+  function lkPoll() { if (lkPollT) return; lkPollT = setInterval(() => { if (!lkLocked()) { clearInterval(lkPollT); lkPollT = null; return; } lkCheck(); }, 10000); lkCheck(); }
+  // the count on the test's own server, by WhatsApp number: clearing the browser or another browser does not reset it
+  function lkPush() {
+    const ph = lkPhone(); if (ph.length < 8) return;
+    const k = lkS();
+    try { fetch(location.origin + '/lk', { method: 'POST', keepalive: true, body: JSON.stringify({ t: TESTNO, p: ph, n: k.n, locked: k.locked ? 1 : 0, hide: k.hide || 0 }) }).catch(() => {}); } catch (e) {}
+  }
+  async function lkPull() {
+    const ph = lkPhone(); if (ph.length < 8 || !lkOn()) return;
+    try {
+      const d = await (await fetch(location.origin + '/lk?t=' + TESTNO + '&p=' + ph + '&b=' + Date.now(), { cache: 'no-store' })).json();
+      if (!d || !d.ok) return;
+      const k = lkS(); let ch = false;
+      if (d.n > k.n) { k.n = d.n; ch = true; }
+      if (d.hide > (k.hide || 0) && d.hide > Date.now()) { k.hide = d.hide; ch = true; }
+      if (d.locked && !k.locked) { save(); lkLock(); return; }
+      if (ch) { save(); lkCover(); }
+    } catch (e) { /* the page goes on with its own count */ }
+  }
+  // the screen does not go dark by itself while he reads a question
+  let lkWake = null;
+  async function lkWakeOn() {
+    if (!lkOn() || document.hidden || lkWake || !navigator.wakeLock) return;
+    try { lkWake = await navigator.wakeLock.request('screen'); lkWake.addEventListener('release', () => { lkWake = null; }); } catch (e) { lkWake = null; }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) lkAway(); else { lkBack(); lkWakeOn(); } });
+  window.addEventListener('pagehide', lkAway);
+  window.addEventListener('blur', () => setTimeout(() => { if (!document.hasFocus()) lkAway(); }, 0));
+  window.addEventListener('focus', lkBack);
+  window.addEventListener('pageshow', lkBack);
+  setInterval(() => { lkCover(); if (lkOn()) lkWakeOn(); else if (lkWake) { try { lkWake.release(); } catch (e) {} lkWake = null; } }, 1000);
+  let lkStarted = false;
+  function lkStart() { if (lkStarted || !lkOn()) return; lkStarted = true; lkPull(); lkWakeOn(); if (lkLocked()) lkPoll(); lkCover(); }
+  setInterval(lkStart, 2000);
   render();
   bindWatch();
+  lkStart();
   if (S.watch && S.watch.out && S.stage !== 'start') leaveEnd();
   if (watching()) { startBeats(); if (navigator.onLine !== false) netOn(); checkOut(); }
   /* 6 Dec 2026: the teacher can let a removed student back in (Let back in on his page). A removed device keeps asking every
