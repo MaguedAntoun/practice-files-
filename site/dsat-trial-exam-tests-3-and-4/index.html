@@ -1460,6 +1460,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
           ${LOCK1() ? `<li>You <b>cannot move on to Module 2</b> before the time for Module 1 ends. If you finish early, check your work: you can go back to any question in Module 1 until the time ends.</li>
           <li>When the time for Module 1 ends, <b>Module 2 starts by itself</b>. You cannot go back to Module 1.</li>
           <li><b>You do not submit the test yourself.</b> When the time for Module 2 ends, your answers are <b>submitted by themselves</b> and you see <b>Test complete</b>.</li>` : `<li>When the time for a module ends, your answers are submitted and the next module begins. You cannot go back to a module you have finished.</li>`}
+          <li><b>If you leave the test, your questions are hidden at once, and your teacher is told at once with your name, the question and the time.</b> The 1st time you get a warning. The 2nd time your questions stay hidden for 60 seconds, and your timer keeps running. The 3rd time your test locks until your teacher lets you back in.</li>
           <li><b>After Test complete, wait on that page:</b> a <b>My Report</b> button appears. Tap it, and your score and your report open by themselves. If it does not appear, ask your teacher.</li>
         </ul></div>
         <p class="rules watch-note"><b>Do not leave the test until you see Test complete.</b> ${ALERT_ON() ? 'Once the test starts, the moment you leave it (another app, WhatsApp, another tab or window, or closing the test), your teacher is told at once, with your name, the question and the time.' : 'Once the test starts, the moment you leave it (another app, WhatsApp, another tab or window, or closing the test), it is recorded with the time, and your teacher sees it.'}</p>
@@ -2191,6 +2192,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
     else d.innerHTML = `<div class="modal-card warn-card" role="alertdialog" aria-modal="true" aria-labelledby="swT"><h2 id="swT">Before you start</h2>
       <p><b>Do not leave the test until you see Test complete.</b></p>
       <p>${ALERT_ON() ? 'Once the test starts, the moment you leave it (another app, WhatsApp, another tab or window, or closing the test), your teacher is told at once, with your name, the question and the time.' : 'Once the test starts, the moment you leave it (another app, WhatsApp, another tab or window, or closing the test), it is recorded with the time, and your teacher sees it.'}</p>
+      <p><b>If you leave the test, your questions are hidden at once.</b> The 1st time you get a warning. The 2nd time your questions stay hidden for 60 seconds, and your timer keeps running. The 3rd time your test locks until your teacher lets you back in.</p><!-- LK_RULE_TXT -->
       <div class="modal-actions"><button class="btn primary" id="swOk">I understand, start the test</button></div></div>`;
     document.body.appendChild(d);
     d.querySelector('#swOk').onclick = () => { d.remove(); onOk(); };
