@@ -60,7 +60,7 @@ svg{display:block}
 .ti.abct{font:600 11px var(--sans);text-decoration:line-through}
 .name-field{display:grid;gap:6px;font-weight:600;font-size:15px}
 .name-field input{font:400 17px var(--sans);padding:12px 14px;border:1.5px solid var(--line);border-radius:8px}
-.name-field input.need{border-color:var(--red)} .need-msg{color:var(--red);font-weight:600;font-size:14.5px;margin:2px 0 0}
+.name-field input.need{border-color:var(--red)}.code-box.need,input.need{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red)} .need-msg{color:var(--red);font-weight:600;font-size:14.5px;margin:2px 0 0}
 .rules{margin:0;color:var(--muted);font-size:14.5px}
 .howto{margin:0;color:#2a2f3a;font-size:14.5px;background:#f3f5fa;border-radius:8px;padding:10px 12px}.howto ul{margin:6px 0 0;padding-left:20px}.howto li{margin:3px 0}
 .seb-note{background:#e8ecfb;border-left:5px solid #324dc7;border-radius:8px;padding:12px 14px;display:grid;gap:6px;text-align:left}.seb-note h2{margin:0;font:700 19px/1.25 var(--sans,inherit);color:#22389f}.seb-note p{margin:0;color:#1e2a4a;font-size:14.5px}
@@ -1920,12 +1920,17 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
     setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }, 350);
   }
   const NEED_NAME = 'Write your first and last name here. The test starts after you write it.';
+  const NEED_CODE = 'Write the 6-digit start code from your teacher here. The test cannot start without it.';
+  const NEED_SEAT = 'Write the number on your desk here. The test cannot start without it.';
+  const NEED_SEAT_BAD = 'There is no seat with this number. Check the number on your desk and write it here.';
   const NEED_PH = 'Write your WhatsApp number here (yours or a parent\'s). The test cannot start without it.';
   const MY = () => String(window.TEST_ALERT || '').replace(/\/api\/beat$/, '/api/my');
+  setInterval(() => { try { if (S.stage && S.stage !== 'start' && okPhone(S.phone) && S.phoneOk !== String(S.phone).trim() && navigator.onLine !== false) sendPhone(); } catch (e) {} }, 30000);
   function sendPhone() {
     if (!window.TEST_ALERT || !okPhone(S.phone)) return;
     const b = JSON.stringify({ do: 'phone', t: TESTNO, sid: LID(), name: S.name || '', phone: String(S.phone).trim().slice(0, 20) });
-    try { if (!(navigator.sendBeacon && navigator.sendBeacon(MY(), b))) fetch(MY(), { method: 'POST', body: b, keepalive: true }).catch(() => {}); } catch (e) {}
+    try { fetch(MY(), { method: 'POST', body: b, keepalive: true }).then(r => { if (r.ok) { S.phoneOk = String(S.phone).trim(); save(); } }).catch(() => {}); } catch (e) {}
+    try { if (navigator.sendBeacon) navigator.sendBeacon(MY(), b); } catch (e) {}
   }
   /* My Report (his rule, 27 Nov 2026): when the teacher sends the results (Send results on his page, now or at a time, or his
      WhatsApp button), the Test complete page shows My Report: this student's own report, opened by this device's private link. */
@@ -2209,18 +2214,18 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
         <li><b>${TEST.minutes}</b><span>minutes each</span></li>
       </ul>
       <p class="rules">Your teacher will give you the 6-digit start code. When you enter it and select <b>Start Test</b>, your timer starts.</p>
-      ${IN_SEB && !okPhone(S.phone) ? `<label class="name-field">WhatsApp number (yours or a parent's)<input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(S.phone || '')}" placeholder="e.g. 01012345678"></label>` : ''}
+      ${!okPhone(S.phone) ? `<label class="name-field">WhatsApp number (yours or a parent's)<input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(S.phone || '')}" placeholder="e.g. 01012345678"></label>` : ''}
       <div class="code-boxes" role="group" aria-label="Start code">${Array.from({ length: 6 }, (_, i) => `<input class="code-box" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit ${i + 1}">`).join('')}</div>
       ${window.FORMS4 && !S.form ? `<label class="name-field seat-field">Seat number<input id="seat" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="The number on your desk"></label>` : ''}
       <p class="code-err" id="codeErr" role="alert"></p>
       ${IN_SEB ? `<p class="rules watch-note">${SEB_WARN}</p>` : `<p class="rules watch-note"><b>Do not leave the test until you see Test complete.</b> ${ALERT_ON() ? 'When the test starts, the moment you leave it, your teacher is told at once, with your name, the question and the time.' : 'When the test starts, the moment you leave it, it is recorded with the time, and your teacher sees it.'}</p>`}
-      <div class="start-actions"><button class="btn primary" id="codeGo" disabled>Start Test</button></div>
+      <div class="start-actions"><button class="btn primary" id="codeGo">Start Test</button></div>
     </div></div>`;
     const boxes = [...app.querySelectorAll('.code-box')], go = document.getElementById('codeGo'), err = document.getElementById('codeErr');
     const val = () => boxes.map(b => b.value).join('');
     let pick = '';
     const needPick = () => !!(window.FORMS4 && !S.form);
-    const upd = () => { go.disabled = val().length !== 6 || (needPick() && !pick); err.textContent = ''; };
+    const upd = () => { go.disabled = false; err.textContent = ''; };
     const seatEl = document.getElementById('seat');
     if (seatEl) seatEl.addEventListener('input', () => { seatEl.value = seatEl.value.replace(/\D/g, ''); const n = parseInt(seatEl.value, 10); pick = (window.SEATF && window.SEATF[n]) || ''; S.seat = pick ? n : 0; upd(); if (seatEl.value && !pick && seatEl.value.length >= 2) err.textContent = 'There is no seat with this number. Check the number on your desk.'; });
     boxes.forEach((b, i) => {
@@ -2232,13 +2237,18 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
       });
       b.addEventListener('keydown', e => {
         if (e.key === 'Backspace' && !b.value && i > 0) { boxes[i - 1].focus(); boxes[i - 1].value = ''; upd(); e.preventDefault(); }
-        if (e.key === 'Enter' && !go.disabled) go.click();
+        if (e.key === 'Enter') go.click();
       });
     });
     const ph = document.getElementById('ph');
     if (ph) ph.addEventListener('input', () => { S.phone = ph.value; save(); });
+    const cb = document.querySelector('.code-boxes');
+    if (cb && !cb.dataset.needOff) { cb.dataset.needOff = '1'; cb.addEventListener('input', () => { cb.classList.remove('need'); boxes.forEach(b => b.classList.remove('need')); const n = cb.nextElementSibling; if (n && n.classList.contains('need-msg')) n.remove(); }); }
     go.onclick = async () => {
+      if (go.textContent === 'Checking…') return;
       if (ph && !okPhone(ph.value)) { needField(ph, NEED_PH); return; }
+      if (val().length !== 6) { boxes.forEach(b => { if (!b.value) b.classList.add('need'); }); needField(cb, NEED_CODE); setTimeout(() => { const f = boxes.find(b => !b.value); if (f) f.focus(); }, 380); return; }
+      if (needPick() && !pick) { needField(seatEl, seatEl && seatEl.value ? NEED_SEAT_BAD : NEED_SEAT); return; }
       goFull();
       go.disabled = true; go.textContent = 'Checking…';
       const ok = await checkCode(val());
@@ -2250,7 +2260,7 @@ table.res{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
         : ok === 'wait' ? 'Too many wrong codes. Wait a few minutes, then try again.'
         : 'That start code is not right. Check it with your teacher.';
       if (ok === 'offline') return;
-      boxes.forEach(b => { b.value = ''; }); boxes[0].focus(); go.disabled = true;
+      boxes.forEach(b => { b.value = ''; }); boxes[0].focus();
     };
     boxes[0].focus();
   }
